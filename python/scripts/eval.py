@@ -78,6 +78,7 @@ def main() -> None:
             md.append(f"### {t['label']}: {'PASS' if ok else 'FAIL'}\n\n**Q:** {t['ask']}\n\n"
                       f"Route: `{r['intent']}`, places: {r['places'] or '-'}, tools: {', '.join(used) or 'none'}, "
                       f"grounding {r['grounding'].get('traced', 0)}/{r['grounding'].get('checked', 0)}"
+                      f"{' (derived: ' + ', '.join(r['grounding']['derived']) + ')' if r['grounding'].get('derived') else ''}"
                       f"{' (revised once)' if r['revisions'] else ''}, est. cost ${cost:.3f}\n\n"
                       + "\n".join(f"- {'✅' if c else '❌'} {label}" for label, c in checks) + f"\n\n**A:**\n\n{r['answer']}\n")
             log.append({"case": name, "turn": t["label"], "pass": ok, **{k: r[k] for k in ("intent", "places", "tools", "grounding", "revisions", "usage")}})

@@ -24,6 +24,9 @@ class GroundingReport:
     checked: int = 0
     traced: int = 0
     untraced: list[str] = field(default_factory=list)
+    # Figures labelled "derived" that are a difference, ratio or percent change of two traced figures in the
+    # same answer. Counted as traced: the prompt allows simple arithmetic on tool values if it is labelled.
+    derived: list[str] = field(default_factory=list)
 
     def as_dict(self) -> dict[str, Any]:
         return asdict(self)
@@ -65,11 +68,17 @@ def harvest_numbers(texts: Iterable[str]) -> list[float]:
     return [n for n in out if math.isfinite(n)]
 
 
-def extract_numbers(answer: str) -> list[tuple[str, float, int]]:
-    """(raw text, value, decimals shown) for each data-like figure in the answer."""
+def extract_numbers(answer: str) -> list[tuple[str, float, int, int]]:
+    """(raw text, value, decimals shown, position) for each data-like figure in the answer."""
     found = []
     for m in _ANSWER_NUM.finditer(answer):
         num_str = m.group(1).replace(",", "")
+        before = answer[max(0, m.start() - 2):m.start()]
+        if re.search(r"[A-Za-z]-?$", before) and (num_str.startswith("-") or before.endswith("-")):
+            continue  # part of a name such as "T-100" or "Form-127", not a figure
+        before = before[-1:]
+        if num_str.startswith("-") and before.isdigit():
+            num_str = num_str[1:]  # a range such as "80-85%": the hyphen is not a minus sign
         try:
             value = float(num_str)
         except ValueError:
@@ -86,8 +95,31 @@ def extract_numbers(answer: str) -> list[tuple[str, float, int]]:
             continue
         if is_int and abs(value) <= 10 and not suffix:
             continue
-        found.append((m.group(0).strip(), value, decimals))
+        found.append((m.group(0).strip(), value, decimals, m.start()))
     return found
+
+
+_DERIVED = re.compile(r"\bderived\b|\bdifference\b|\bgap of\b", re.I)
+
+
+def _labelled_derived(answer: str, pos: int, window: int = 80) -> bool:
+    """True when the word "derived" (or "difference") sits in the same line, near the figure."""
+    start = answer.rfind("\n", 0, pos) + 1
+    end = answer.find("\n", pos)
+    line = answer[max(start, pos - window): (len(answer) if end < 0 else end)][: 2 * window]
+    return bool(_DERIVED.search(line))
+
+
+def _is_arithmetic(value: float, decimals: int, operands: list[float]) -> bool:
+    """value is a + b, |a - b|, a / b or a percent change between two operands, within the rounding shown."""
+    for i, a in enumerate(operands):
+        for b in operands[i + 1:]:
+            cands = [a + b, abs(a - b)]
+            if a and b:
+                cands += [a / b, b / a, abs(a - b) / abs(b) * 100, abs(a - b) / abs(a) * 100]
+            if any(_close(value, c, decimals, None) for c in cands):
+                return True
+    return False
 
 
 def _close(a: float, b: float, decimals: int, mult: float | None) -> bool:
@@ -104,10 +136,29 @@ def _close(a: float, b: float, decimals: int, mult: float | None) -> bool:
 def check_grounding(answer: str, tool_outputs: Iterable[str]) -> GroundingReport:
     pool = harvest_numbers(tool_outputs)
     nums = extract_numbers(answer)
-    untraced: list[str] = []
-    for raw, value, decimals in nums:
+    misses: list[tuple[str, float, int, int]] = []
+    traced_values: list[float] = []
+    for raw, value, decimals, pos in nums:
         unit = UNIT[raw[-1].lower()] if raw[-1] in "kKmMbB" else None
-        hit = any(_close(value, p, decimals, unit) or _close(value, p * 100, decimals, None) for p in pool)
-        if not hit:
-            untraced.append(raw)
-    return GroundingReport(checked=len(nums), traced=len(nums) - len(untraced), untraced=list(dict.fromkeys(untraced)))
+        if any(_close(value, p, decimals, unit) or _close(value, p * 100, decimals, None) for p in pool):
+            traced_values.append(value)
+        else:
+            misses.append((raw, value, decimals, pos))
+    # Second pass: a labelled derived figure must be real arithmetic on figures the answer itself quotes.
+    # Two passes, so a derived figure may build on an earlier derived one ("7.8 + 6.0 = 13.8 (derived)").
+    # Operands: numbers written in the answer that trace to a tool value, plus small ones (<= 10), which the
+    # check never verifies anyway. An invented operand above 10 is flagged on its own, so it cannot hide here.
+    small = [float(x) for x in re.findall(r"(?<![\w.])\d+(?:\.\d+)?(?![\d.])", answer, re.ASCII)
+             if float(x) <= 10 or any(_close(float(x), p, len(x.split(".")[1]) if "." in x else 0, None) for p in pool)]
+    operands = list(dict.fromkeys(traced_values + small))[:200]
+    derived: list[str] = []
+    for _ in range(2):
+        for raw, value, decimals, pos in misses:
+            if raw in derived or raw.endswith(("k", "K", "m", "M", "b", "B")) or not _labelled_derived(answer, pos):
+                continue
+            if _is_arithmetic(value, decimals, operands):
+                derived.append(raw)
+                operands.append(value)
+    untraced = [raw for raw, *_ in misses if raw not in derived]
+    return GroundingReport(checked=len(nums), traced=len(nums) - len(untraced), untraced=list(dict.fromkeys(untraced)),
+                           derived=list(dict.fromkeys(derived)))

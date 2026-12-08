@@ -55,3 +55,32 @@ def test_whole_number_rounding():
 def test_only_usd_m_fields_are_scaled():
     t = json.dumps({"ok": True, "data": {"load_factor_pct": 82.3}})
     assert check_grounding("It was $82M.", [t]).untraced == ["82M"]
+
+
+def test_dataset_names_are_not_figures():
+    assert [n[0] for n in extract_numbers("Source: BTS T-100 and FAA Form-127.")] == []
+    assert check_grounding("Data from T-100 [T-100].", []).untraced == []
+
+
+def test_ranges_are_read_as_positive_numbers():
+    assert [n[1] for n in extract_numbers("between 82.3-85.0% full")] == [82.3, 85.0]
+
+
+def test_labelled_derived_arithmetic_is_accepted():
+    t = json.dumps({"ok": True, "data": {"a_p90": 17.8, "b_p90": 16.1, "lf": 82.3, "lf2": 78.5}})
+    r = check_grounding("P90 taxi-out is 17.8 vs 16.1 min, 1.7 min longer (derived). Load factor 82.3% vs 78.5%, a 3.8-point gap (derived).", [t])
+    assert r.untraced == [] and r.derived == ["1.7", "3.8"]
+
+
+def test_derived_label_does_not_excuse_wrong_arithmetic_or_unlabelled_figures():
+    t = json.dumps({"ok": True, "data": {"a": 17.8, "b": 16.1}})
+    assert check_grounding("17.8 vs 16.1, so 2.4 min longer (derived).", [t]).untraced == ["2.4"]
+    assert check_grounding("17.8 vs 16.1, so 1.7 min longer.", [t]).untraced == ["1.7"]
+
+
+def test_derived_can_build_on_derived():
+    t = json.dumps({"ok": True, "data": {"g": [20.0, 12.2], "c": [20.9, 14.9]}})
+    text = ("Growth: 7.8 more points for BGR (derived: 20.0 minus 12.2). Congestion: 6.0 more (derived: 20.9 minus 14.9).\n"
+            "That is less than BGR's 13.8-point advantage (derived).")
+    r = check_grounding(text, [t])
+    assert r.untraced == [] and set(r.derived) == {"7.8", "13.8"}  # 6.0 is a small number, not checked
