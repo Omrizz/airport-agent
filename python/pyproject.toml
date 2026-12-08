@@ -1,0 +1,28 @@
+[project]
+name = "airport-agent-langgraph"
+version = "0.1.0"
+description = "Airport Investment Intelligence Agent, Python + LangChain/LangGraph version"
+requires-python = ">=3.11"
+dependencies = [
+  "langchain>=1.5,<2",
+  "langgraph>=1.2,<2",
+  "langchain-anthropic>=1.9,<2",
+  "duckdb>=2.0,<3",
+  "pydantic>=2.10,<3",
+  "python-dotenv>=1.0",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8"]
+studio = ["langgraph-cli[inmem]>=0.4"]
+
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+include = ["airport_agent*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]

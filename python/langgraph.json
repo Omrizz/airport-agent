@@ -1,0 +1,7 @@
+{
+  "dependencies": ["."],
+  "graphs": {
+    "airport_agent": "./airport_agent/studio.py:graph"
+  },
+  "env": ".env"
+}

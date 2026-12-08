@@ -1,0 +1,6216 @@
+[
+ {
+  "name": "resolve_airports",
+  "input": {
+   "query": "New England"
+  },
+  "output": {
+   "ok": true,
+   "data": {
+    "kind": "region",
+    "region": "new england",
+    "states": [
+     "CT",
+     "ME",
+     "MA",
+     "NH",
+     "RI",
+     "VT"
+    ],
+    "airports_with_service": 73,
+    "ambiguous": false,
+    "next_step": "Call rank_airports with this region to score and rank its airports."
+   },
+   "assumptions": [
+    "\"New England\" interpreted as: CT, ME, MA, NH, RI, VT."
+   ],
+   "caveats": [],
+   "data_as_of": {
+    "t100_through": "2026-07",
+    "t100_ltm_window": "2025-08 to 2026-07",
+    "otp_months": [
+     "2025-07",
+     "2025-09",
+     "2025-11",
+     "2026-01",
+     "2026-03",
+     "2026-05"
+    ],
+    "taf_edition": "FAA Terminal Area Forecast, 2025 edition (scenario 1, FY2025-2055)",
+    "faa_enplanements": "FAA CY2025 commercial service enplanements (cross-check only)"
+   },
+   "sources": [
+    "OurAirports, ourairports.com/data"
+   ]
+  }
+ },
+ {
+  "name": "resolve_airports",
+  "input": {
+   "query": "LA"
+  },
+  "output": {
+   "ok": true,
+   "data": {
+    "kind": "metro",
+    "matches": [
+     {
+      "iata": "LAX",
+      "name": "Los Angeles International Airport",
+      "city": "Los Angeles",
+      "state": "CA",
+      "ltm_pax": 36039571,
+      "why": "metro alias"
+     },
+     {
+      "iata": "BUR",
+      "name": "Hollywood Burbank/Bob Hope Airport",
+      "city": "Burbank",
+      "state": "CA",
+      "ltm_pax": 3064754,
+      "why": "metro alias"
+     },
+     {
+      "iata": "LGB",
+      "name": "Long Beach International Airport",
+      "city": "Long Beach",
+      "state": "CA",
+      "ltm_pax": 1782754,
+      "why": "metro alias"
+     },
+     {
+      "iata": "ONT",
+      "name": "Ontario International Airport",
+      "city": "Ontario",
+      "state": "CA",
+      "ltm_pax": 3503227,
+      "why": "metro alias"
+     },
+     {
+      "iata": "SNA",
+      "name": "John Wayne Orange County International Airport",
+      "city": "Santa Ana",
+      "state": "CA",
+      "ltm_pax": 5527071,
+      "why": "metro alias"
+     }
+    ],
+    "ambiguous": true,
+    "also_could_mean_state": "LA"
+   },
+   "assumptions": [
+    "Los Angeles area. LAX is the primary airport; BUR, LGB, ONT and SNA are the nearby alternatives.",
+    "\"LA\" is also a US state (Louisiana); say so if the user meant the state."
+   ],
+   "caveats": [],
+   "data_as_of": {
+    "t100_through": "2026-07",
+    "t100_ltm_window": "2025-08 to 2026-07",
+    "otp_months": [
+     "2025-07",
+     "2025-09",
+     "2025-11",
+     "2026-01",
+     "2026-03",
+     "2026-05"
+    ],
+    "taf_edition": "FAA Terminal Area Forecast, 2025 edition (scenario 1, FY2025-2055)",
+    "faa_enplanements": "FAA CY2025 commercial service enplanements (cross-check only)"
+   },
+   "sources": [
+    "OurAirports, ourairports.com/data"
+   ]
+  }
+ },
+ {
+  "name": "resolve_airports",
+  "input": {
+   "query": "John Wayne"
+  },
+  "output": {
+   "ok": true,
+   "data": {
+    "kind": "metro",
+    "matches": [
+     {
+      "iata": "SNA",
+      "name": "John Wayne Orange County International Airport",
+      "city": "Santa Ana",
+      "state": "CA",
+      "ltm_pax": 5527071,
+      "why": "metro alias"
+     }
+    ],
+    "ambiguous": false
+   },
+   "assumptions": [
+    "John Wayne Airport, Santa Ana (SNA)."
+   ],
+   "caveats": [],
+   "data_as_of": {
+    "t100_through": "2026-07",
+    "t100_ltm_window": "2025-08 to 2026-07",
+    "otp_months": [
+     "2025-07",
+     "2025-09",
+     "2025-11",
+     "2026-01",
+     "2026-03",
+     "2026-05"
+    ],
+    "taf_edition": "FAA Terminal Area Forecast, 2025 edition (scenario 1, FY2025-2055)",
+    "faa_enplanements": "FAA CY2025 commercial service enplanements (cross-check only)"
+   },
+   "sources": [
+    "OurAirports, ourairports.com/data"
+   ]
+  }
+ },
+ {
+  "name": "resolve_airports",
+  "input": {
+   "query": "Texas"
+  },
+  "output": {
+   "ok": true,
+   "data": {
+    "kind": "state",
+    "state": "TX",
+    "states": [
+     "TX"
+    ],
+    "ambiguous": false,
+    "next_step": "Call rank_airports with this state."
+   },
+   "assumptions": [
+    "\"Texas\" interpreted as the state Texas (TX)."
+   ],
+   "caveats": [],
+   "data_as_of": {
+    "t100_through": "2026-07",
+    "t100_ltm_window": "2025-08 to 2026-07",
+    "otp_months": [
+     "2025-07",
+     "2025-09",
+     "2025-11",
+     "2026-01",
+     "2026-03",
+     "2026-05"
+    ],
+    "taf_edition": "FAA Terminal Area Forecast, 2025 edition (scenario 1, FY2025-2055)",
+    "faa_enplanements": "FAA CY2025 commercial service enplanements (cross-check only)"
+   },
+   "sources": [
+    "OurAirports, ourairports.com/data"
+   ]
+  }
+ },
+ {
+  "name": "resolve_airports",
+  "input": {
+   "query": "Anchorage"
+  },
+  "output": {
+   "ok": true,
+   "data": {
+    "kind": "fuzzy",
+    "matches": [
+     {
+      "iata": "ANC",
+      "name": "Ted Stevens Anchorage International Airport",
+      "city": "Anchorage",
+      "state": "AK",
+      "ltm_pax": 2780760,
+      "why": "name/city match"
+     },
+     {
+      "iata": "MRI",
+      "name": "Merrill Field",
+      "city": "Anchorage",
+      "state": "AK",
+      "ltm_pax": 6559,
+      "why": "name/city match"
+     },
+     {
+      "iata": "EDF",
+      "name": "Elmendorf Air Force Base",
+      "city": "Anchorage",
+      "state": "AK",
+      "ltm_pax": 0,
+      "why": "name/city match"
+     }
+    ],
+    "ambiguous": true
+   },
+   "assumptions": [
+    "Matched by name/city text, ordered by passenger volume. Confirm with the user if more than one is plausible."
+   ],
+   "caveats": [],
+   "data_as_of": {
+    "t100_through": "2026-07",
+    "t100_ltm_window": "2025-08 to 2026-07",
+    "otp_months": [
+     "2025-07",
+     "2025-09",
+     "2025-11",
+     "2026-01",
+     "2026-03",
+     "2026-05"
+    ],
+    "taf_edition": "FAA Terminal Area Forecast, 2025 edition (scenario 1, FY2025-2055)",
+    "faa_enplanements": "FAA CY2025 commercial service enplanements (cross-check only)"
+   },
+   "sources": [
+    "OurAirports, ourairports.com/data"
+   ]
+  }
+ },
+ {
+  "name": "rank_airports",
+  "input": {},
+  "output": {
+   "ok": true,
+   "data": {
+    "scope": "United States (all)",
+    "peer_set_size": 179,
+    "scored_in_scope": 179,
+    "weights_used_pct": {
+     "demand_pressure": 30,
+     "congestion": 25,
+     "growth": 25,
+     "scale": 20
+    },
+    "component_definitions": {
+     "demand_pressure": "Demand pressure",
+     "congestion": "Congestion",
+     "growth": "Growth outlook",
+     "scale": "Size of prize"
+    },
+    "ranked": [
+     {
+      "rank": 1,
+      "national_rank": 1,
+      "iata": "MCO",
+      "name": "Orlando International Airport",
+      "state": "FL",
+      "score": 81.5,
+      "confidence": "high",
+      "components": {
+       "demand_pressure": {
+        "score": 78.3,
+        "weight_pct": 30,
+        "points": 23.5
+       },
+       "congestion": {
+        "score": 82.3,
+        "weight_pct": 25,
+        "points": 20.6
+       },
+       "growth": {
+        "score": 72.7,
+        "weight_pct": 25,
+        "points": 18.2
+       },
+       "scale": {
+        "score": 96.3,
+        "weight_pct": 20,
+        "points": 19.3
+       }
+      },
+      "metrics": {
+       "load_factor": "82.1% (p89)",
+       "peak_month_load_factor": "85.9% (p71)",
+       "demand_supply_gap": "0.2% (p72)",
+       "p90_taxi_out": "29.0 min (p72)",
+       "pct_dep_delayed_15": "25.8% (p92)",
+       "nas_delay_share": "25.5% (p84)",
+       "pax_growth_yoy": "2.0% (p63)",
+       "taf_cagr_10y": "2.5% (p82)",
+       "forecast_added_enplanements": "7.8M (p96)",
+       "ltm_pax": "28.1M (p97)"
+      },
+      "strongest_signals": [
+       "FAA forecast added enplanements by 2035: 7.8M (96th percentile)",
+       "Load factor (12 mo): 82.1% (89th percentile)",
+       "Departures delayed 15+ min: 25.8% (92nd percentile)"
+      ],
+      "flags": []
+     },
+     {
+      "rank": 2,
+      "national_rank": 2,
+      "iata": "SFO",
+      "name": "San Francisco International Airport",
+      "state": "CA",
+      "score": 79.9,
+      "confidence": "high",
+      "components": {
+       "demand_pressure": {
+        "score": 78.8,
+        "weight_pct": 30,
+        "points": 23.6
+       },
+       "congestion": {
+        "score": 76.7,
+        "weight_pct": 25,
+        "points": 19.2
+       },
+       "growth": {
+        "score": 71.3,
+        "weight_pct": 25,
+        "points": 17.8
+       },
+       "scale": {
+        "score": 96.4,
+        "weight_pct": 20,
+        "points": 19.3
+       }
+      },
+      "metrics": {
+       "load_factor": "82.1% (p88)",
+       "peak_month_load_factor": "87.1% (p78)",
+       "demand_supply_gap": "-0.1% (p67)",
+       "p90_taxi_out": "33.0 min (p84)",
+       "pct_dep_delayed_15": "21.2% (p68)",
+       "nas_delay_share": "24.4% (p78)",
+       "pax_growth_yoy": "0.6% (p49)",
+       "taf_cagr_10y": "2.8% (p94)",
+       "forecast_added_enplanements": "8.5M (p97)",
+       "ltm_pax": "26.5M (p96)"
+      },
+      "strongest_signals": [
+       "FAA forecast added enplanements by 2035: 8.5M (97th percentile)",
+       "FAA forecast enplanement growth, 10-yr CAGR: 2.8% (94th percentile)",
+       "Load factor (12 mo): 82.1% (88th percentile)"
+      ],
+      "flags": [
+       "[editorial_constraint] Editorial note (not data-derived): Closely spaced parallel runways and fog limit arrivals; a bigger terminal may not raise throughput."
+      ]
+     },
+     {
+      "rank": 3,
+      "national_rank": 3,
+      "iata": "ORD",
+      "name": "Chicago O'Hare International Airport",
+      "state": "IL",
+      "score": 78.5,
+      "confidence": "high",
+      "components": {
+       "demand_pressure": {
+        "score": 50.4,
+        "weight_pct": 30,
+        "points": 15.1
+       },
+       "congestion": {
+        "score": 88.4,
+        "weight_pct": 25,
+        "points": 22.1
+       },
+       "growth": {
+        "score": 85.6,
+        "weight_pct": 25,
+        "points": 21.4
+       },
+       "scale": {
+        "score": 99.4,
+        "weight_pct": 20,
+        "points": 19.9
+       }
+      },
+      "metrics": {
+       "load_factor": "80.3% (p67)",
+       "peak_month_load_factor": "84.2% (p52)",
+       "demand_supply_gap": "-2.7% (p26)",
+       "p90_taxi_out": "44.0 min (p100)",
+       "pct_dep_delayed_15": "27.5% (p97)",
+       "nas_delay_share": "20.8% (p49)",
+       "pax_growth_yoy": "5.9% (p87)",
+       "taf_cagr_10y": "2.5% (p84)",
+       "forecast_added_enplanements": "11.4M (p99)",
+       "ltm_pax": "42.3M (p99)"
+      },
+      "strongest_signals": [
+       "FAA forecast added enplanements by 2035: 11.4M (99th percentile)",
+       "P90 taxi-out time: 44.0 min (100th percentile)",
+       "Departures delayed 15+ min: 27.5% (97th percentile)"
+      ],
+      "flags": []
+     },
+     {
+      "rank": 4,
+      "national_rank": 4,
+      "iata": "EWR",
+      "name": "Newark Liberty International Airport",
+      "state": "NJ",
+      "score": 77.1,
+      "confidence": "high",
+      "components": {
+       "demand_pressure": {
+        "score": 88.7,
+        "weight_pct": 30,
+        "points": 26.6
+       },
+       "congestion": {
+        "score": 81,
+        "weight_pct": 25,
+        "points": 20.3
+       },
+       "growth": {
+        "score": 47.5,
+        "weight_pct": 25,
+        "points": 11.9
+       },
+       "scale": {
+        "score": 92,
+        "weight_pct": 20,
+        "points": 18.4
+       }
+      },
+      "metrics": {
+       "load_factor": "83.9% (p94)",
+       "peak_month_load_factor": "89.7% (p94)",
+       "demand_supply_gap": "0.5% (p76)",
+       "p90_taxi_out": "38.0 min (p96)",
+       "pct_dep_delayed_15": "20.6% (p60)",
+       "nas_delay_share": "28.7% (p93)",
+       "pax_growth_yoy": "0.1% (p43)",
+       "taf_cagr_10y": "2.0% (p52)",
+       "forecast_added_enplanements": "5.2M (p91)",
+       "ltm_pax": "23.6M (p93)"
+      },
+      "strongest_signals": [
+       "Load factor (12 mo): 83.9% (94th percentile)",
+       "FAA forecast added enplanements by 2035: 5.2M (91st percentile)",
+       "P90 taxi-out time: 38.0 min (96th percentile)"
+      ],
+      "flags": []
+     },
+     {
+      "rank": 5,
+      "national_rank": 5,
+      "iata": "JFK",
+      "name": "John F. Kennedy International Airport",
+      "state": "NY",
+      "score": 75.8,
+      "confidence": "medium",
+      "components": {
+       "demand_pressure": {
+        "score": 76.7,
+        "weight_pct": 30,
+        "points": 23
+       },
+       "congestion": {
+        "score": 86.3,
+        "weight_pct": 25,
+        "points": 21.6
+       },
+       "growth": {
+        "score": 46.8,
+        "weight_pct": 25,
+        "points": 11.7
+       },
+       "scale": {
+        "score": 97.5,
+        "weight_pct": 20,
+        "points": 19.5
+       }
+      },
+      "metrics": {
+       "load_factor": "81.9% (p87)",
+       "peak_month_load_factor": "87.6% (p82)",
+       "demand_supply_gap": "-0.7% (p58)",
+       "p90_taxi_out": "44.0 min (p100)",
+       "pct_dep_delayed_15": "21.4% (p69)",
+       "nas_delay_share": "28.7% (p93)",
+       "pax_growth_yoy": "-5.3% (p8)",
+       "taf_cagr_10y": "2.6% (p86)",
+       "forecast_added_enplanements": "9.0M (p98)",
+       "ltm_pax": "29.7M (p97)"
+      },
+      "strongest_signals": [
+       "FAA forecast added enplanements by 2035: 9.0M (98th percentile)",
+       "P90 taxi-out time: 44.0 min (100th percentile)",
+       "FAA forecast enplanement growth, 10-yr CAGR: 2.6% (86th percentile)"
+      ],
+      "flags": [
+       "[low_otp_coverage] On-time data covers only 50% of departures (large carriers only); congestion may be understated or skewed."
+      ]
+     },
+     {
+      "rank": 6,
+      "national_rank": 6,
+      "iata": "SFB",
+      "name": "Orlando Sanford International Airport",
+      "state": "FL",
+      "score": 75.6,
+      "confidence": "high",
+      "components": {
+       "demand_pressure": {
+        "score": 94.1,
+        "weight_pct": 30,
+        "points": 28.2
+       },
+       "congestion": {
+        "score": 55.4,
+        "weight_pct": 25,
+        "points": 13.8
+       },
+       "growth": {
+        "score": 87.9,
+        "weight_pct": 25,
+        "points": 22
+       },
+       "scale": {
+        "score": 57.9,
+        "weight_pct": 20,
+        "points": 11.6
+       }
+      },
+      "metrics": {
+       "load_factor": "84.2% (p95)",
+       "peak_month_load_factor": "90.8% (p97)",
+       "demand_supply_gap": "2.3% (p90)",
+       "p90_taxi_out": "24.0 min (p36)",
+       "pct_dep_delayed_15": "28.6% (p99)",
+       "nas_delay_share": "12.7% (p8)",
+       "pax_growth_yoy": "4.3% (p79)",
+       "taf_cagr_10y": "2.9% (p97)",
+       "forecast_added_enplanements": "499k (p63)",
+       "ltm_pax": "1.5M (p51)"
+      },
+      "strongest_signals": [
+       "FAA forecast enplanement growth, 10-yr CAGR: 2.9% (97th percentile)",
+       "Load factor (12 mo): 84.2% (95th percentile)",
+       "Departures delayed 15+ min: 28.6% (99th percentile)"
+      ],
+      "flags": []
+     },
+     {
+      "rank": 7,
+      "national_rank": 7,
+      "iata": "BOS",
+      "name": "Boston Logan International Airport",
+      "state": "MA",
+      "score": 72.5,
+      "confidence": "high",
+      "components": {
+       "demand_pressure": {
+        "score": 71,
+        "weight_pct": 30,
+        "points": 21.3
+       },
+       "congestion": {
+        "score": 84.7,
+        "weight_pct": 25,
+        "points": 21.2
+       },
+       "growth": {
+        "score": 46.2,
+        "weight_pct": 25,
+        "points": 11.5
+       },
+       "scale": {
+        "score": 92.2,
+        "weight_pct": 20,
+        "points": 18.4
+       }
+      },
+      "metrics": {
+       "load_factor": "81.3% (p81)",
+       "peak_month_load_factor": "85.5% (p66)",
+       "demand_supply_gap": "-0.5% (p62)",
+       "p90_taxi_out": "33.0 min (p84)",
+       "pct_dep_delayed_15": "23.0% (p81)",
+       "nas_delay_share": "28.6% (p92)",
+       "pax_growth_yoy": "-2.3% (p20)",
+       "taf_cagr_10y": "2.4% (p72)",
+       "forecast_added_enplanements": "5.6M (p93)",
+       "ltm_pax": "20.9M (p92)"
+      },
+      "strongest_signals": [
+       "FAA forecast added enplanements by 2035: 5.6M (93rd percentile)",
+       "Load factor (12 mo): 81.3% (81st percentile)",
+       "P90 taxi-out time: 33.0 min (84th percentile)"
+      ],
+      "flags": []
+     },
+     {
+      "rank": 8,
+      "national_rank": 8,
+      "iata": "PIE",
+      "name": "St. Petersburg Clearwater International Airport",
+      "state": "FL",
+      "score": 71.6,
+      "confidence": "high",
+      "components": {
+       "demand_pressure": {
+        "score": 97.4,
+        "weight_pct": 30,
+        "points": 29.2
+       },
+       "congestion": {
+        "score": 45.3,
+        "weight_pct": 25,
+        "points": 11.3
+       },
+       "growth": {
+        "score": 83,
+        "weight_pct": 25,
+        "points": 20.8
+       },
+       "scale": {
+        "score": 51.4,
+        "weight_pct": 20,
+        "points": 10.3
+       }
+      },
+      "metrics": {
+       "load_factor": "85.1% (p96)",
+       "peak_month_load_factor": "91.0% (p98)",
+       "demand_supply_gap": "5.1% (p99)",
+       "p90_taxi_out": "20.0 min (p11)",
+       "pct_dep_delayed_15": "21.1% (p67)",
+       "nas_delay_share": "23.4% (p72)",
+       "pax_growth_yoy": "6.4% (p89)",
+       "taf_cagr_10y": "2.4% (p77)",
+       "forecast_added_enplanements": "362k (p53)",
+       "ltm_pax": "1.4M (p48)"
+      },
+      "strongest_signals": [
+       "Load factor (12 mo): 85.1% (96th percentile)",
+       "Passenger growth, last 12 mo vs prior: 6.4% (89th percentile)",
+       "Passenger growth minus seat growth: 5.1% (99th percentile)"
+      ],
+      "flags": []
+     },
+     {
+      "rank": 9,
+      "national_rank": 9,
+      "iata": "SEA",
+      "name": "Seattle–Tacoma International Airport",
+      "state": "WA",
+      "score": 71.5,
+      "confidence": "high",
+      "components": {
+       "demand_pressure": {
+        "score": 72.9,
+        "weight_pct": 30,
+        "points": 21.9
+       },
+       "congestion": {
+        "score": 73.1,
+        "weight_pct": 25,
+        "points": 18.3
+       },
+       "growth": {
+        "score": 49.6,
+        "weight_pct": 25,
+        "points": 12.4
+       },
+       "scale": {
+        "score": 94.8,
+        "weight_pct": 20,
+        "points": 19
+       }
+      },
+      "metrics": {
+       "load_factor": "81.8% (p85)",
+       "peak_month_load_factor": "87.5% (p81)",
+       "demand_supply_gap": "-1.1% (p49)",
+       "p90_taxi_out": "33.0 min (p84)",
+       "pct_dep_delayed_15": "20.9% (p64)",
+       "nas_delay_share": "22.9% (p69)",
+       "pax_growth_yoy": "-1.6% (p28)",
+       "taf_cagr_10y": "2.4% (p71)",
+       "forecast_added_enplanements": "6.7M (p95)",
+       "ltm_pax": "25.3M (p94)"
+      },
+      "strongest_signals": [
+       "FAA forecast added enplanements by 2035: 6.7M (95th percentile)",
+       "Load factor (12 mo): 81.8% (85th percentile)",
+       "Passengers (12 mo): 25.3M (94th percentile)"
+      ],
+      "flags": []
+     },
+     {
+      "rank": 10,
+      "national_rank": 10,
+      "iata": "DEN",
+      "name": "Denver International Airport",
+      "state": "CO",
+      "score": 71.4,
+      "confidence": "high",
+      "components": {
+       "demand_pressure": {
+        "score": 65.1,
+        "weight_pct": 30,
+        "points": 19.5
+       },
+       "congestion": {
+        "score": 74.4,
+        "weight_pct": 25,
+        "points": 18.6
+       },
+       "growth": {
+        "score": 54.5,
+        "weight_pct": 25,
+        "points": 13.6
+       },
+       "scale": {
+        "score": 98.3,
+        "weight_pct": 20,
+        "points": 19.7
+       }
+      },
+      "metrics": {
+       "load_factor": "81.1% (p78)",
+       "peak_month_load_factor": "84.0% (p49)",
+       "demand_supply_gap": "-0.3% (p65)",
+       "p90_taxi_out": "31.0 min (p80)",
+       "pct_dep_delayed_15": "23.7% (p85)",
+       "nas_delay_share": "20.3% (p43)",
+       "pax_growth_yoy": "0.8% (p51)",
+       "taf_cagr_10y": "2.2% (p59)",
+       "forecast_added_enplanements": "9.5M (p98)",
+       "ltm_pax": "40.3M (p98)"
+      },
+      "strongest_signals": [
+       "FAA forecast added enplanements by 2035: 9.5M (98th percentile)",
+       "Passengers (12 mo): 40.3M (98th percentile)",
+       "Departures delayed 15+ min: 23.7% (85th percentile)"
+      ],
+      "flags": []
+     }
+    ],
+    "sensitivity": {
+     "top_k": 5,
+     "shift": "+/-20%",
+     "stable": false,
+     "rows": [
+      {
+       "iata": "MCO",
+       "base_rank": 1,
+       "rank_range": [
+        1,
+        1
+       ],
+       "share_in_top_k": 1
+      },
+      {
+       "iata": "SFO",
+       "base_rank": 2,
+       "rank_range": [
+        2,
+        3
+       ],
+       "share_in_top_k": 1
+      },
+      {
+       "iata": "ORD",
+       "base_rank": 3,
+       "rank_range": [
+        2,
+        4
+       ],
+       "share_in_top_k": 1
+      },
+      {
+       "iata": "EWR",
+       "base_rank": 4,
+       "rank_range": [
+        3,
+        5
+       ],
+       "share_in_top_k": 1
+      },
+      {
+       "iata": "JFK",
+       "base_rank": 5,
+       "rank_range": [
+        5,
+        6
+       ],
+       "share_in_top_k": 0.6
+      }
+     ]
+    },
+    "not_scored_in_scope_total": 1083,
+    "not_scored_in_scope_listed": [
+     {
+      "iata": "AEX",
+      "name": "Alexandria International Airport",
+      "state": "LA",
+      "ltm_passengers": 296599,
+      "reason": "below traffic floor"
+     },
+     {
+      "iata": "GNV",
+      "name": "Gainesville Regional Airport",
+      "state": "FL",
+      "ltm_passengers": 287686,
+      "reason": "below traffic floor"
+     },
+     {
+      "iata": "LFT",
+      "name": "Lafayette Regional Airport",
+      "state": "LA",
+      "ltm_passengers": 286121,
+      "reason": "below traffic floor"
+     },
+     {
+      "iata": "TRI",
+      "name": "Tri-Cities Regional TN/VA Airport",
+      "state": "TN",
+      "ltm_passengers": 275052,
+      "reason": "below traffic floor"
+     },
+     {
+      "iata": "MTJ",
+      "name": "Montrose Regional Airport",
+      "state": "CO",
+      "ltm_passengers": 253649,
+      "reason": "below traffic floor"
+     },
+     {
+      "iata": "STX",
+      "name": null,
+      "state": "VI",
+      "ltm_passengers": 239644,
+      "reason": "below traffic floor"
+     },
+     {
+      "iata": "SGU",
+      "name": "St George Regional Airport",
+      "state": "UT",
+      "ltm_passengers": 234940,
+      "reason": "below traffic floor"
+     },
+     {
+      "iata": "USA",
+      "name": "Concord-Padgett Regional Airport",
+      "state": "NC",
+      "ltm_passengers": 234429,
+      "reason": "below traffic floor"
+     },
+     {
+      "iata": "EVV",
+      "name": "Evansville Regional Airport",
+      "state": "IN",
+      "ltm_passengers": 232133,
+      "reason": "below traffic floor"
+     },
+     {
+      "iata": "KTN",
+      "name": "Ketchikan International Airport",
+      "state": "AK",
+      "ltm_passengers": 230044,
+      "reason": "below traffic floor"
+     },
+     {
+      "iata": "HDN",
+      "name": "Yampa Valley Airport",
+      "state": "CO",
+      "ltm_passengers": 225667,
+      "reason": "below traffic floor"
+     },
+     {
+      "iata": "AVP",
+      "name": "Wilkes-Barre/Scranton International Airport",
+      "state": "PA",
+      "ltm_passengers": 221278,
+      "reason": "below traffic floor"
+     },
+     {
+      "iata": "CRW",
+      "name": "Yeager Airport",
+      "state": "WV",
+      "ltm_passengers": 220289,
+      "reason": "below traffic floor"
+     },
+     {
+      "iata": "SAF",
+      "name": "Santa Fe Municipal Airport",
+      "state": "NM",
+      "ltm_passengers": 216138,
+      "reason": "below traffic floor"
+     },
+     {
+      "iata": "MGM",
+      "name": "Montgomery Regional (Dannelly Field) Airport",
+      "state": "AL",
+      "ltm_passengers": 212557,
+      "reason": "below traffic floor"
+     }
+    ],
+    "not_scored_note": "1083 airports in scope have some passenger traffic but were not scored (most are very small or seasonal). Only the 15 largest are listed; quote the total, not the list length."
+   },
+   "assumptions": [
+    "Higher score = stronger case for added terminal capacity (demand pressure, congestion, growth, size of prize).",
+    "Percentiles are always national, among 179 airports with at least 300,000 departing passengers/year; a regional ranking filters that national scoring afterwards.",
+    "Weights: demand_pressure 30%, congestion 25%, growth 25%, scale 20% (defaults)."
+   ],
+   "caveats": [
+    "For some airports, on-time data covers well under all departures (large carriers only).",
+    "Some airports carry a hand-written note that their binding constraint may not be the terminal; this does not change the score.",
+    "Taxi-out and delay are proxies for congestion, not measures of runway capacity.",
+    "This screens where capacity would be absorbed; it does not estimate construction cost, returns, or whether the terminal is the bottleneck.",
+    "Top 5 is NOT stable under +/-20% weight changes; treat adjacent ranks as ties."
+   ],
+   "data_as_of": {
+    "t100_through": "2026-07",
+    "t100_ltm_window": "2025-08 to 2026-07",
+    "otp_months": [
+     "2025-07",
+     "2025-09",
+     "2025-11",
+     "2026-01",
+     "2026-03",
+     "2026-05"
+    ],
+    "taf_edition": "FAA Terminal Area Forecast, 2025 edition (scenario 1, FY2025-2055)",
+    "faa_enplanements": "FAA CY2025 commercial service enplanements (cross-check only)"
+   },
+   "sources": [
+    "BTS T-100 Segment (All Carriers), transtats.bts.gov",
+    "BTS On-Time Performance (reporting carriers), transtats.bts.gov",
+    "FAA Terminal Area Forecast, taf.faa.gov"
+   ]
+  }
+ },
+ {
+  "name": "rank_airports",
+  "input": {
+   "region": "New England",
+   "top_n": 10
+  },
+  "output": {
+   "ok": true,
+   "data": {
+    "scope": "New England (CT, ME, MA, NH, RI, VT)",
+    "peer_set_size": 179,
+    "scored_in_scope": 8,
+    "weights_used_pct": {
+     "demand_pressure": 30,
+     "congestion": 25,
+     "growth": 25,
+     "scale": 20
+    },
+    "component_definitions": {
+     "demand_pressure": "Demand pressure",
+     "congestion": "Congestion",
+     "growth": "Growth outlook",
+     "scale": "Size of prize"
+    },
+    "ranked": [
+     {
+      "rank": 1,
+      "national_rank": 7,
+      "iata": "BOS",
+      "name": "Boston Logan International Airport",
+      "state": "MA",
+      "score": 72.5,
+      "confidence": "high",
+      "components": {
+       "demand_pressure": {
+        "score": 71,
+        "weight_pct": 30,
+        "points": 21.3
+       },
+       "congestion": {
+        "score": 84.7,
+        "weight_pct": 25,
+        "points": 21.2
+       },
+       "growth": {
+        "score": 46.2,
+        "weight_pct": 25,
+        "points": 11.5
+       },
+       "scale": {
+        "score": 92.2,
+        "weight_pct": 20,
+        "points": 18.4
+       }
+      },
+      "metrics": {
+       "load_factor": "81.3% (p81)",
+       "peak_month_load_factor": "85.5% (p66)",
+       "demand_supply_gap": "-0.5% (p62)",
+       "p90_taxi_out": "33.0 min (p84)",
+       "pct_dep_delayed_15": "23.0% (p81)",
+       "nas_delay_share": "28.6% (p92)",
+       "pax_growth_yoy": "-2.3% (p20)",
+       "taf_cagr_10y": "2.4% (p72)",
+       "forecast_added_enplanements": "5.6M (p93)",
+       "ltm_pax": "20.9M (p92)"
+      },
+      "strongest_signals": [
+       "FAA forecast added enplanements by 2035: 5.6M (93rd percentile)",
+       "Load factor (12 mo): 81.3% (81st percentile)",
+       "P90 taxi-out time: 33.0 min (84th percentile)"
+      ],
+      "flags": []
+     },
+     {
+      "rank": 2,
+      "national_rank": 32,
+      "iata": "BGR",
+      "name": "Bangor International Airport",
+      "state": "ME",
+      "score": 65,
+      "confidence": "high",
+      "components": {
+       "demand_pressure": {
+        "score": 67.1,
+        "weight_pct": 30,
+        "points": 20.1
+       },
+       "congestion": {
+        "score": 83.7,
+        "weight_pct": 25,
+        "points": 20.9
+       },
+       "growth": {
+        "score": 80.1,
+        "weight_pct": 25,
+        "points": 20
+       },
+       "scale": {
+        "score": 19.6,
+        "weight_pct": 20,
+        "points": 3.9
+       }
+      },
+      "metrics": {
+       "load_factor": "79.7% (p60)",
+       "peak_month_load_factor": "87.2% (p79)",
+       "demand_supply_gap": "-0.3% (p65)",
+       "p90_taxi_out": "33.0 min (p84)",
+       "pct_dep_delayed_15": "22.5% (p79)",
+       "nas_delay_share": "28.4% (p92)",
+       "pax_growth_yoy": "17.5% (p99)",
+       "taf_cagr_10y": "2.2% (p61)",
+       "forecast_added_enplanements": "103k (p21)",
+       "ltm_pax": "477k (p17)"
+      },
+      "strongest_signals": [
+       "Passenger growth, last 12 mo vs prior: 17.5% (99th percentile)",
+       "P90 taxi-out time: 33.0 min (84th percentile)",
+       "Departures delayed 15+ min: 22.5% (79th percentile)"
+      ],
+      "flags": []
+     },
+     {
+      "rank": 3,
+      "national_rank": 45,
+      "iata": "BTV",
+      "name": "Patrick Leahy Burlington International Airport",
+      "state": "VT",
+      "score": 61.4,
+      "confidence": "high",
+      "components": {
+       "demand_pressure": {
+        "score": 87.2,
+        "weight_pct": 30,
+        "points": 26.2
+       },
+       "congestion": {
+        "score": 74.8,
+        "weight_pct": 25,
+        "points": 18.7
+       },
+       "growth": {
+        "score": 39.6,
+        "weight_pct": 25,
+        "points": 9.9
+       },
+       "scale": {
+        "score": 33.4,
+        "weight_pct": 20,
+        "points": 6.7
+       }
+      },
+      "metrics": {
+       "load_factor": "81.3% (p81)",
+       "peak_month_load_factor": "88.1% (p85)",
+       "demand_supply_gap": "3.8% (p97)",
+       "p90_taxi_out": "41.0 min (p97)",
+       "pct_dep_delayed_15": "20.4% (p59)",
+       "nas_delay_share": "22.1% (p62)",
+       "pax_growth_yoy": "-1.8% (p24)",
+       "taf_cagr_10y": "2.1% (p56)",
+       "forecast_added_enplanements": "164k (p35)",
+       "ltm_pax": "701k (p31)"
+      },
+      "strongest_signals": [
+       "P90 taxi-out time: 41.0 min (97th percentile)",
+       "Passenger growth minus seat growth: 3.8% (97th percentile)",
+       "Load factor (12 mo): 81.3% (81st percentile)"
+      ],
+      "flags": []
+     },
+     {
+      "rank": 4,
+      "national_rank": 47,
+      "iata": "PWM",
+      "name": "Portland International Jetport",
+      "state": "ME",
+      "score": 60.5,
+      "confidence": "high",
+      "components": {
+       "demand_pressure": {
+        "score": 80.1,
+        "weight_pct": 30,
+        "points": 24
+       },
+       "congestion": {
+        "score": 59.7,
+        "weight_pct": 25,
+        "points": 14.9
+       },
+       "growth": {
+        "score": 48.9,
+        "weight_pct": 25,
+        "points": 12.2
+       },
+       "scale": {
+        "score": 46.9,
+        "weight_pct": 20,
+        "points": 9.4
+       }
+      },
+      "metrics": {
+       "load_factor": "81.7% (p84)",
+       "peak_month_load_factor": "88.9% (p93)",
+       "demand_supply_gap": "-0.5% (p62)",
+       "p90_taxi_out": "29.0 min (p72)",
+       "pct_dep_delayed_15": "18.5% (p35)",
+       "nas_delay_share": "26.1% (p85)",
+       "pax_growth_yoy": "0.7% (p50)",
+       "taf_cagr_10y": "2.0% (p48)",
+       "forecast_added_enplanements": "278k (p47)",
+       "ltm_pax": "1.3M (p47)"
+      },
+      "strongest_signals": [
+       "Load factor (12 mo): 81.7% (84th percentile)",
+       "Peak-month load factor: 88.9% (93rd percentile)",
+       "P90 taxi-out time: 29.0 min (72nd percentile)"
+      ],
+      "flags": []
+     },
+     {
+      "rank": 5,
+      "national_rank": 75,
+      "iata": "BDL",
+      "name": "Bradley International Airport",
+      "state": "CT",
+      "score": 52.7,
+      "confidence": "high",
+      "components": {
+       "demand_pressure": {
+        "score": 81.3,
+        "weight_pct": 30,
+        "points": 24.4
+       },
+       "congestion": {
+        "score": 46.1,
+        "weight_pct": 25,
+        "points": 11.5
+       },
+       "growth": {
+        "score": 14.4,
+        "weight_pct": 25,
+        "points": 3.6
+       },
+       "scale": {
+        "score": 65.7,
+        "weight_pct": 20,
+        "points": 13.1
+       }
+      },
+      "metrics": {
+       "load_factor": "81.4% (p82)",
+       "peak_month_load_factor": "86.0% (p72)",
+       "demand_supply_gap": "2.2% (p90)",
+       "p90_taxi_out": "25.0 min (p43)",
+       "pct_dep_delayed_15": "18.1% (p29)",
+       "nas_delay_share": "26.5% (p88)",
+       "pax_growth_yoy": "-4.3% (p10)",
+       "taf_cagr_10y": "1.5% (p19)",
+       "forecast_added_enplanements": "523k (p63)",
+       "ltm_pax": "3.2M (p70)"
+      },
+      "strongest_signals": [
+       "Load factor (12 mo): 81.4% (82nd percentile)",
+       "Passenger growth minus seat growth: 2.2% (90th percentile)",
+       "Peak-month load factor: 86.0% (72nd percentile)"
+      ],
+      "flags": []
+     },
+     {
+      "rank": 6,
+      "national_rank": 91,
+      "iata": "HVN",
+      "name": "Tweed New Haven Airport",
+      "state": "CT",
+      "score": 49.2,
+      "confidence": "low",
+      "components": {
+       "demand_pressure": {
+        "score": 59,
+        "weight_pct": 40,
+        "points": 23.6
+       },
+       "congestion": {
+        "score": null,
+        "weight_pct": 0,
+        "points": 0
+       },
+       "growth": {
+        "score": 52.7,
+        "weight_pct": 33.3,
+        "points": 17.6
+       },
+       "scale": {
+        "score": 30.1,
+        "weight_pct": 26.7,
+        "points": 8
+       }
+      },
+      "metrics": {
+       "load_factor": "78.0% (p44)",
+       "peak_month_load_factor": "82.9% (p39)",
+       "demand_supply_gap": "4.3% (p98)",
+       "p90_taxi_out": "n/a",
+       "pct_dep_delayed_15": "n/a",
+       "nas_delay_share": "n/a",
+       "pax_growth_yoy": "3.6% (p74)",
+       "taf_cagr_10y": "1.8% (p32)",
+       "forecast_added_enplanements": "139k (p28)",
+       "ltm_pax": "730k (p33)"
+      },
+      "strongest_signals": [
+       "Passenger growth minus seat growth: 4.3% (98th percentile)",
+       "Passenger growth, last 12 mo vs prior: 3.6% (74th percentile)"
+      ],
+      "flags": [
+       "[single_season_otp] Congestion is based on 0 month(s) of on-time data, so it may reflect one season.",
+       "[missing_component] No data for: Congestion; score re-weighted over the rest."
+      ]
+     },
+     {
+      "rank": 7,
+      "national_rank": 94,
+      "iata": "PVD",
+      "name": "Rhode Island T. F. Green International Airport",
+      "state": "RI",
+      "score": 48.8,
+      "confidence": "high",
+      "components": {
+       "demand_pressure": {
+        "score": 59.3,
+        "weight_pct": 30,
+        "points": 17.8
+       },
+       "congestion": {
+        "score": 53.7,
+        "weight_pct": 25,
+        "points": 13.4
+       },
+       "growth": {
+        "score": 26.2,
+        "weight_pct": 25,
+        "points": 6.6
+       },
+       "scale": {
+        "score": 55.3,
+        "weight_pct": 20,
+        "points": 11.1
+       }
+      },
+      "metrics": {
+       "load_factor": "78.0% (p44)",
+       "peak_month_load_factor": "84.6% (p57)",
+       "demand_supply_gap": "0.9% (p83)",
+       "p90_taxi_out": "24.0 min (p36)",
+       "pct_dep_delayed_15": "20.1% (p56)",
+       "nas_delay_share": "25.7% (p84)",
+       "pax_growth_yoy": "-1.3% (p30)",
+       "taf_cagr_10y": "1.5% (p22)",
+       "forecast_added_enplanements": "348k (p53)",
+       "ltm_pax": "2.1M (p59)"
+      },
+      "strongest_signals": [
+       "Passenger growth minus seat growth: 0.9% (83rd percentile)",
+       "Share of delay minutes from air-system/volume (NAS): 25.7% (84th percentile)",
+       "Passengers (12 mo): 2.1M (59th percentile)"
+      ],
+      "flags": []
+     },
+     {
+      "rank": 8,
+      "national_rank": 149,
+      "iata": "MHT",
+      "name": "Manchester-Boston Regional Airport",
+      "state": "NH",
+      "score": 35,
+      "confidence": "high",
+      "components": {
+       "demand_pressure": {
+        "score": 41,
+        "weight_pct": 30,
+        "points": 12.3
+       },
+       "congestion": {
+        "score": 38.9,
+        "weight_pct": 25,
+        "points": 9.7
+       },
+       "growth": {
+        "score": 31.6,
+        "weight_pct": 25,
+        "points": 7.9
+       },
+       "scale": {
+        "score": 25.3,
+        "weight_pct": 20,
+        "points": 5.1
+       }
+      },
+      "metrics": {
+       "load_factor": "74.9% (p17)",
+       "peak_month_load_factor": "84.2% (p53)",
+       "demand_supply_gap": "-0.6% (p61)",
+       "p90_taxi_out": "23.0 min (p27)",
+       "pct_dep_delayed_15": "17.4% (p23)",
+       "nas_delay_share": "29.0% (p95)",
+       "pax_growth_yoy": "-0.0% (p40)",
+       "taf_cagr_10y": "1.6% (p23)",
+       "forecast_added_enplanements": "114k (p23)",
+       "ltm_pax": "668k (p29)"
+      },
+      "strongest_signals": [
+       "Share of delay minutes from air-system/volume (NAS): 29.0% (95th percentile)",
+       "Passenger growth minus seat growth: -0.6% (61st percentile)",
+       "Peak-month load factor: 84.2% (53rd percentile)"
+      ],
+      "flags": []
+     }
+    ],
+    "sensitivity": {
+     "top_k": 5,
+     "shift": "+/-20%",
+     "stable": true,
+     "rows": [
+      {
+       "iata": "BOS",
+       "base_rank": 1,
+       "rank_range": [
+        1,
+        1
+       ],
+       "share_in_top_k": 1
+      },
+      {
+       "iata": "BGR",
+       "base_rank": 2,
+       "rank_range": [
+        2,
+        2
+       ],
+       "share_in_top_k": 1
+      },
+      {
+       "iata": "BTV",
+       "base_rank": 3,
+       "rank_range": [
+        3,
+        3
+       ],
+       "share_in_top_k": 1
+      },
+      {
+       "iata": "PWM",
+       "base_rank": 4,
+       "rank_range": [
+        4,
+        4
+       ],
+       "share_in_top_k": 1
+      },
+      {
+       "iata": "BDL",
+       "base_rank": 5,
+       "rank_range": [
+        5,
+        5
+       ],
+       "share_in_top_k": 1
+      }
+     ]
+    },
+    "not_scored_in_scope_total": 65,
+    "not_scored_in_scope_listed": [
+     {
+      "iata": "ACK",
+      "name": "Nantucket Memorial Airport",
+      "state": "MA",
+      "ltm_passengers": 155452,
+      "reason": "below traffic floor"
+     },
+     {
+      "iata": "ORH",
+      "name": "Worcester Regional Airport",
+      "state": "MA",
+      "ltm_passengers": 116147,
+      "reason": "below traffic floor"
+     },
+     {
+      "iata": "MVY",
+      "name": null,
+      "state": "MA",
+      "ltm_passengers": 86348,
+      "reason": "below traffic floor"
+     },
+     {
+      "iata": "PSM",
+      "name": "Portsmouth International Airport at Pease",
+      "state": "NH",
+      "ltm_passengers": 85953,
+      "reason": "below traffic floor"
+     },
+     {
+      "iata": "HYA",
+      "name": "Cape Cod Gateway Airport",
+      "state": "MA",
+      "ltm_passengers": 33093,
+      "reason": "below traffic floor"
+     },
+     {
+      "iata": "PQI",
+      "name": "Presque Isle International Airport",
+      "state": "ME",
+      "ltm_passengers": 21270,
+      "reason": "below traffic floor"
+     },
+     {
+      "iata": "BED",
+      "name": "Laurence G Hanscom Field",
+      "state": "MA",
+      "ltm_passengers": 20331,
+      "reason": "below traffic floor"
+     },
+     {
+      "iata": "WST",
+      "name": "Westerly State Airport",
+      "state": "RI",
+      "ltm_passengers": 15764,
+      "reason": "below traffic floor"
+     },
+     {
+      "iata": "BID",
+      "name": null,
+      "state": "RI",
+      "ltm_passengers": 15315,
+      "reason": "below traffic floor"
+     },
+     {
+      "iata": "BHB",
+      "name": "Hancock County-Bar Harbor Airport",
+      "state": "ME",
+      "ltm_passengers": 9110,
+      "reason": "below traffic floor"
+     },
+     {
+      "iata": "LEB",
+      "name": "Lebanon Municipal Airport",
+      "state": "NH",
+      "ltm_passengers": 9074,
+      "reason": "below traffic floor"
+     },
+     {
+      "iata": "RKD",
+      "name": "Knox County Regional Airport",
+      "state": "ME",
+      "ltm_passengers": 6453,
+      "reason": "below traffic floor"
+     },
+     {
+      "iata": "PVC",
+      "name": null,
+      "state": "MA",
+      "ltm_passengers": 5165,
+      "reason": "below traffic floor"
+     },
+     {
+      "iata": "RUT",
+      "name": "Rutland - Southern Vermont Regional Airport",
+      "state": "VT",
+      "ltm_passengers": 4873,
+      "reason": "below traffic floor"
+     },
+     {
+      "iata": "AUG",
+      "name": "Augusta State Airport",
+      "state": "ME",
+      "ltm_passengers": 4055,
+      "reason": "below traffic floor"
+     }
+    ],
+    "not_scored_note": "65 airports in scope have some passenger traffic but were not scored (most are very small or seasonal). Only the 15 largest are listed; quote the total, not the list length."
+   },
+   "assumptions": [
+    "Higher score = stronger case for added terminal capacity (demand pressure, congestion, growth, size of prize).",
+    "Percentiles are always national, among 179 airports with at least 300,000 departing passengers/year; a regional ranking filters that national scoring afterwards.",
+    "Weights: demand_pressure 30%, congestion 25%, growth 25%, scale 20% (defaults).",
+    "Region = Connecticut, Maine, Massachusetts, New Hampshire, Rhode Island, Vermont."
+   ],
+   "caveats": [
+    "For some airports congestion rests on fewer than 6 months of on-time data, so it may reflect one season.",
+    "Taxi-out and delay are proxies for congestion, not measures of runway capacity.",
+    "This screens where capacity would be absorbed; it does not estimate construction cost, returns, or whether the terminal is the bottleneck.",
+    "Top 5 is stable when each weight is shifted by +/-20%."
+   ],
+   "data_as_of": {
+    "t100_through": "2026-07",
+    "t100_ltm_window": "2025-08 to 2026-07",
+    "otp_months": [
+     "2025-07",
+     "2025-09",
+     "2025-11",
+     "2026-01",
+     "2026-03",
+     "2026-05"
+    ],
+    "taf_edition": "FAA Terminal Area Forecast, 2025 edition (scenario 1, FY2025-2055)",
+    "faa_enplanements": "FAA CY2025 commercial service enplanements (cross-check only)"
+   },
+   "sources": [
+    "BTS T-100 Segment (All Carriers), transtats.bts.gov",
+    "BTS On-Time Performance (reporting carriers), transtats.bts.gov",
+    "FAA Terminal Area Forecast, taf.faa.gov"
+   ]
+  }
+ },
+ {
+  "name": "rank_airports",
+  "input": {
+   "region": "CA",
+   "weights": {
+    "growth": 0.6,
+    "congestion": 0.1
+   }
+  },
+  "output": {
+   "ok": true,
+   "data": {
+    "scope": "CA (CA)",
+    "peer_set_size": 179,
+    "scored_in_scope": 16,
+    "weights_used_pct": {
+     "demand_pressure": 25,
+     "congestion": 8.3,
+     "growth": 50,
+     "scale": 16.7
+    },
+    "component_definitions": {
+     "demand_pressure": "Demand pressure",
+     "congestion": "Congestion",
+     "growth": "Growth outlook",
+     "scale": "Size of prize"
+    },
+    "ranked": [
+     {
+      "rank": 1,
+      "national_rank": 6,
+      "iata": "SFO",
+      "name": "San Francisco International Airport",
+      "state": "CA",
+      "score": 77.8,
+      "confidence": "high",
+      "components": {
+       "demand_pressure": {
+        "score": 78.8,
+        "weight_pct": 25,
+        "points": 19.7
+       },
+       "congestion": {
+        "score": 76.7,
+        "weight_pct": 8.3,
+        "points": 6.4
+       },
+       "growth": {
+        "score": 71.3,
+        "weight_pct": 50,
+        "points": 35.7
+       },
+       "scale": {
+        "score": 96.4,
+        "weight_pct": 16.7,
+        "points": 16.1
+       }
+      },
+      "metrics": {
+       "load_factor": "82.1% (p88)",
+       "peak_month_load_factor": "87.1% (p78)",
+       "demand_supply_gap": "-0.1% (p67)",
+       "p90_taxi_out": "33.0 min (p84)",
+       "pct_dep_delayed_15": "21.2% (p68)",
+       "nas_delay_share": "24.4% (p78)",
+       "pax_growth_yoy": "0.6% (p49)",
+       "taf_cagr_10y": "2.8% (p94)",
+       "forecast_added_enplanements": "8.5M (p97)",
+       "ltm_pax": "26.5M (p96)"
+      },
+      "strongest_signals": [
+       "FAA forecast enplanement growth, 10-yr CAGR: 2.8% (94th percentile)",
+       "FAA forecast added enplanements by 2035: 8.5M (97th percentile)",
+       "Load factor (12 mo): 82.1% (88th percentile)"
+      ],
+      "flags": [
+       "[editorial_constraint] Editorial note (not data-derived): Closely spaced parallel runways and fog limit arrivals; a bigger terminal may not raise throughput."
+      ]
+     },
+     {
+      "rank": 2,
+      "national_rank": 36,
+      "iata": "LAX",
+      "name": "Los Angeles International Airport",
+      "state": "CA",
+      "score": 64.3,
+      "confidence": "high",
+      "components": {
+       "demand_pressure": {
+        "score": 80.9,
+        "weight_pct": 25,
+        "points": 20.2
+       },
+       "congestion": {
+        "score": 54.1,
+        "weight_pct": 8.3,
+        "points": 4.5
+       },
+       "growth": {
+        "score": 46.2,
+        "weight_pct": 50,
+        "points": 23.1
+       },
+       "scale": {
+        "score": 98.4,
+        "weight_pct": 16.7,
+        "points": 16.4
+       }
+      },
+      "metrics": {
+       "load_factor": "82.2% (p89)",
+       "peak_month_load_factor": "88.1% (p87)",
+       "demand_supply_gap": "-0.4% (p63)",
+       "p90_taxi_out": "27.0 min (p58)",
+       "pct_dep_delayed_15": "19.3% (p45)",
+       "nas_delay_share": "22.4% (p64)",
+       "pax_growth_yoy": "-4.0% (p10)",
+       "taf_cagr_10y": "2.5% (p82)",
+       "forecast_added_enplanements": "10.4M (p99)",
+       "ltm_pax": "36.0M (p98)"
+      },
+      "strongest_signals": [
+       "FAA forecast enplanement growth, 10-yr CAGR: 2.5% (82nd percentile)",
+       "FAA forecast added enplanements by 2035: 10.4M (99th percentile)",
+       "Load factor (12 mo): 82.2% (89th percentile)"
+      ],
+      "flags": []
+     },
+     {
+      "rank": 3,
+      "national_rank": 49,
+      "iata": "SAN",
+      "name": "San Diego International Airport",
+      "state": "CA",
+      "score": 61,
+      "confidence": "high",
+      "components": {
+       "demand_pressure": {
+        "score": 57.8,
+        "weight_pct": 25,
+        "points": 14.4
+       },
+       "congestion": {
+        "score": 79.3,
+        "weight_pct": 8.3,
+        "points": 6.6
+       },
+       "growth": {
+        "score": 51.8,
+        "weight_pct": 50,
+        "points": 25.9
+       },
+       "scale": {
+        "score": 84.3,
+        "weight_pct": 16.7,
+        "points": 14
+       }
+      },
+      "metrics": {
+       "load_factor": "79.7% (p63)",
+       "peak_month_load_factor": "84.0% (p51)",
+       "demand_supply_gap": "-0.8% (p57)",
+       "p90_taxi_out": "32.0 min (p82)",
+       "pct_dep_delayed_15": "23.5% (p84)",
+       "nas_delay_share": "22.5% (p65)",
+       "pax_growth_yoy": "5.5% (p87)",
+       "taf_cagr_10y": "1.4% (p17)",
+       "forecast_added_enplanements": "1.9M (p82)",
+       "ltm_pax": "13.4M (p87)"
+      },
+      "strongest_signals": [
+       "Passenger growth, last 12 mo vs prior: 5.5% (87th percentile)",
+       "FAA forecast added enplanements by 2035: 1.9M (82nd percentile)",
+       "Passengers (12 mo): 13.4M (87th percentile)"
+      ],
+      "flags": []
+     },
+     {
+      "rank": 4,
+      "national_rank": 59,
+      "iata": "FAT",
+      "name": "Fresno Yosemite International Airport",
+      "state": "CA",
+      "score": 58.2,
+      "confidence": "high",
+      "components": {
+       "demand_pressure": {
+        "score": 56.1,
+        "weight_pct": 25,
+        "points": 14
+       },
+       "congestion": {
+        "score": 38.9,
+        "weight_pct": 8.3,
+        "points": 3.2
+       },
+       "growth": {
+        "score": 64.2,
+        "weight_pct": 50,
+        "points": 32.1
+       },
+       "scale": {
+        "score": 53.2,
+        "weight_pct": 16.7,
+        "points": 8.9
+       }
+      },
+      "metrics": {
+       "load_factor": "78.8% (p52)",
+       "peak_month_load_factor": "88.5% (p90)",
+       "demand_supply_gap": "-2.5% (p28)",
+       "p90_taxi_out": "27.0 min (p58)",
+       "pct_dep_delayed_15": "16.6% (p18)",
+       "nas_delay_share": "20.3% (p42)",
+       "pax_growth_yoy": "0.2% (p44)",
+       "taf_cagr_10y": "2.5% (p85)",
+       "forecast_added_enplanements": "399k (p57)",
+       "ltm_pax": "1.4M (p48)"
+      },
+      "strongest_signals": [
+       "FAA forecast enplanement growth, 10-yr CAGR: 2.5% (85th percentile)",
+       "Peak-month load factor: 88.5% (90th percentile)",
+       "FAA forecast added enplanements by 2035: 399k (57th percentile)"
+      ],
+      "flags": []
+     },
+     {
+      "rank": 5,
+      "national_rank": 66,
+      "iata": "SNA",
+      "name": "John Wayne Orange County International Airport",
+      "state": "CA",
+      "score": 57.3,
+      "confidence": "high",
+      "components": {
+       "demand_pressure": {
+        "score": 58.3,
+        "weight_pct": 25,
+        "points": 14.6
+       },
+       "congestion": {
+        "score": 53.9,
+        "weight_pct": 8.3,
+        "points": 4.5
+       },
+       "growth": {
+        "score": 51,
+        "weight_pct": 50,
+        "points": 25.5
+       },
+       "scale": {
+        "score": 76.1,
+        "weight_pct": 16.7,
+        "points": 12.7
+       }
+      },
+      "metrics": {
+       "load_factor": "79.7% (p60)",
+       "peak_month_load_factor": "82.9% (p39)",
+       "demand_supply_gap": "0.5% (p75)",
+       "p90_taxi_out": "26.0 min (p50)",
+       "pct_dep_delayed_15": "18.8% (p38)",
+       "nas_delay_share": "29.0% (p94)",
+       "pax_growth_yoy": "2.6% (p69)",
+       "taf_cagr_10y": "1.8% (p33)",
+       "forecast_added_enplanements": "1.1M (p76)",
+       "ltm_pax": "5.5M (p77)"
+      },
+      "strongest_signals": [
+       "Passenger growth, last 12 mo vs prior: 2.6% (69th percentile)",
+       "FAA forecast added enplanements by 2035: 1.1M (76th percentile)",
+       "Passenger growth minus seat growth: 0.5% (75th percentile)"
+      ],
+      "flags": []
+     },
+     {
+      "rank": 6,
+      "national_rank": 74,
+      "iata": "STS",
+      "name": "Charles M. Schulz Sonoma County Airport",
+      "state": "CA",
+      "score": 55.7,
+      "confidence": "high",
+      "components": {
+       "demand_pressure": {
+        "score": 34.8,
+        "weight_pct": 25,
+        "points": 8.7
+       },
+       "congestion": {
+        "score": 41.9,
+        "weight_pct": 8.3,
+        "points": 3.5
+       },
+       "growth": {
+        "score": 79.8,
+        "weight_pct": 50,
+        "points": 39.9
+       },
+       "scale": {
+        "score": 21.5,
+        "weight_pct": 16.7,
+        "points": 3.6
+       }
+      },
+      "metrics": {
+       "load_factor": "75.1% (p20)",
+       "peak_month_load_factor": "79.7% (p11)",
+       "demand_supply_gap": "0.8% (p79)",
+       "p90_taxi_out": "27.0 min (p58)",
+       "pct_dep_delayed_15": "18.2% (p31)",
+       "nas_delay_share": "19.0% (p33)",
+       "pax_growth_yoy": "2.0% (p63)",
+       "taf_cagr_10y": "2.9% (p97)",
+       "forecast_added_enplanements": "136k (p27)",
+       "ltm_pax": "419k (p13)"
+      },
+      "strongest_signals": [
+       "FAA forecast enplanement growth, 10-yr CAGR: 2.9% (97th percentile)",
+       "Passenger growth, last 12 mo vs prior: 2.0% (63rd percentile)",
+       "Passenger growth minus seat growth: 0.8% (79th percentile)"
+      ],
+      "flags": []
+     },
+     {
+      "rank": 7,
+      "national_rank": 85,
+      "iata": "SMF",
+      "name": "Sacramento International Airport",
+      "state": "CA",
+      "score": 51.5,
+      "confidence": "high",
+      "components": {
+       "demand_pressure": {
+        "score": 47.8,
+        "weight_pct": 25,
+        "points": 12
+       },
+       "congestion": {
+        "score": 26.1,
+        "weight_pct": 8.3,
+        "points": 2.2
+       },
+       "growth": {
+        "score": 47.8,
+        "weight_pct": 50,
+        "points": 23.9
+       },
+       "scale": {
+        "score": 80.5,
+        "weight_pct": 16.7,
+        "points": 13.4
+       }
+      },
+      "metrics": {
+       "load_factor": "77.0% (p37)",
+       "peak_month_load_factor": "82.2% (p33)",
+       "demand_supply_gap": "0.7% (p78)",
+       "p90_taxi_out": "20.0 min (p11)",
+       "pct_dep_delayed_15": "18.7% (p37)",
+       "nas_delay_share": "19.0% (p34)",
+       "pax_growth_yoy": "-1.2% (p31)",
+       "taf_cagr_10y": "2.2% (p64)",
+       "forecast_added_enplanements": "1.7M (p81)",
+       "ltm_pax": "6.7M (p80)"
+      },
+      "strongest_signals": [
+       "FAA forecast enplanement growth, 10-yr CAGR: 2.2% (64th percentile)",
+       "FAA forecast added enplanements by 2035: 1.7M (81st percentile)",
+       "Passenger growth minus seat growth: 0.7% (78th percentile)"
+      ],
+      "flags": []
+     },
+     {
+      "rank": 8,
+      "national_rank": 88,
+      "iata": "SBP",
+      "name": "San Luis County Regional Airport",
+      "state": "CA",
+      "score": 50.8,
+      "confidence": "high",
+      "components": {
+       "demand_pressure": {
+        "score": 21,
+        "weight_pct": 25,
+        "points": 5.3
+       },
+       "congestion": {
+        "score": 62.3,
+        "weight_pct": 8.3,
+        "points": 5.2
+       },
+       "growth": {
+        "score": 75.3,
+        "weight_pct": 50,
+        "points": 37.7
+       },
+       "scale": {
+        "score": 16.3,
+        "weight_pct": 16.7,
+        "points": 2.7
+       }
+      },
+      "metrics": {
+       "load_factor": "75.3% (p21)",
+       "peak_month_load_factor": "81.9% (p29)",
+       "demand_supply_gap": "-4.1% (p12)",
+       "p90_taxi_out": "31.0 min (p80)",
+       "pct_dep_delayed_15": "19.2% (p44)",
+       "nas_delay_share": "22.3% (p64)",
+       "pax_growth_yoy": "6.4% (p90)",
+       "taf_cagr_10y": "2.2% (p61)",
+       "forecast_added_enplanements": "95k (p19)",
+       "ltm_pax": "415k (p12)"
+      },
+      "strongest_signals": [
+       "Passenger growth, last 12 mo vs prior: 6.4% (90th percentile)",
+       "FAA forecast enplanement growth, 10-yr CAGR: 2.2% (61st percentile)",
+       "P90 taxi-out time: 31.0 min (80th percentile)"
+      ],
+      "flags": []
+     },
+     {
+      "rank": 9,
+      "national_rank": 100,
+      "iata": "MRY",
+      "name": "Monterey Regional Airport",
+      "state": "CA",
+      "score": 47,
+      "confidence": "high",
+      "components": {
+       "demand_pressure": {
+        "score": 64,
+        "weight_pct": 25,
+        "points": 16
+       },
+       "congestion": {
+        "score": 33.6,
+        "weight_pct": 8.3,
+        "points": 2.8
+       },
+       "growth": {
+        "score": 53.3,
+        "weight_pct": 50,
+        "points": 26.7
+       },
+       "scale": {
+        "score": 9.3,
+        "weight_pct": 16.7,
+        "points": 1.5
+       }
+      },
+      "metrics": {
+       "load_factor": "76.9% (p35)",
+       "peak_month_load_factor": "86.3% (p73)",
+       "demand_supply_gap": "3.0% (p93)",
+       "p90_taxi_out": "28.0 min (p65)",
+       "pct_dep_delayed_15": "14.7% (p6)",
+       "nas_delay_share": "17.6% (p26)",
+       "pax_growth_yoy": "2.2% (p66)",
+       "taf_cagr_10y": "1.9% (p40)",
+       "forecast_added_enplanements": "67k (p13)",
+       "ltm_pax": "332k (p4)"
+      },
+      "strongest_signals": [
+       "Passenger growth, last 12 mo vs prior: 2.2% (66th percentile)",
+       "Passenger growth minus seat growth: 3.0% (93rd percentile)",
+       "Peak-month load factor: 86.3% (73rd percentile)"
+      ],
+      "flags": []
+     },
+     {
+      "rank": 10,
+      "national_rank": 102,
+      "iata": "OAK",
+      "name": "Oakland San Francisco Bay Airport",
+      "state": "CA",
+      "score": 46.4,
+      "confidence": "high",
+      "components": {
+       "demand_pressure": {
+        "score": 34.8,
+        "weight_pct": 25,
+        "points": 8.7
+       },
+       "congestion": {
+        "score": 34.4,
+        "weight_pct": 8.3,
+        "points": 2.9
+       },
+       "growth": {
+        "score": 44.6,
+        "weight_pct": 50,
+        "points": 22.3
+       },
+       "scale": {
+        "score": 75.5,
+        "weight_pct": 16.7,
+        "points": 12.6
+       }
+      },
+      "metrics": {
+       "load_factor": "74.4% (p13)",
+       "peak_month_load_factor": "78.4% (p7)",
+       "demand_supply_gap": "2.9% (p92)",
+       "p90_taxi_out": "17.0 min (p3)",
+       "pct_dep_delayed_15": "21.7% (p73)",
+       "nas_delay_share": "15.5% (p18)",
+       "pax_growth_yoy": "-14.1% (p1)",
+       "taf_cagr_10y": "2.7% (p89)",
+       "forecast_added_enplanements": "1.4M (p78)",
+       "ltm_pax": "4.1M (p72)"
+      },
+      "strongest_signals": [
+       "FAA forecast enplanement growth, 10-yr CAGR: 2.7% (89th percentile)",
+       "Passenger growth minus seat growth: 2.9% (92nd percentile)",
+       "FAA forecast added enplanements by 2035: 1.4M (78th percentile)"
+      ],
+      "flags": []
+     }
+    ],
+    "sensitivity": {
+     "top_k": 5,
+     "shift": "+/-20%",
+     "stable": true,
+     "rows": [
+      {
+       "iata": "SFO",
+       "base_rank": 1,
+       "rank_range": [
+        1,
+        1
+       ],
+       "share_in_top_k": 1
+      },
+      {
+       "iata": "LAX",
+       "base_rank": 2,
+       "rank_range": [
+        2,
+        2
+       ],
+       "share_in_top_k": 1
+      },
+      {
+       "iata": "SAN",
+       "base_rank": 3,
+       "rank_range": [
+        3,
+        3
+       ],
+       "share_in_top_k": 1
+      },
+      {
+       "iata": "FAT",
+       "base_rank": 4,
+       "rank_range": [
+        4,
+        5
+       ],
+       "share_in_top_k": 1
+      },
+      {
+       "iata": "SNA",
+       "base_rank": 5,
+       "rank_range": [
+        4,
+        6
+       ],
+       "share_in_top_k": 0.8
+      }
+     ]
+    },
+    "not_scored_in_scope_total": 61,
+    "not_scored_in_scope_listed": [
+     {
+      "iata": "BFL",
+      "name": "Meadows Field",
+      "state": "CA",
+      "ltm_passengers": 206767,
+      "reason": "below traffic floor"
+     },
+     {
+      "iata": "ACV",
+      "name": "California Redwood Coast-Humboldt County Airport",
+      "state": "CA",
+      "ltm_passengers": 137315,
+      "reason": "below traffic floor"
+     },
+     {
+      "iata": "CLD",
+      "name": "McClellan-Palomar Airport",
+      "state": "CA",
+      "ltm_passengers": 104345,
+      "reason": "below traffic floor"
+     },
+     {
+      "iata": "RDD",
+      "name": "Redding Municipal Airport",
+      "state": "CA",
+      "ltm_passengers": 96335,
+      "reason": "below traffic floor"
+     },
+     {
+      "iata": "SCK",
+      "name": "Stockton Metropolitan Airport",
+      "state": "CA",
+      "ltm_passengers": 66873,
+      "reason": "below traffic floor"
+     },
+     {
+      "iata": "SBD",
+      "name": "San Bernardino International Airport",
+      "state": "CA",
+      "ltm_passengers": 33452,
+      "reason": "below traffic floor"
+     },
+     {
+      "iata": "SMX",
+      "name": "Santa Maria Public Airport Captain G Allan Hancock Field",
+      "state": "CA",
+      "ltm_passengers": 25235,
+      "reason": "below traffic floor"
+     },
+     {
+      "iata": "BIH",
+      "name": "Eastern Sierra Regional Airport",
+      "state": "CA",
+      "ltm_passengers": 16687,
+      "reason": "below traffic floor"
+     },
+     {
+      "iata": "NKX",
+      "name": "Miramar Marine Corps Air Station - Mitscher Field",
+      "state": "CA",
+      "ltm_passengers": 14576,
+      "reason": "below traffic floor"
+     },
+     {
+      "iata": "CCR",
+      "name": "Buchanan Field",
+      "state": "CA",
+      "ltm_passengers": 12258,
+      "reason": "below traffic floor"
+     },
+     {
+      "iata": "SMO",
+      "name": "Santa Monica Municipal Airport",
+      "state": "CA",
+      "ltm_passengers": 10713,
+      "reason": "below traffic floor"
+     },
+     {
+      "iata": "APC",
+      "name": null,
+      "state": "CA",
+      "ltm_passengers": 8049,
+      "reason": "below traffic floor"
+     },
+     {
+      "iata": "CEC",
+      "name": "Jack Mc Namara Field Airport",
+      "state": "CA",
+      "ltm_passengers": 7613,
+      "reason": "below traffic floor"
+     },
+     {
+      "iata": "HHR",
+      "name": "Jack Northrop Field Hawthorne Municipal Airport",
+      "state": "CA",
+      "ltm_passengers": 6801,
+      "reason": "below traffic floor"
+     },
+     {
+      "iata": "MCE",
+      "name": "Merced Regional Macready Field",
+      "state": "CA",
+      "ltm_passengers": 6566,
+      "reason": "below traffic floor"
+     }
+    ],
+    "not_scored_note": "61 airports in scope have some passenger traffic but were not scored (most are very small or seasonal). Only the 15 largest are listed; quote the total, not the list length."
+   },
+   "assumptions": [
+    "Higher score = stronger case for added terminal capacity (demand pressure, congestion, growth, size of prize).",
+    "Percentiles are always national, among 179 airports with at least 300,000 departing passengers/year; a regional ranking filters that national scoring afterwards.",
+    "Weights: demand_pressure 25%, congestion 8%, growth 50%, scale 17% (user override).",
+    "Region = California."
+   ],
+   "caveats": [
+    "Some airports carry a hand-written note that their binding constraint may not be the terminal; this does not change the score.",
+    "Taxi-out and delay are proxies for congestion, not measures of runway capacity.",
+    "This screens where capacity would be absorbed; it does not estimate construction cost, returns, or whether the terminal is the bottleneck.",
+    "Top 5 is stable when each weight is shifted by +/-20%."
+   ],
+   "data_as_of": {
+    "t100_through": "2026-07",
+    "t100_ltm_window": "2025-08 to 2026-07",
+    "otp_months": [
+     "2025-07",
+     "2025-09",
+     "2025-11",
+     "2026-01",
+     "2026-03",
+     "2026-05"
+    ],
+    "taf_edition": "FAA Terminal Area Forecast, 2025 edition (scenario 1, FY2025-2055)",
+    "faa_enplanements": "FAA CY2025 commercial service enplanements (cross-check only)"
+   },
+   "sources": [
+    "BTS T-100 Segment (All Carriers), transtats.bts.gov",
+    "BTS On-Time Performance (reporting carriers), transtats.bts.gov",
+    "FAA Terminal Area Forecast, taf.faa.gov"
+   ]
+  }
+ },
+ {
+  "name": "compare_airports",
+  "input": {
+   "airports": [
+    "LAX",
+    "SNA"
+   ]
+  },
+  "output": {
+   "ok": true,
+   "data": {
+    "airports": [
+     {
+      "iata": "LAX",
+      "name": "Los Angeles International Airport",
+      "city": "Los Angeles, CA",
+      "state": "CA",
+      "scale": {
+       "passengers_12mo": 36039571,
+       "passenger_departures_12mo": 253301,
+       "avg_seats_per_departure": 173.1,
+       "all_cargo_departures_12mo": 13833
+      },
+      "demand": {
+       "load_factor_pct": 82.2,
+       "peak_month_load_factor_pct": 88.1,
+       "pax_growth_yoy_pct": -4,
+       "seat_growth_yoy_pct": -3.6
+      },
+      "congestion": {
+       "on_time_flights_in_sample": 95008,
+       "on_time_coverage_pct": 74.6,
+       "avg_taxi_out_min": 17.8,
+       "p90_taxi_out_min": 27,
+       "avg_departure_delay_min": 14.8,
+       "pct_departures_delayed_15": 19.3,
+       "pct_cancelled": 1.2,
+       "nas_share_of_delay_pct": 22.4
+      },
+      "score": {
+       "total": 69,
+       "national_rank": 15,
+       "confidence": "high",
+       "components": {
+        "demand_pressure": 80.9,
+        "congestion": 54.1,
+        "growth": 46.2,
+        "scale": 98.4
+       }
+      },
+      "flags": []
+     },
+     {
+      "iata": "SNA",
+      "name": "John Wayne Orange County International Airport",
+      "city": "Santa Ana, CA",
+      "state": "CA",
+      "scale": {
+       "passengers_12mo": 5527071,
+       "passenger_departures_12mo": 50960,
+       "avg_seats_per_departure": 136.1,
+       "all_cargo_departures_12mo": 436
+      },
+      "demand": {
+       "load_factor_pct": 79.7,
+       "peak_month_load_factor_pct": 82.9,
+       "pax_growth_yoy_pct": 2.6,
+       "seat_growth_yoy_pct": 2.1
+      },
+      "congestion": {
+       "on_time_flights_in_sample": 22776,
+       "on_time_coverage_pct": 88.8,
+       "avg_taxi_out_min": 16.1,
+       "p90_taxi_out_min": 26,
+       "avg_departure_delay_min": 14.1,
+       "pct_departures_delayed_15": 18.8,
+       "pct_cancelled": 1.3,
+       "nas_share_of_delay_pct": 29
+      },
+      "score": {
+       "total": 58.9,
+       "national_rank": 55,
+       "confidence": "high",
+       "components": {
+        "demand_pressure": 58.3,
+        "congestion": 53.9,
+        "growth": 51,
+        "scale": 76.1
+       }
+      },
+      "flags": []
+     }
+    ],
+    "contrasts": [
+     {
+      "measure": "passengers_12mo",
+      "unit": "passengers",
+      "higher": "LAX",
+      "lower": "SNA",
+      "values": {
+       "LAX": 36039571,
+       "SNA": 5527071
+      },
+      "ratio_high_to_low": 6.5
+     },
+     {
+      "measure": "load_factor",
+      "unit": "%",
+      "higher": "LAX",
+      "lower": "SNA",
+      "values": {
+       "LAX": 82.2,
+       "SNA": 79.7
+      },
+      "ratio_high_to_low": 1
+     },
+     {
+      "measure": "avg_taxi_out",
+      "unit": "min",
+      "higher": "LAX",
+      "lower": "SNA",
+      "values": {
+       "LAX": 17.8,
+       "SNA": 16.1
+      },
+      "ratio_high_to_low": 1.1
+     },
+     {
+      "measure": "p90_taxi_out",
+      "unit": "min",
+      "higher": "LAX",
+      "lower": "SNA",
+      "values": {
+       "LAX": 27,
+       "SNA": 26
+      },
+      "ratio_high_to_low": 1
+     },
+     {
+      "measure": "avg_departure_delay",
+      "unit": "min",
+      "higher": "LAX",
+      "lower": "SNA",
+      "values": {
+       "LAX": 14.8,
+       "SNA": 14.1
+      },
+      "ratio_high_to_low": 1
+     },
+     {
+      "measure": "pct_departures_delayed_15",
+      "unit": "%",
+      "higher": "LAX",
+      "lower": "SNA",
+      "values": {
+       "LAX": 19.3,
+       "SNA": 18.8
+      },
+      "ratio_high_to_low": 1
+     },
+     {
+      "measure": "congestion_component_score",
+      "unit": "0-100 percentile score",
+      "higher": "LAX",
+      "lower": "SNA",
+      "values": {
+       "LAX": 54.1,
+       "SNA": 53.9
+      },
+      "ratio_high_to_low": 1
+     }
+    ]
+   },
+   "assumptions": [
+    "Volumes are departing passengers on passenger service (T-100 classes F+L) over the last 12 months; load factor = passengers / seats.",
+    "For all contrasts, a higher congestion value means MORE congested (longer taxi-out, more delay).",
+    "Congestion is measured on on-time-performance months available: 2025-07, 2025-09, 2025-11, 2026-01, 2026-03, 2026-05."
+   ],
+   "caveats": [
+    "On-time data covers large reporting carriers only (the on-time coverage share is listed for each airport), so smaller-carrier delays are missing.",
+    "Taxi-out and delay measure ground and departure-flow congestion, not runway or terminal capacity.",
+    "The airports differ a lot in scale (up to 5x in departures); per-flight measures are comparable, but total delay burden is larger at the bigger airport."
+   ],
+   "data_as_of": {
+    "t100_through": "2026-07",
+    "t100_ltm_window": "2025-08 to 2026-07",
+    "otp_months": [
+     "2025-07",
+     "2025-09",
+     "2025-11",
+     "2026-01",
+     "2026-03",
+     "2026-05"
+    ],
+    "taf_edition": "FAA Terminal Area Forecast, 2025 edition (scenario 1, FY2025-2055)",
+    "faa_enplanements": "FAA CY2025 commercial service enplanements (cross-check only)"
+   },
+   "sources": [
+    "BTS T-100 Segment (All Carriers), transtats.bts.gov",
+    "BTS On-Time Performance (reporting carriers), transtats.bts.gov"
+   ]
+  }
+ },
+ {
+  "name": "compare_airports",
+  "input": {
+   "airports": [
+    "jfk",
+    "EWR",
+    "LGA"
+   ]
+  },
+  "output": {
+   "ok": true,
+   "data": {
+    "airports": [
+     {
+      "iata": "JFK",
+      "name": "John F. Kennedy International Airport",
+      "city": "New York, NY",
+      "state": "NY",
+      "scale": {
+       "passengers_12mo": 29714424,
+       "passenger_departures_12mo": 205772,
+       "avg_seats_per_departure": 176.3,
+       "all_cargo_departures_12mo": 7595
+      },
+      "demand": {
+       "load_factor_pct": 81.9,
+       "peak_month_load_factor_pct": 87.6,
+       "pax_growth_yoy_pct": -5.3,
+       "seat_growth_yoy_pct": -4.6
+      },
+      "congestion": {
+       "on_time_flights_in_sample": 51404,
+       "on_time_coverage_pct": 49.6,
+       "avg_taxi_out_min": 27.7,
+       "p90_taxi_out_min": 44,
+       "avg_departure_delay_min": 18,
+       "pct_departures_delayed_15": 21.4,
+       "pct_cancelled": 3.4,
+       "nas_share_of_delay_pct": 28.7
+      },
+      "score": {
+       "total": 75.8,
+       "national_rank": 5,
+       "confidence": "medium",
+       "components": {
+        "demand_pressure": 76.7,
+        "congestion": 86.3,
+        "growth": 46.8,
+        "scale": 97.5
+       }
+      },
+      "flags": [
+       "[low_otp_coverage] On-time data covers only 50% of departures (large carriers only); congestion may be understated or skewed."
+      ]
+     },
+     {
+      "iata": "EWR",
+      "name": "Newark Liberty International Airport",
+      "city": "Newark, NJ",
+      "state": "NJ",
+      "scale": {
+       "passengers_12mo": 23617089,
+       "passenger_departures_12mo": 181770,
+       "avg_seats_per_departure": 154.8,
+       "all_cargo_departures_12mo": 7703
+      },
+      "demand": {
+       "load_factor_pct": 83.9,
+       "peak_month_load_factor_pct": 89.7,
+       "pax_growth_yoy_pct": 0.1,
+       "seat_growth_yoy_pct": -0.4
+      },
+      "congestion": {
+       "on_time_flights_in_sample": 61858,
+       "on_time_coverage_pct": 67.7,
+       "avg_taxi_out_min": 24.6,
+       "p90_taxi_out_min": 38,
+       "avg_departure_delay_min": 17.9,
+       "pct_departures_delayed_15": 20.6,
+       "pct_cancelled": 3.7,
+       "nas_share_of_delay_pct": 28.7
+      },
+      "score": {
+       "total": 77.1,
+       "national_rank": 4,
+       "confidence": "high",
+       "components": {
+        "demand_pressure": 88.7,
+        "congestion": 81,
+        "growth": 47.5,
+        "scale": 92
+       }
+      },
+      "flags": []
+     },
+     {
+      "iata": "LGA",
+      "name": "LaGuardia Airport",
+      "city": "New York, NY",
+      "state": "NY",
+      "scale": {
+       "passengers_12mo": 15997215,
+       "passenger_departures_12mo": 170202,
+       "avg_seats_per_departure": 116.9,
+       "all_cargo_departures_12mo": 1
+      },
+      "demand": {
+       "load_factor_pct": 80.4,
+       "peak_month_load_factor_pct": 88.4,
+       "pax_growth_yoy_pct": -2.4,
+       "seat_growth_yoy_pct": -0.4
+      },
+      "congestion": {
+       "on_time_flights_in_sample": 68795,
+       "on_time_coverage_pct": 80.7,
+       "avg_taxi_out_min": 25.7,
+       "p90_taxi_out_min": 42,
+       "avg_departure_delay_min": 20.5,
+       "pct_departures_delayed_15": 24.2,
+       "pct_cancelled": 5.5,
+       "nas_share_of_delay_pct": 29.5
+      },
+      "score": {
+       "total": 66.5,
+       "national_rank": 24,
+       "confidence": "high",
+       "components": {
+        "demand_pressure": 65.5,
+        "congestion": 93.6,
+        "growth": 23.5,
+        "scale": 87.8
+       }
+      },
+      "flags": [
+       "[editorial_constraint] Editorial note (not data-derived): Slot-controlled and runway/footprint constrained; added terminal capacity cannot add many more flights."
+      ]
+     }
+    ],
+    "contrasts": [
+     {
+      "measure": "passengers_12mo",
+      "unit": "passengers",
+      "higher": "JFK",
+      "lower": "LGA",
+      "values": {
+       "JFK": 29714424,
+       "EWR": 23617089,
+       "LGA": 15997215
+      },
+      "ratio_high_to_low": 1.9
+     },
+     {
+      "measure": "load_factor",
+      "unit": "%",
+      "higher": "EWR",
+      "lower": "LGA",
+      "values": {
+       "JFK": 81.9,
+       "EWR": 83.9,
+       "LGA": 80.4
+      },
+      "ratio_high_to_low": 1
+     },
+     {
+      "measure": "avg_taxi_out",
+      "unit": "min",
+      "higher": "JFK",
+      "lower": "EWR",
+      "values": {
+       "JFK": 27.7,
+       "EWR": 24.6,
+       "LGA": 25.7
+      },
+      "ratio_high_to_low": 1.1
+     },
+     {
+      "measure": "p90_taxi_out",
+      "unit": "min",
+      "higher": "JFK",
+      "lower": "EWR",
+      "values": {
+       "JFK": 44,
+       "EWR": 38,
+       "LGA": 42
+      },
+      "ratio_high_to_low": 1.2
+     },
+     {
+      "measure": "avg_departure_delay",
+      "unit": "min",
+      "higher": "LGA",
+      "lower": "EWR",
+      "values": {
+       "JFK": 18,
+       "EWR": 17.9,
+       "LGA": 20.5
+      },
+      "ratio_high_to_low": 1.1
+     },
+     {
+      "measure": "pct_departures_delayed_15",
+      "unit": "%",
+      "higher": "LGA",
+      "lower": "EWR",
+      "values": {
+       "JFK": 21.4,
+       "EWR": 20.6,
+       "LGA": 24.2
+      },
+      "ratio_high_to_low": 1.2
+     },
+     {
+      "measure": "congestion_component_score",
+      "unit": "0-100 percentile score",
+      "higher": "LGA",
+      "lower": "EWR",
+      "values": {
+       "JFK": 86.3,
+       "EWR": 81,
+       "LGA": 93.6
+      },
+      "ratio_high_to_low": 1.2
+     }
+    ]
+   },
+   "assumptions": [
+    "Volumes are departing passengers on passenger service (T-100 classes F+L) over the last 12 months; load factor = passengers / seats.",
+    "For all contrasts, a higher congestion value means MORE congested (longer taxi-out, more delay).",
+    "Congestion is measured on on-time-performance months available: 2025-07, 2025-09, 2025-11, 2026-01, 2026-03, 2026-05."
+   ],
+   "caveats": [
+    "On-time data covers large reporting carriers only (the on-time coverage share is listed for each airport), so smaller-carrier delays are missing.",
+    "Taxi-out and delay measure ground and departure-flow congestion, not runway or terminal capacity."
+   ],
+   "data_as_of": {
+    "t100_through": "2026-07",
+    "t100_ltm_window": "2025-08 to 2026-07",
+    "otp_months": [
+     "2025-07",
+     "2025-09",
+     "2025-11",
+     "2026-01",
+     "2026-03",
+     "2026-05"
+    ],
+    "taf_edition": "FAA Terminal Area Forecast, 2025 edition (scenario 1, FY2025-2055)",
+    "faa_enplanements": "FAA CY2025 commercial service enplanements (cross-check only)"
+   },
+   "sources": [
+    "BTS T-100 Segment (All Carriers), transtats.bts.gov",
+    "BTS On-Time Performance (reporting carriers), transtats.bts.gov"
+   ]
+  }
+ },
+ {
+  "name": "route_mix",
+  "input": {
+   "airport": "ANC"
+  },
+  "output": {
+   "ok": true,
+   "data": {
+    "airport": "ANC",
+    "service": "passenger",
+    "window": "last 12 months",
+    "long_haul_threshold_miles": 3000,
+    "departures_counted": 39532,
+    "long_haul": {
+     "departures": 1100,
+     "pct_of_departures": 2.8,
+     "passengers": 169043,
+     "pct_of_passengers": 6.1
+    },
+    "threshold_sensitivity": [
+     {
+      "miles": 1500,
+      "pct_of_departures": 19,
+      "pct_of_passengers": 38
+     },
+     {
+      "miles": 2000,
+      "pct_of_departures": 14.5,
+      "pct_of_passengers": 30.3
+     },
+     {
+      "miles": 2500,
+      "pct_of_departures": 9.7,
+      "pct_of_passengers": 20.9
+     },
+     {
+      "miles": 3000,
+      "pct_of_departures": 2.8,
+      "pct_of_passengers": 6.1
+     },
+     {
+      "miles": 3500,
+      "pct_of_departures": 0.3,
+      "pct_of_passengers": 0.4
+     },
+     {
+      "miles": 4000,
+      "pct_of_departures": 0.2,
+      "pct_of_passengers": 0.3
+     }
+    ],
+    "distance_bands": [
+     {
+      "band": "under 500 mi",
+      "departures": 19634,
+      "pct_of_departures": 49.7,
+      "pct_of_passengers": 18.1
+     },
+     {
+      "band": "500-1,499 mi",
+      "departures": 12378,
+      "pct_of_departures": 31.3,
+      "pct_of_passengers": 43.9
+     },
+     {
+      "band": "1,500-2,999 mi",
+      "departures": 6420,
+      "pct_of_departures": 16.2,
+      "pct_of_passengers": 31.9
+     },
+     {
+      "band": "3,000-3,999 mi",
+      "departures": 1020,
+      "pct_of_departures": 2.6,
+      "pct_of_passengers": 5.7
+     },
+     {
+      "band": "4,000+ mi",
+      "departures": 80,
+      "pct_of_departures": 0.2,
+      "pct_of_passengers": 0.3
+     }
+    ],
+    "international_pct_of_departures": 0.7,
+    "long_haul_share_by_scope_pct": {
+     "passenger_flights_pct": 2.8,
+     "all_cargo_flights_pct": 51.6,
+     "all_flights_pct": 29.5
+    },
+    "service_mix_all_flights": {
+     "passenger_departures": 39532,
+     "all_cargo_departures": 47717,
+     "all_cargo_freight_tons": 2850613
+    },
+    "top_long_haul_destinations": [
+     {
+      "dest": "DFW",
+      "city": "Dallas/Fort Worth, TX",
+      "miles": 3043,
+      "departures": 389,
+      "passengers": 69471
+     },
+     {
+      "dest": "ATL",
+      "city": "Atlanta, GA",
+      "miles": 3417,
+      "departures": 156,
+      "passengers": 29993
+     },
+     {
+      "dest": "IAH",
+      "city": "Houston, TX",
+      "miles": 3266,
+      "departures": 129,
+      "passengers": 17109
+     },
+     {
+      "dest": "IAD",
+      "city": "Washington, DC",
+      "miles": 3356,
+      "departures": 110,
+      "passengers": 15585
+     },
+     {
+      "dest": "EWR",
+      "city": "Newark, NJ",
+      "miles": 3370,
+      "departures": 101,
+      "passengers": 14036
+     },
+     {
+      "dest": "JFK",
+      "city": "New York, NY",
+      "miles": 3386,
+      "departures": 71,
+      "passengers": 8781
+     },
+     {
+      "dest": "FRA",
+      "city": "Frankfurt, Germany",
+      "miles": 4677,
+      "departures": 30,
+      "passengers": 7196
+     },
+     {
+      "dest": "HKG",
+      "city": "Hong Kong, Hong Kong",
+      "miles": 5081,
+      "departures": 14,
+      "passengers": 65
+     }
+    ]
+   },
+   "assumptions": [
+    "\"Long-haul\" = nonstop segment distance of 3000+ statute miles. There is no official definition; the sensitivity breakdown (1,500 to 4,000 miles) shows how the answer moves.",
+    "Scope = passenger/combination flights (T-100 classes F+L), departures from the airport; window = last 12 months.",
+    "Share is by departures performed on nonstop segments; the passenger share weights each segment by passengers carried."
+   ],
+   "caveats": [
+    "ANC has more all-cargo departures (47717) than passenger ones (39532), so the answer depends heavily on whether cargo is included: 2.8% of passenger flights, 51.6% of all-cargo flights and 29.5% of all flights are long-haul at this threshold.",
+    "Segment distance is the nonstop leg flown, not the passenger's full trip; a connecting passenger counts on each leg.",
+    "Only direct departures from this airport are counted (origin = this airport)."
+   ],
+   "data_as_of": {
+    "t100_through": "2026-07",
+    "t100_ltm_window": "2025-08 to 2026-07",
+    "otp_months": [
+     "2025-07",
+     "2025-09",
+     "2025-11",
+     "2026-01",
+     "2026-03",
+     "2026-05"
+    ],
+    "taf_edition": "FAA Terminal Area Forecast, 2025 edition (scenario 1, FY2025-2055)",
+    "faa_enplanements": "FAA CY2025 commercial service enplanements (cross-check only)"
+   },
+   "sources": [
+    "BTS T-100 Segment (All Carriers), transtats.bts.gov"
+   ]
+  }
+ },
+ {
+  "name": "route_mix",
+  "input": {
+   "airport": "ANC",
+   "service": "all",
+   "long_haul_miles": 2500
+  },
+  "output": {
+   "ok": true,
+   "data": {
+    "airport": "ANC",
+    "service": "all",
+    "window": "last 12 months",
+    "long_haul_threshold_miles": 2500,
+    "departures_counted": 87249,
+    "long_haul": {
+     "departures": 36075,
+     "pct_of_departures": 41.3,
+     "passengers": 582403,
+     "pct_of_passengers": 20.9
+    },
+    "threshold_sensitivity": [
+     {
+      "miles": 1500,
+      "pct_of_departures": 48,
+      "pct_of_passengers": 38
+     },
+     {
+      "miles": 2000,
+      "pct_of_departures": 46,
+      "pct_of_passengers": 30.3
+     },
+     {
+      "miles": 2500,
+      "pct_of_departures": 41.3,
+      "pct_of_passengers": 20.9
+     },
+     {
+      "miles": 3000,
+      "pct_of_departures": 29.5,
+      "pct_of_passengers": 6.1
+     },
+     {
+      "miles": 3500,
+      "pct_of_departures": 16.3,
+      "pct_of_passengers": 0.4
+     },
+     {
+      "miles": 4000,
+      "pct_of_departures": 11.5,
+      "pct_of_passengers": 0.3
+     }
+    ],
+    "distance_bands": [
+     {
+      "band": "under 500 mi",
+      "departures": 27918,
+      "pct_of_departures": 32,
+      "pct_of_passengers": 18.1
+     },
+     {
+      "band": "500-1,499 mi",
+      "departures": 17464,
+      "pct_of_departures": 20,
+      "pct_of_passengers": 43.9
+     },
+     {
+      "band": "1,500-2,999 mi",
+      "departures": 16124,
+      "pct_of_departures": 18.5,
+      "pct_of_passengers": 31.9
+     },
+     {
+      "band": "3,000-3,999 mi",
+      "departures": 15692,
+      "pct_of_departures": 18,
+      "pct_of_passengers": 5.7
+     },
+     {
+      "band": "4,000+ mi",
+      "departures": 10051,
+      "pct_of_departures": 11.5,
+      "pct_of_passengers": 0.3
+     }
+    ],
+    "international_pct_of_departures": 14.6,
+    "long_haul_share_by_scope_pct": {
+     "passenger_flights_pct": 9.7,
+     "all_cargo_flights_pct": 67.5,
+     "all_flights_pct": 41.3
+    },
+    "service_mix_all_flights": {
+     "passenger_departures": 39532,
+     "all_cargo_departures": 47717,
+     "all_cargo_freight_tons": 2850613
+    },
+    "top_long_haul_destinations": [
+     {
+      "dest": "ORD",
+      "city": "Chicago, IL",
+      "miles": 2846,
+      "departures": 8113,
+      "passengers": 113754
+     },
+     {
+      "dest": "SDF",
+      "city": "Louisville, KY",
+      "miles": 3122,
+      "departures": 2885,
+      "passengers": 0
+     },
+     {
+      "dest": "MIA",
+      "city": "Miami, FL",
+      "miles": 4004,
+      "departures": 2479,
+      "passengers": 0
+     },
+     {
+      "dest": "JFK",
+      "city": "New York, NY",
+      "miles": 3386,
+      "departures": 2452,
+      "passengers": 8783
+     },
+     {
+      "dest": "HKG",
+      "city": "Hong Kong, Hong Kong",
+      "miles": 5081,
+      "departures": 2132,
+      "passengers": 65
+     },
+     {
+      "dest": "DFW",
+      "city": "Dallas/Fort Worth, TX",
+      "miles": 3043,
+      "departures": 1709,
+      "passengers": 69472
+     },
+     {
+      "dest": "ICN",
+      "city": "Seoul, South Korea",
+      "miles": 3799,
+      "departures": 1682,
+      "passengers": 866
+     },
+     {
+      "dest": "TPE",
+      "city": "Taipei, Taiwan",
+      "miles": 4680,
+      "departures": 1606,
+      "passengers": 297
+     }
+    ]
+   },
+   "assumptions": [
+    "\"Long-haul\" = nonstop segment distance of 2500+ statute miles. There is no official definition; the sensitivity breakdown (1,500 to 4,000 miles) shows how the answer moves.",
+    "Scope = passenger and all-cargo flights combined; window = last 12 months.",
+    "Share is by departures performed on nonstop segments; the passenger share weights each segment by passengers carried."
+   ],
+   "caveats": [
+    "ANC has more all-cargo departures (47717) than passenger ones (39532), so the answer depends heavily on whether cargo is included: 9.7% of passenger flights, 67.5% of all-cargo flights and 41.3% of all flights are long-haul at this threshold.",
+    "Segment distance is the nonstop leg flown, not the passenger's full trip; a connecting passenger counts on each leg.",
+    "Only direct departures from this airport are counted (origin = this airport)."
+   ],
+   "data_as_of": {
+    "t100_through": "2026-07",
+    "t100_ltm_window": "2025-08 to 2026-07",
+    "otp_months": [
+     "2025-07",
+     "2025-09",
+     "2025-11",
+     "2026-01",
+     "2026-03",
+     "2026-05"
+    ],
+    "taf_edition": "FAA Terminal Area Forecast, 2025 edition (scenario 1, FY2025-2055)",
+    "faa_enplanements": "FAA CY2025 commercial service enplanements (cross-check only)"
+   },
+   "sources": [
+    "BTS T-100 Segment (All Carriers), transtats.bts.gov"
+   ]
+  }
+ },
+ {
+  "name": "route_mix",
+  "input": {
+   "airport": "SFO",
+   "year": 2025
+  },
+  "output": {
+   "ok": true,
+   "data": {
+    "airport": "SFO",
+    "service": "passenger",
+    "window": "calendar year 2025",
+    "long_haul_threshold_miles": 3000,
+    "departures_counted": 187766,
+    "long_haul": {
+     "departures": 24986,
+     "pct_of_departures": 13.3,
+     "passengers": 5953459,
+     "pct_of_passengers": 22.5
+    },
+    "threshold_sensitivity": [
+     {
+      "miles": 1500,
+      "pct_of_departures": 49.2,
+      "pct_of_passengers": 62.4
+     },
+     {
+      "miles": 2000,
+      "pct_of_departures": 38.2,
+      "pct_of_passengers": 50.9
+     },
+     {
+      "miles": 2500,
+      "pct_of_departures": 24.9,
+      "pct_of_passengers": 35.6
+     },
+     {
+      "miles": 3000,
+      "pct_of_departures": 13.3,
+      "pct_of_passengers": 22.5
+     },
+     {
+      "miles": 3500,
+      "pct_of_departures": 12.8,
+      "pct_of_passengers": 22
+     },
+     {
+      "miles": 4000,
+      "pct_of_departures": 12.8,
+      "pct_of_passengers": 22
+     }
+    ],
+    "distance_bands": [
+     {
+      "band": "under 500 mi",
+      "departures": 52050,
+      "pct_of_departures": 27.7,
+      "pct_of_passengers": 18.8
+     },
+     {
+      "band": "500-1,499 mi",
+      "departures": 43291,
+      "pct_of_departures": 23.1,
+      "pct_of_passengers": 18.9
+     },
+     {
+      "band": "1,500-2,999 mi",
+      "departures": 67439,
+      "pct_of_departures": 35.9,
+      "pct_of_passengers": 39.9
+     },
+     {
+      "band": "3,000-3,999 mi",
+      "departures": 879,
+      "pct_of_departures": 0.5,
+      "pct_of_passengers": 0.4
+     },
+     {
+      "band": "4,000+ mi",
+      "departures": 24107,
+      "pct_of_departures": 12.8,
+      "pct_of_passengers": 22
+     }
+    ],
+    "international_pct_of_departures": 20.7,
+    "long_haul_share_by_scope_pct": {
+     "passenger_flights_pct": 13.3,
+     "all_cargo_flights_pct": 38.4,
+     "all_flights_pct": 13.6
+    },
+    "service_mix_all_flights": {
+     "passenger_departures": 187766,
+     "all_cargo_departures": 2344,
+     "all_cargo_freight_tons": 103049
+    },
+    "top_long_haul_destinations": [
+     {
+      "dest": "TPE",
+      "city": "Taipei, Taiwan",
+      "miles": 6469,
+      "departures": 2500,
+      "passengers": 596172
+     },
+     {
+      "dest": "LHR",
+      "city": "London, United Kingdom",
+      "miles": 5368,
+      "departures": 2143,
+      "passengers": 524575
+     },
+     {
+      "dest": "ICN",
+      "city": "Seoul, South Korea",
+      "miles": 5659,
+      "departures": 1731,
+      "passengers": 396723
+     },
+     {
+      "dest": "HKG",
+      "city": "Hong Kong, Hong Kong",
+      "miles": 6926,
+      "departures": 1637,
+      "passengers": 439158
+     },
+     {
+      "dest": "NRT",
+      "city": "Tokyo, Japan",
+      "miles": 5124,
+      "departures": 1463,
+      "passengers": 303943
+     },
+     {
+      "dest": "FRA",
+      "city": "Frankfurt, Germany",
+      "miles": 5699,
+      "departures": 1205,
+      "passengers": 329621
+     },
+     {
+      "dest": "HND",
+      "city": "Tokyo, Japan",
+      "miles": 5160,
+      "departures": 1105,
+      "passengers": 223956
+     },
+     {
+      "dest": "SIN",
+      "city": "Singapore, Singapore",
+      "miles": 8440,
+      "departures": 1052,
+      "passengers": 240561
+     }
+    ]
+   },
+   "assumptions": [
+    "\"Long-haul\" = nonstop segment distance of 3000+ statute miles. There is no official definition; the sensitivity breakdown (1,500 to 4,000 miles) shows how the answer moves.",
+    "Scope = passenger/combination flights (T-100 classes F+L), departures from the airport; window = calendar year 2025.",
+    "Share is by departures performed on nonstop segments; the passenger share weights each segment by passengers carried."
+   ],
+   "caveats": [
+    "Including all-cargo flights, 13.6% of all departures are long-haul (passenger flights alone: 13.3%).",
+    "Segment distance is the nonstop leg flown, not the passenger's full trip; a connecting passenger counts on each leg.",
+    "Only direct departures from this airport are counted (origin = this airport)."
+   ],
+   "data_as_of": {
+    "t100_through": "2026-07",
+    "t100_ltm_window": "2025-08 to 2026-07",
+    "otp_months": [
+     "2025-07",
+     "2025-09",
+     "2025-11",
+     "2026-01",
+     "2026-03",
+     "2026-05"
+    ],
+    "taf_edition": "FAA Terminal Area Forecast, 2025 edition (scenario 1, FY2025-2055)",
+    "faa_enplanements": "FAA CY2025 commercial service enplanements (cross-check only)"
+   },
+   "sources": [
+    "BTS T-100 Segment (All Carriers), transtats.bts.gov"
+   ]
+  }
+ },
+ {
+  "name": "demand_gap",
+  "input": {
+   "airport": "SFO"
+  },
+  "output": {
+   "ok": true,
+   "data": {
+    "airport": "SFO",
+    "name": "San Francisco International Airport",
+    "window": "2025-08 to 2026-07",
+    "headline": {
+     "load_factor_pct": 82.1,
+     "peak_month_load_factor_pct": 87.1,
+     "months_above_target": 1,
+     "target_load_factor_pct": 85
+    },
+    "seat_shortfall_proxy": {
+     "seats_needed_to_bring_months_to_target": 70165,
+     "pct_of_annual_seats": 0.2,
+     "basis": "sum over months of max(0, passengers / 0.85 - seats)"
+    },
+    "growth": {
+     "passengers_yoy_pct": 0.6,
+     "seats_yoy_pct": 0.8
+    },
+    "monthly": [
+     {
+      "month": "2025-08",
+      "load_factor_pct": 83.7,
+      "seats": 2874821,
+      "passengers": 2405856,
+      "above_target": false,
+      "shortfall_seats": 0
+     },
+     {
+      "month": "2025-09",
+      "load_factor_pct": 80.2,
+      "seats": 2677317,
+      "passengers": 2147527,
+      "above_target": false,
+      "shortfall_seats": 0
+     },
+     {
+      "month": "2025-10",
+      "load_factor_pct": 82.5,
+      "seats": 2846138,
+      "passengers": 2348756,
+      "above_target": false,
+      "shortfall_seats": 0
+     },
+     {
+      "month": "2025-11",
+      "load_factor_pct": 81.3,
+      "seats": 2581950,
+      "passengers": 2099206,
+      "above_target": false,
+      "shortfall_seats": 0
+     },
+     {
+      "month": "2025-12",
+      "load_factor_pct": 84,
+      "seats": 2655117,
+      "passengers": 2231280,
+      "above_target": false,
+      "shortfall_seats": 0
+     },
+     {
+      "month": "2026-01",
+      "load_factor_pct": 75.7,
+      "seats": 2443574,
+      "passengers": 1849008,
+      "above_target": false,
+      "shortfall_seats": 0
+     },
+     {
+      "month": "2026-02",
+      "load_factor_pct": 79.7,
+      "seats": 2228123,
+      "passengers": 1774804,
+      "above_target": false,
+      "shortfall_seats": 0
+     },
+     {
+      "month": "2026-03",
+      "load_factor_pct": 84.5,
+      "seats": 2589387,
+      "passengers": 2187575,
+      "above_target": false,
+      "shortfall_seats": 0
+     },
+     {
+      "month": "2026-04",
+      "load_factor_pct": 80.4,
+      "seats": 2669813,
+      "passengers": 2147010,
+      "above_target": false,
+      "shortfall_seats": 0
+     },
+     {
+      "month": "2026-05",
+      "load_factor_pct": 81.7,
+      "seats": 2867424,
+      "passengers": 2342692,
+      "above_target": false,
+      "shortfall_seats": 0
+     },
+     {
+      "month": "2026-06",
+      "load_factor_pct": 87.1,
+      "seats": 2883434,
+      "passengers": 2510559,
+      "above_target": true,
+      "shortfall_seats": 70165
+     },
+     {
+      "month": "2026-07",
+      "load_factor_pct": 82.9,
+      "seats": 2948939,
+      "passengers": 2444332,
+      "above_target": false,
+      "shortfall_seats": 0
+     }
+    ],
+    "nearby_alternatives": [
+     {
+      "iata": "OAK",
+      "name": "Oakland San Francisco Bay Airport",
+      "miles_away": 11,
+      "passengers_12mo": 4145251,
+      "load_factor_pct": 74.4,
+      "pax_growth_yoy_pct": -14.1,
+      "p90_taxi_out_min": 17
+     },
+     {
+      "iata": "SJC",
+      "name": "Mineta San Jose International Airport",
+      "miles_away": 30,
+      "passengers_12mo": 4937455,
+      "load_factor_pct": 73.5,
+      "pax_growth_yoy_pct": -11.7,
+      "p90_taxi_out_min": 21
+     }
+    ],
+    "evidence": [
+     "Seats were 82.1% full on average over the last 12 months (higher than 88% of scored US airports).",
+     "1 of 12 months exceeded 85% load factor (2026-06: 87.1%).",
+     "Passengers changed 0.6% year over year versus 0.8% for seats offered: supply growing at least as fast as demand.",
+     "Ground congestion: P90 taxi-out 33 min (higher than 84% of scored airports); 21.2% of reporting-carrier departures delayed 15+ min.",
+     "Nearby airports have lower load factors (OAK 74.4%, SJC 73.5%), consistent with some demand already spilling to them."
+    ],
+    "editorial_constraint": "Closely spaced parallel runways and fog limit arrivals; a bigger terminal may not raise throughput.",
+    "cannot_be_measured_here": [
+     "True unconstrained demand (travellers who never booked or chose another mode)",
+     "Fare levels and yield (airfare data such as DB1B is not loaded)",
+     "Denied boarding, waitlists or gate/slot constraints",
+     "Cargo or international origin-destination demand beyond what appears in T-100 segments"
+    ]
+   },
+   "assumptions": [
+    "\"Unmet demand\" is not directly observable. This tool reports PROXIES: seats full above 85% load factor, demand growing faster than seats, ground congestion, and spill to nearby airports.",
+    "The seat shortfall proxy asks how many extra seats would have been needed to keep every month at or below 85% load factor. 85% is a rule-of-thumb assumption."
+   ],
+   "caveats": [
+    "Load factor above the target does not prove customers were turned away; airlines also fill planes by pricing.",
+    "The airport has a hand-written note that its binding constraint may not be the terminal (see editorial_constraint)."
+   ],
+   "data_as_of": {
+    "t100_through": "2026-07",
+    "t100_ltm_window": "2025-08 to 2026-07",
+    "otp_months": [
+     "2025-07",
+     "2025-09",
+     "2025-11",
+     "2026-01",
+     "2026-03",
+     "2026-05"
+    ],
+    "taf_edition": "FAA Terminal Area Forecast, 2025 edition (scenario 1, FY2025-2055)",
+    "faa_enplanements": "FAA CY2025 commercial service enplanements (cross-check only)"
+   },
+   "sources": [
+    "BTS T-100 Segment (All Carriers), transtats.bts.gov",
+    "BTS On-Time Performance (reporting carriers), transtats.bts.gov",
+    "OurAirports, ourairports.com/data"
+   ]
+  }
+ },
+ {
+  "name": "demand_gap",
+  "input": {
+   "airport": "BOS",
+   "target_load_factor": 0.8
+  },
+  "output": {
+   "ok": true,
+   "data": {
+    "airport": "BOS",
+    "name": "Boston Logan International Airport",
+    "window": "2025-08 to 2026-07",
+    "headline": {
+     "load_factor_pct": 81.3,
+     "peak_month_load_factor_pct": 85.5,
+     "months_above_target": 6,
+     "target_load_factor_pct": 80
+    },
+    "seat_shortfall_proxy": {
+     "seats_needed_to_bring_months_to_target": 637715,
+     "pct_of_annual_seats": 2.5,
+     "basis": "sum over months of max(0, passengers / 0.8 - seats)"
+    },
+    "growth": {
+     "passengers_yoy_pct": -2.3,
+     "seats_yoy_pct": -1.9
+    },
+    "monthly": [
+     {
+      "month": "2025-08",
+      "load_factor_pct": 85.5,
+      "seats": 2347199,
+      "passengers": 2006678,
+      "above_target": true,
+      "shortfall_seats": 161149
+     },
+     {
+      "month": "2025-09",
+      "load_factor_pct": 80.6,
+      "seats": 2169642,
+      "passengers": 1747904,
+      "above_target": true,
+      "shortfall_seats": 15238
+     },
+     {
+      "month": "2025-10",
+      "load_factor_pct": 84.3,
+      "seats": 2310092,
+      "passengers": 1947359,
+      "above_target": true,
+      "shortfall_seats": 124107
+     },
+     {
+      "month": "2025-11",
+      "load_factor_pct": 79.9,
+      "seats": 1995432,
+      "passengers": 1593788,
+      "above_target": false,
+      "shortfall_seats": 0
+     },
+     {
+      "month": "2025-12",
+      "load_factor_pct": 84.1,
+      "seats": 2035703,
+      "passengers": 1712353,
+      "above_target": true,
+      "shortfall_seats": 104738
+     },
+     {
+      "month": "2026-01",
+      "load_factor_pct": 74.1,
+      "seats": 1744281,
+      "passengers": 1291991,
+      "above_target": false,
+      "shortfall_seats": 0
+     },
+     {
+      "month": "2026-02",
+      "load_factor_pct": 79.3,
+      "seats": 1690650,
+      "passengers": 1340464,
+      "above_target": false,
+      "shortfall_seats": 0
+     },
+     {
+      "month": "2026-03",
+      "load_factor_pct": 79,
+      "seats": 2119075,
+      "passengers": 1673150,
+      "above_target": false,
+      "shortfall_seats": 0
+     },
+     {
+      "month": "2026-04",
+      "load_factor_pct": 79.5,
+      "seats": 2320032,
+      "passengers": 1845175,
+      "above_target": false,
+      "shortfall_seats": 0
+     },
+     {
+      "month": "2026-05",
+      "load_factor_pct": 79.1,
+      "seats": 2357997,
+      "passengers": 1865413,
+      "above_target": false,
+      "shortfall_seats": 0
+     },
+     {
+      "month": "2026-06",
+      "load_factor_pct": 82.8,
+      "seats": 2309615,
+      "passengers": 1911269,
+      "above_target": true,
+      "shortfall_seats": 79471
+     },
+     {
+      "month": "2026-07",
+      "load_factor_pct": 85.2,
+      "seats": 2363679,
+      "passengers": 2013353,
+      "above_target": true,
+      "shortfall_seats": 153012
+     }
+    ],
+    "nearby_alternatives": [
+     {
+      "iata": "MHT",
+      "name": "Manchester-Boston Regional Airport",
+      "miles_away": 45,
+      "passengers_12mo": 667630,
+      "load_factor_pct": 74.9,
+      "pax_growth_yoy_pct": 0,
+      "p90_taxi_out_min": 23
+     },
+     {
+      "iata": "PVD",
+      "name": "Rhode Island T. F. Green International Airport",
+      "miles_away": 49,
+      "passengers_12mo": 2074650,
+      "load_factor_pct": 78,
+      "pax_growth_yoy_pct": -1.3,
+      "p90_taxi_out_min": 24
+     }
+    ],
+    "evidence": [
+     "Seats were 81.3% full on average over the last 12 months (higher than 81% of scored US airports).",
+     "6 of 12 months exceeded 80% load factor (2025-08: 85.5%, 2025-09: 80.6%, 2025-10: 84.3%, 2025-12: 84.1%, 2026-06: 82.8%, 2026-07: 85.2%).",
+     "Passengers changed -2.3% year over year versus -1.9% for seats offered: supply growing at least as fast as demand.",
+     "Ground congestion: P90 taxi-out 33 min (higher than 84% of scored airports); 23% of reporting-carrier departures delayed 15+ min.",
+     "Nearby airports have lower load factors (MHT 74.9%, PVD 78%), consistent with some demand already spilling to them."
+    ],
+    "cannot_be_measured_here": [
+     "True unconstrained demand (travellers who never booked or chose another mode)",
+     "Fare levels and yield (airfare data such as DB1B is not loaded)",
+     "Denied boarding, waitlists or gate/slot constraints",
+     "Cargo or international origin-destination demand beyond what appears in T-100 segments"
+    ]
+   },
+   "assumptions": [
+    "\"Unmet demand\" is not directly observable. This tool reports PROXIES: seats full above 80% load factor, demand growing faster than seats, ground congestion, and spill to nearby airports.",
+    "The seat shortfall proxy asks how many extra seats would have been needed to keep every month at or below 80% load factor. 80% is a rule-of-thumb assumption."
+   ],
+   "caveats": [
+    "Load factor above the target does not prove customers were turned away; airlines also fill planes by pricing."
+   ],
+   "data_as_of": {
+    "t100_through": "2026-07",
+    "t100_ltm_window": "2025-08 to 2026-07",
+    "otp_months": [
+     "2025-07",
+     "2025-09",
+     "2025-11",
+     "2026-01",
+     "2026-03",
+     "2026-05"
+    ],
+    "taf_edition": "FAA Terminal Area Forecast, 2025 edition (scenario 1, FY2025-2055)",
+    "faa_enplanements": "FAA CY2025 commercial service enplanements (cross-check only)"
+   },
+   "sources": [
+    "BTS T-100 Segment (All Carriers), transtats.bts.gov",
+    "BTS On-Time Performance (reporting carriers), transtats.bts.gov",
+    "OurAirports, ourairports.com/data"
+   ]
+  }
+ },
+ {
+  "name": "estimate_upside",
+  "input": {
+   "airport": "BOS"
+  },
+  "output": {
+   "ok": true,
+   "data": {
+    "airport": "BOS",
+    "name": "Boston Logan International Airport",
+    "forecast": {
+     "enplanements_2025": 21200148,
+     "enplanements_2035": 26812236,
+     "added_enplanements_by_2035": 5612088,
+     "share_of_growth_counted": 1,
+     "forecast_year": 2035
+    },
+    "revenue_and_cost_source": "airport_filed",
+    "source_note": "Headline scenario uses BOS's own filed FY2025 revenue and cost per passenger; the optimistic, base and conservative scenarios are generic benchmarks for comparison.",
+    "scenarios": [
+     {
+      "id": "optimistic",
+      "label": "Optimistic",
+      "revenue_per_enplanement": 48.69,
+      "opex_per_enplanement": 23.85,
+      "operating_profit_per_enplanement": 24.84,
+      "operating_margin_pct": 51,
+      "capex_per_added_enplanement": 415,
+      "added_enplanements_counted": 5612088,
+      "added_annual_revenue_usd_m": 273.3,
+      "added_annual_operating_profit_usd_m": 139.4,
+      "capex_usd_m": 2329,
+      "simple_payback_years": 16.7,
+      "breakeven_capex_per_enplanement": 621,
+      "horizon_years": 25,
+      "basis": "Revenue and cost like Boston (FAA CATS FY2025). Build cost like Newark Terminal A measured against its gross new capacity ($2.7B for 13M+ passengers a year, about $208 per annual passenger, $415 per enplanement)."
+     },
+     {
+      "id": "base",
+      "label": "Base",
+      "revenue_per_enplanement": 34.28,
+      "opex_per_enplanement": 21.54,
+      "operating_profit_per_enplanement": 12.74,
+      "operating_margin_pct": 37.2,
+      "capex_per_added_enplanement": 510,
+      "added_enplanements_counted": 5612088,
+      "added_annual_revenue_usd_m": 192.4,
+      "added_annual_operating_profit_usd_m": 71.5,
+      "capex_usd_m": 2862.2,
+      "simple_payback_years": 40,
+      "breakeven_capex_per_enplanement": 319,
+      "horizon_years": 25,
+      "basis": "US national averages for all filing airports (FAA CATS FY2025). Build cost like Orlando Terminal C ($2.8B for 10-12M added passengers a year, about $254 per annual passenger, $510 per enplanement)."
+     },
+     {
+      "id": "conservative",
+      "label": "Conservative",
+      "revenue_per_enplanement": 27.45,
+      "opex_per_enplanement": 18.63,
+      "operating_profit_per_enplanement": 8.82,
+      "operating_margin_pct": 32.1,
+      "capex_per_added_enplanement": 1350,
+      "added_enplanements_counted": 5612088,
+      "added_annual_revenue_usd_m": 154.1,
+      "added_annual_operating_profit_usd_m": 49.5,
+      "capex_usd_m": 7576.3,
+      "simple_payback_years": 153.1,
+      "breakeven_capex_per_enplanement": 221,
+      "horizon_years": 25,
+      "basis": "Revenue and cost like Portland, Maine (FAA CATS FY2025). Build cost like Newark Terminal A measured against only the capacity it added over the terminal it replaced ($2.7B for about 4M added passengers a year, $675 per annual passenger, $1,350 per enplanement)."
+     }
+    ],
+    "airport_own_figures": {
+     "fy2025_cats": {
+      "revenue_per_enplanement": 48.69,
+      "opex_per_enplanement": 23.85,
+      "enplanements": 21823395
+     },
+     "scenario": {
+      "id": "airport_own_fy2025",
+      "label": "BOS at its own FY2025 revenue and cost",
+      "revenue_per_enplanement": 48.69,
+      "opex_per_enplanement": 23.85,
+      "operating_profit_per_enplanement": 24.84,
+      "operating_margin_pct": 51,
+      "capex_per_added_enplanement": 510,
+      "added_enplanements_counted": 5612088,
+      "added_annual_revenue_usd_m": 273.3,
+      "added_annual_operating_profit_usd_m": 139.4,
+      "capex_usd_m": 2862.2,
+      "simple_payback_years": 20.5,
+      "breakeven_capex_per_enplanement": 621,
+      "horizon_years": 25,
+      "basis": "BOS's own FAA CATS FY2025 revenue and cost per enplanement (cost before depreciation), with the base build cost, which is not airport-specific."
+     }
+    },
+    "reading_guide": "Payback is capital cost divided by added annual operating profit (before depreciation and debt service) at the 2035 run rate. Breakeven build cost is the most the project could cost per added annual enplanement and still be repaid by operating profit within the horizon; compare it with each scenario's build cost."
+   },
+   "assumptions": [
+    "Illustrative scenarios, not a valuation or a forecast. Added passengers are the FAA forecast growth from FY2025 to 2035, scaled by the share the project is assumed to enable (100%).",
+    "Revenue and operating cost per added passenger equal the scenario's average per-enplanement figures (FAA CATS FY2025). Operating cost excludes depreciation.",
+    "Capital cost per added annual enplanement comes from two recent large-hub terminal projects (Orlando, Newark). Two annual passengers are counted as one enplanement.",
+    "Payback ignores ramp-up, discounting, inflation, grants, passenger facility charges and how the project would be financed."
+   ],
+   "caveats": [
+    "These scenarios are identical for every airport except for the number of added passengers, so the payback years do not rank airports; the dollar upside scales with forecast growth. Use the investment score to rank.",
+    "Revenue per passenger varies widely between airports (FY2025 FAA CATS: $13.82 at Atlanta to $64.40 at JFK), so any generic figure can be far off for one airport.",
+    "Filed figures are one fiscal year of airport-wide averages; revenue and cost on added passengers can differ, and large hubs include non-passenger income such as parking and cargo. Where an airport already loses money before depreciation, expansion at its current economics does not pay back.",
+    "Build-cost anchors are two large-hub megaprojects from 2022-23. Costs at small airports, or for renovations rather than new terminals, can be very different.",
+    "Counting all forecast growth as dependent on the project is an upper bound; if the existing terminal can absorb part of it, lower the share.",
+    "Airline rates at many airports are set to recover capital costs, so a project's revenue can partly reflect cost recovery rather than profit.",
+    "This estimate is separate from the investment score and is not used in it."
+   ],
+   "data_as_of": {
+    "t100_through": "2026-07",
+    "t100_ltm_window": "2025-08 to 2026-07",
+    "otp_months": [
+     "2025-07",
+     "2025-09",
+     "2025-11",
+     "2026-01",
+     "2026-03",
+     "2026-05"
+    ],
+    "taf_edition": "FAA Terminal Area Forecast, 2025 edition (scenario 1, FY2025-2055)",
+    "faa_enplanements": "FAA CY2025 commercial service enplanements (cross-check only)"
+   },
+   "sources": [
+    "US national FY2025: operating revenue $34.28 and operating expense (excl. depreciation) $21.54 per enplanement, from FAA CATS Form 127 as summarised by DWU, dwuconsulting.com/videos/dwu-data-briefing-fifteen-years-of-airport-finance",
+    "Airport FY2025 figures (ATL, BOS, LAX, JFK, PWM, SNA): FAA CATS Form 127 as shown on dwuconsulting.com/airports/<code> (per-enplanement values calculated by DWU from the filed line items)",
+    "Orlando Terminal C: $2.8B, 15 gates, adds 10-12M passengers a year, constructconnect.com (Oct 2022)",
+    "Newark Terminal A: $2.7B, capacity above 13M a year versus 9M for the old terminal, constructiondive.com (2023)"
+   ]
+  }
+ },
+ {
+  "name": "estimate_upside",
+  "input": {
+   "airport": "EWR",
+   "share_of_forecast_growth": 0.5,
+   "custom": {
+    "revenue_per_enplanement": 40
+   }
+  },
+  "output": {
+   "ok": true,
+   "data": {
+    "airport": "EWR",
+    "name": "Newark Liberty International Airport",
+    "forecast": {
+     "enplanements_2025": 23530841,
+     "enplanements_2035": 28725638,
+     "added_enplanements_by_2035": 5194797,
+     "share_of_growth_counted": 0.5,
+     "forecast_year": 2035
+    },
+    "revenue_and_cost_source": "airport_filed",
+    "source_note": "Headline scenario uses EWR's own filed FY2025 revenue and cost per passenger; the optimistic, base and conservative scenarios are generic benchmarks for comparison.",
+    "scenarios": [
+     {
+      "id": "optimistic",
+      "label": "Optimistic",
+      "revenue_per_enplanement": 48.69,
+      "opex_per_enplanement": 23.85,
+      "operating_profit_per_enplanement": 24.84,
+      "operating_margin_pct": 51,
+      "capex_per_added_enplanement": 415,
+      "added_enplanements_counted": 2597399,
+      "added_annual_revenue_usd_m": 126.5,
+      "added_annual_operating_profit_usd_m": 64.5,
+      "capex_usd_m": 1077.9,
+      "simple_payback_years": 16.7,
+      "breakeven_capex_per_enplanement": 621,
+      "horizon_years": 25,
+      "basis": "Revenue and cost like Boston (FAA CATS FY2025). Build cost like Newark Terminal A measured against its gross new capacity ($2.7B for 13M+ passengers a year, about $208 per annual passenger, $415 per enplanement)."
+     },
+     {
+      "id": "base",
+      "label": "Base",
+      "revenue_per_enplanement": 34.28,
+      "opex_per_enplanement": 21.54,
+      "operating_profit_per_enplanement": 12.74,
+      "operating_margin_pct": 37.2,
+      "capex_per_added_enplanement": 510,
+      "added_enplanements_counted": 2597399,
+      "added_annual_revenue_usd_m": 89,
+      "added_annual_operating_profit_usd_m": 33.1,
+      "capex_usd_m": 1324.7,
+      "simple_payback_years": 40,
+      "breakeven_capex_per_enplanement": 319,
+      "horizon_years": 25,
+      "basis": "US national averages for all filing airports (FAA CATS FY2025). Build cost like Orlando Terminal C ($2.8B for 10-12M added passengers a year, about $254 per annual passenger, $510 per enplanement)."
+     },
+     {
+      "id": "conservative",
+      "label": "Conservative",
+      "revenue_per_enplanement": 27.45,
+      "opex_per_enplanement": 18.63,
+      "operating_profit_per_enplanement": 8.82,
+      "operating_margin_pct": 32.1,
+      "capex_per_added_enplanement": 1350,
+      "added_enplanements_counted": 2597399,
+      "added_annual_revenue_usd_m": 71.3,
+      "added_annual_operating_profit_usd_m": 22.9,
+      "capex_usd_m": 3506.5,
+      "simple_payback_years": 153.1,
+      "breakeven_capex_per_enplanement": 221,
+      "horizon_years": 25,
+      "basis": "Revenue and cost like Portland, Maine (FAA CATS FY2025). Build cost like Newark Terminal A measured against only the capacity it added over the terminal it replaced ($2.7B for about 4M added passengers a year, $675 per annual passenger, $1,350 per enplanement)."
+     },
+     {
+      "id": "custom",
+      "label": "Custom (user assumptions)",
+      "revenue_per_enplanement": 40,
+      "opex_per_enplanement": 21.54,
+      "operating_profit_per_enplanement": 18.46,
+      "operating_margin_pct": 46.2,
+      "capex_per_added_enplanement": 510,
+      "added_enplanements_counted": 2597399,
+      "added_annual_revenue_usd_m": 103.9,
+      "added_annual_operating_profit_usd_m": 47.9,
+      "capex_usd_m": 1324.7,
+      "simple_payback_years": 27.6,
+      "breakeven_capex_per_enplanement": 462,
+      "horizon_years": 25,
+      "basis": "Values supplied by the user; any value not supplied uses the base scenario."
+     }
+    ],
+    "airport_own_figures": {
+     "fy2025_cats": {
+      "revenue_per_enplanement": 60.4,
+      "opex_per_enplanement": 34.9,
+      "enplanements": 23612851
+     },
+     "scenario": {
+      "id": "airport_own_fy2025",
+      "label": "EWR at its own FY2025 revenue and cost",
+      "revenue_per_enplanement": 60.4,
+      "opex_per_enplanement": 34.9,
+      "operating_profit_per_enplanement": 25.5,
+      "operating_margin_pct": 42.2,
+      "capex_per_added_enplanement": 510,
+      "added_enplanements_counted": 2597399,
+      "added_annual_revenue_usd_m": 156.9,
+      "added_annual_operating_profit_usd_m": 66.2,
+      "capex_usd_m": 1324.7,
+      "simple_payback_years": 20,
+      "breakeven_capex_per_enplanement": 637,
+      "horizon_years": 25,
+      "basis": "EWR's own FAA CATS FY2025 revenue and cost per enplanement (cost before depreciation), with the base build cost, which is not airport-specific."
+     }
+    },
+    "reading_guide": "Payback is capital cost divided by added annual operating profit (before depreciation and debt service) at the 2035 run rate. Breakeven build cost is the most the project could cost per added annual enplanement and still be repaid by operating profit within the horizon; compare it with each scenario's build cost."
+   },
+   "assumptions": [
+    "Illustrative scenarios, not a valuation or a forecast. Added passengers are the FAA forecast growth from FY2025 to 2035, scaled by the share the project is assumed to enable (50%).",
+    "Revenue and operating cost per added passenger equal the scenario's average per-enplanement figures (FAA CATS FY2025). Operating cost excludes depreciation.",
+    "Capital cost per added annual enplanement comes from two recent large-hub terminal projects (Orlando, Newark). Two annual passengers are counted as one enplanement.",
+    "Payback ignores ramp-up, discounting, inflation, grants, passenger facility charges and how the project would be financed."
+   ],
+   "caveats": [
+    "These scenarios are identical for every airport except for the number of added passengers, so the payback years do not rank airports; the dollar upside scales with forecast growth. Use the investment score to rank.",
+    "Revenue per passenger varies widely between airports (FY2025 FAA CATS: $13.82 at Atlanta to $64.40 at JFK), so any generic figure can be far off for one airport.",
+    "Filed figures are one fiscal year of airport-wide averages; revenue and cost on added passengers can differ, and large hubs include non-passenger income such as parking and cargo. Where an airport already loses money before depreciation, expansion at its current economics does not pay back.",
+    "Build-cost anchors are two large-hub megaprojects from 2022-23. Costs at small airports, or for renovations rather than new terminals, can be very different.",
+    "Counting all forecast growth as dependent on the project is an upper bound; if the existing terminal can absorb part of it, lower the share.",
+    "Airline rates at many airports are set to recover capital costs, so a project's revenue can partly reflect cost recovery rather than profit.",
+    "This estimate is separate from the investment score and is not used in it."
+   ],
+   "data_as_of": {
+    "t100_through": "2026-07",
+    "t100_ltm_window": "2025-08 to 2026-07",
+    "otp_months": [
+     "2025-07",
+     "2025-09",
+     "2025-11",
+     "2026-01",
+     "2026-03",
+     "2026-05"
+    ],
+    "taf_edition": "FAA Terminal Area Forecast, 2025 edition (scenario 1, FY2025-2055)",
+    "faa_enplanements": "FAA CY2025 commercial service enplanements (cross-check only)"
+   },
+   "sources": [
+    "US national FY2025: operating revenue $34.28 and operating expense (excl. depreciation) $21.54 per enplanement, from FAA CATS Form 127 as summarised by DWU, dwuconsulting.com/videos/dwu-data-briefing-fifteen-years-of-airport-finance",
+    "Airport FY2025 figures (ATL, BOS, LAX, JFK, PWM, SNA): FAA CATS Form 127 as shown on dwuconsulting.com/airports/<code> (per-enplanement values calculated by DWU from the filed line items)",
+    "Orlando Terminal C: $2.8B, 15 gates, adds 10-12M passengers a year, constructconnect.com (Oct 2022)",
+    "Newark Terminal A: $2.7B, capacity above 13M a year versus 9M for the old terminal, constructiondive.com (2023)"
+   ]
+  }
+ },
+ {
+  "name": "get_methodology",
+  "input": {},
+  "output": {
+   "ok": true,
+   "data": {
+    "purpose": "Screening score for where extra terminal capacity would be absorbed by existing or forecast demand.",
+    "peer_set": "US airports with at least 300,000 departing passengers in the last 12 months and at least 10 months of data.",
+    "method": "Each metric becomes a national percentile (0-100). A component score is the weighted mean of its metric percentiles; the total is the weighted mean of component scores. Missing metrics are dropped and weights re-normalised, never counted as zero.",
+    "components": [
+     {
+      "id": "demand_pressure",
+      "label": "Demand pressure",
+      "default_weight_pct": 30,
+      "metrics": [
+       {
+        "id": "load_factor",
+        "label": "Load factor (12 mo)",
+        "weight_in_component_pct": 40
+       },
+       {
+        "id": "peak_month_load_factor",
+        "label": "Peak-month load factor",
+        "weight_in_component_pct": 30
+       },
+       {
+        "id": "demand_supply_gap",
+        "label": "Passenger growth minus seat growth",
+        "weight_in_component_pct": 30
+       }
+      ]
+     },
+     {
+      "id": "congestion",
+      "label": "Congestion",
+      "default_weight_pct": 25,
+      "metrics": [
+       {
+        "id": "p90_taxi_out",
+        "label": "P90 taxi-out time",
+        "weight_in_component_pct": 40
+       },
+       {
+        "id": "pct_dep_delayed_15",
+        "label": "Departures delayed 15+ min",
+        "weight_in_component_pct": 40
+       },
+       {
+        "id": "nas_delay_share",
+        "label": "Share of delay minutes from air-system/volume (NAS)",
+        "weight_in_component_pct": 20
+       }
+      ]
+     },
+     {
+      "id": "growth",
+      "label": "Growth outlook",
+      "default_weight_pct": 25,
+      "metrics": [
+       {
+        "id": "pax_growth_yoy",
+        "label": "Passenger growth, last 12 mo vs prior",
+        "weight_in_component_pct": 50
+       },
+       {
+        "id": "taf_cagr_10y",
+        "label": "FAA forecast enplanement growth, 10-yr CAGR",
+        "weight_in_component_pct": 50
+       }
+      ]
+     },
+     {
+      "id": "scale",
+      "label": "Size of prize",
+      "default_weight_pct": 20,
+      "metrics": [
+       {
+        "id": "forecast_added_enplanements",
+        "label": "FAA forecast added enplanements by 2035",
+        "weight_in_component_pct": 60
+       },
+       {
+        "id": "ltm_pax",
+        "label": "Passengers (12 mo)",
+        "weight_in_component_pct": 40
+       }
+      ]
+     }
+    ],
+    "flags": {
+     "single_season_otp": "Congestion based on fewer than 6 months of on-time data.",
+     "low_otp_coverage": "On-time data covers under 60% of departures.",
+     "short_history": "Fewer than 12 months of passenger data.",
+     "missing_component": "A whole component has no data; the score is re-weighted.",
+     "editorial_constraint": "Hand-written note (not data-derived) that the terminal may not be the binding constraint."
+    },
+    "confidence": "high = no issues, medium = one, low = two or more.",
+    "sensitivity": "Rankings are re-run with each component weight scaled by 0.8 and 1.2 to show whether the top airports hold.",
+    "financial_layer": "Separate from the score: the estimate_upside tool gives illustrative revenue, operating profit, build cost and payback scenarios from stated assumptions. It is not part of the score and does not change any ranking.",
+    "not_modelled": [
+     "Airport-specific construction cost or financial return (only generic, stated scenarios exist, outside the score)",
+     "Runway, airspace or gate capacity",
+     "Local politics, land, environmental limits",
+     "Fares and yield"
+    ]
+   },
+   "assumptions": [],
+   "caveats": [],
+   "data_as_of": {
+    "t100_through": "2026-07",
+    "t100_ltm_window": "2025-08 to 2026-07",
+    "otp_months": [
+     "2025-07",
+     "2025-09",
+     "2025-11",
+     "2026-01",
+     "2026-03",
+     "2026-05"
+    ],
+    "taf_edition": "FAA Terminal Area Forecast, 2025 edition (scenario 1, FY2025-2055)",
+    "faa_enplanements": "FAA CY2025 commercial service enplanements (cross-check only)"
+   },
+   "sources": [
+    "BTS T-100 Segment (All Carriers), transtats.bts.gov",
+    "BTS On-Time Performance (reporting carriers), transtats.bts.gov",
+    "FAA Terminal Area Forecast, taf.faa.gov"
+   ]
+  }
+ },
+ {
+  "name": "rank_airports",
+  "input": {
+   "region": "Texas",
+   "top_n": 5
+  },
+  "output": {
+   "ok": true,
+   "data": {
+    "scope": "TX (TX)",
+    "peer_set_size": 179,
+    "scored_in_scope": 13,
+    "weights_used_pct": {
+     "demand_pressure": 30,
+     "congestion": 25,
+     "growth": 25,
+     "scale": 20
+    },
+    "component_definitions": {
+     "demand_pressure": "Demand pressure",
+     "congestion": "Congestion",
+     "growth": "Growth outlook",
+     "scale": "Size of prize"
+    },
+    "ranked": [
+     {
+      "rank": 1,
+      "national_rank": 20,
+      "iata": "IAH",
+      "name": "George Bush Intercontinental Airport",
+      "state": "TX",
+      "score": 66.9,
+      "confidence": "medium",
+      "components": {
+       "demand_pressure": {
+        "score": 58.8,
+        "weight_pct": 30,
+        "points": 17.6
+       },
+       "congestion": {
+        "score": 72.1,
+        "weight_pct": 25,
+        "points": 18
+       },
+       "growth": {
+        "score": 50.9,
+        "weight_pct": 25,
+        "points": 12.7
+       },
+       "scale": {
+        "score": 92.8,
+        "weight_pct": 20,
+        "points": 18.6
+       }
+      },
+      "metrics": {
+       "load_factor": "79.9% (p65)",
+       "peak_month_load_factor": "84.9% (p59)",
+       "demand_supply_gap": "-1.1% (p50)",
+       "p90_taxi_out": "30.0 min (p77)",
+       "pct_dep_delayed_15": "21.7% (p72)",
+       "nas_delay_share": "22.0% (p62)",
+       "pax_growth_yoy": "-0.6% (p35)",
+       "taf_cagr_10y": "2.3% (p66)",
+       "forecast_added_enplanements": "5.9M (p93)",
+       "ltm_pax": "23.3M (p92)"
+      },
+      "strongest_signals": [
+       "FAA forecast added enplanements by 2035: 5.9M (93rd percentile)",
+       "Passengers (12 mo): 23.3M (92nd percentile)",
+       "P90 taxi-out time: 30.0 min (77th percentile)"
+      ],
+      "flags": [
+       "[low_otp_coverage] On-time data covers only 56% of departures (large carriers only); congestion may be understated or skewed."
+      ]
+     },
+     {
+      "rank": 2,
+      "national_rank": 21,
+      "iata": "AUS",
+      "name": "Austin Bergstrom International Airport",
+      "state": "TX",
+      "score": 66.8,
+      "confidence": "high",
+      "components": {
+       "demand_pressure": {
+        "score": 44.3,
+        "weight_pct": 30,
+        "points": 13.3
+       },
+       "congestion": {
+        "score": 54.1,
+        "weight_pct": 25,
+        "points": 13.5
+       },
+       "growth": {
+        "score": 90.4,
+        "weight_pct": 25,
+        "points": 22.6
+       },
+       "scale": {
+        "score": 86.9,
+        "weight_pct": 20,
+        "points": 17.4
+       }
+      },
+      "metrics": {
+       "load_factor": "76.5% (p33)",
+       "peak_month_load_factor": "83.8% (p47)",
+       "demand_supply_gap": "-0.8% (p56)",
+       "p90_taxi_out": "23.0 min (p27)",
+       "pct_dep_delayed_15": "24.7% (p89)",
+       "nas_delay_share": "19.8% (p38)",
+       "pax_growth_yoy": "4.7% (p83)",
+       "taf_cagr_10y": "3.0% (p98)",
+       "forecast_added_enplanements": "3.6M (p89)",
+       "ltm_pax": "11.1M (p84)"
+      },
+      "strongest_signals": [
+       "FAA forecast enplanement growth, 10-yr CAGR: 3.0% (98th percentile)",
+       "FAA forecast added enplanements by 2035: 3.6M (89th percentile)",
+       "Passenger growth, last 12 mo vs prior: 4.7% (83rd percentile)"
+      ],
+      "flags": []
+     },
+     {
+      "rank": 3,
+      "national_rank": 34,
+      "iata": "DFW",
+      "name": "Dallas Fort Worth International Airport",
+      "state": "TX",
+      "score": 64.1,
+      "confidence": "high",
+      "components": {
+       "demand_pressure": {
+        "score": 67,
+        "weight_pct": 30,
+        "points": 20.1
+       },
+       "congestion": {
+        "score": 68.8,
+        "weight_pct": 25,
+        "points": 17.2
+       },
+       "growth": {
+        "score": 28.9,
+        "weight_pct": 25,
+        "points": 7.2
+       },
+       "scale": {
+        "score": 97.8,
+        "weight_pct": 20,
+        "points": 19.6
+       }
+      },
+      "metrics": {
+       "load_factor": "82.0% (p87)",
+       "peak_month_load_factor": "84.6% (p56)",
+       "demand_supply_gap": "-1.1% (p51)",
+       "p90_taxi_out": "28.0 min (p65)",
+       "pct_dep_delayed_15": "28.5% (p98)",
+       "nas_delay_share": "15.0% (p17)",
+       "pax_growth_yoy": "-2.5% (p19)",
+       "taf_cagr_10y": "1.9% (p39)",
+       "forecast_added_enplanements": "8.5M (p97)",
+       "ltm_pax": "40.9M (p99)"
+      },
+      "strongest_signals": [
+       "FAA forecast added enplanements by 2035: 8.5M (97th percentile)",
+       "Departures delayed 15+ min: 28.5% (98th percentile)",
+       "Load factor (12 mo): 82.0% (87th percentile)"
+      ],
+      "flags": []
+     },
+     {
+      "rank": 4,
+      "national_rank": 129,
+      "iata": "HOU",
+      "name": "William P. Hobby Airport",
+      "state": "TX",
+      "score": 42.4,
+      "confidence": "high",
+      "components": {
+       "demand_pressure": {
+        "score": 15.5,
+        "weight_pct": 30,
+        "points": 4.7
+       },
+       "congestion": {
+        "score": 46,
+        "weight_pct": 25,
+        "points": 11.5
+       },
+       "growth": {
+        "score": 40.3,
+        "weight_pct": 25,
+        "points": 10.1
+       },
+       "scale": {
+        "score": 81,
+        "weight_pct": 20,
+        "points": 16.2
+       }
+      },
+      "metrics": {
+       "load_factor": "73.2% (p8)",
+       "peak_month_load_factor": "79.6% (p11)",
+       "demand_supply_gap": "-2.4% (p30)",
+       "p90_taxi_out": "19.0 min (p8)",
+       "pct_dep_delayed_15": "26.8% (p95)",
+       "nas_delay_share": "17.3% (p25)",
+       "pax_growth_yoy": "-3.4% (p13)",
+       "taf_cagr_10y": "2.3% (p68)",
+       "forecast_added_enplanements": "1.8M (p82)",
+       "ltm_pax": "6.6M (p80)"
+      },
+      "strongest_signals": [
+       "Departures delayed 15+ min: 26.8% (95th percentile)",
+       "FAA forecast added enplanements by 2035: 1.8M (82nd percentile)",
+       "Passengers (12 mo): 6.6M (80th percentile)"
+      ],
+      "flags": []
+     },
+     {
+      "rank": 5,
+      "national_rank": 136,
+      "iata": "SAT",
+      "name": "San Antonio International Airport",
+      "state": "TX",
+      "score": 40.9,
+      "confidence": "high",
+      "components": {
+       "demand_pressure": {
+        "score": 41,
+        "weight_pct": 30,
+        "points": 12.3
+       },
+       "congestion": {
+        "score": 28.1,
+        "weight_pct": 25,
+        "points": 7
+       },
+       "growth": {
+        "score": 25.5,
+        "weight_pct": 25,
+        "points": 6.4
+       },
+       "scale": {
+        "score": 76,
+        "weight_pct": 20,
+        "points": 15.2
+       }
+      },
+      "metrics": {
+       "load_factor": "75.5% (p24)",
+       "peak_month_load_factor": "81.6% (p25)",
+       "demand_supply_gap": "0.8% (p80)",
+       "p90_taxi_out": "19.0 min (p8)",
+       "pct_dep_delayed_15": "18.5% (p34)",
+       "nas_delay_share": "21.6% (p56)",
+       "pax_growth_yoy": "-5.7% (p7)",
+       "taf_cagr_10y": "1.9% (p44)",
+       "forecast_added_enplanements": "1.1M (p76)",
+       "ltm_pax": "5.1M (p76)"
+      },
+      "strongest_signals": [
+       "FAA forecast added enplanements by 2035: 1.1M (76th percentile)",
+       "Passenger growth minus seat growth: 0.8% (80th percentile)",
+       "Passengers (12 mo): 5.1M (76th percentile)"
+      ],
+      "flags": []
+     }
+    ],
+    "sensitivity": {
+     "top_k": 5,
+     "shift": "+/-20%",
+     "stable": true,
+     "rows": [
+      {
+       "iata": "IAH",
+       "base_rank": 1,
+       "rank_range": [
+        1,
+        2
+       ],
+       "share_in_top_k": 1
+      },
+      {
+       "iata": "AUS",
+       "base_rank": 2,
+       "rank_range": [
+        1,
+        3
+       ],
+       "share_in_top_k": 1
+      },
+      {
+       "iata": "DFW",
+       "base_rank": 3,
+       "rank_range": [
+        2,
+        3
+       ],
+       "share_in_top_k": 1
+      },
+      {
+       "iata": "HOU",
+       "base_rank": 4,
+       "rank_range": [
+        4,
+        5
+       ],
+       "share_in_top_k": 1
+      },
+      {
+       "iata": "SAT",
+       "base_rank": 5,
+       "rank_range": [
+        4,
+        6
+       ],
+       "share_in_top_k": 0.9
+      }
+     ]
+    },
+    "not_scored_in_scope_total": 43,
+    "not_scored_in_scope_listed": [
+     {
+      "iata": "BRO",
+      "name": "Brownsville South Padre Island International Airport",
+      "state": "TX",
+      "ltm_passengers": 138481,
+      "reason": "below traffic floor"
+     },
+     {
+      "iata": "LRD",
+      "name": "Laredo International Airport",
+      "state": "TX",
+      "ltm_passengers": 135036,
+      "reason": "below traffic floor"
+     },
+     {
+      "iata": "ABI",
+      "name": "Abilene Regional Airport",
+      "state": "TX",
+      "ltm_passengers": 126637,
+      "reason": "below traffic floor"
+     },
+     {
+      "iata": "GRK",
+      "name": "Killeen Regional Airport / Robert Gray Army Airfield",
+      "state": "TX",
+      "ltm_passengers": 87519,
+      "reason": "below traffic floor"
+     },
+     {
+      "iata": "CLL",
+      "name": "Easterwood Field",
+      "state": "TX",
+      "ltm_passengers": 72620,
+      "reason": "below traffic floor"
+     },
+     {
+      "iata": "ACT",
+      "name": "Waco Regional Airport",
+      "state": "TX",
+      "ltm_passengers": 54697,
+      "reason": "below traffic floor"
+     },
+     {
+      "iata": "SJT",
+      "name": "San Angelo Regional Mathis Field",
+      "state": "TX",
+      "ltm_passengers": 50768,
+      "reason": "below traffic floor"
+     },
+     {
+      "iata": "TYR",
+      "name": "Tyler Pounds Regional Airport",
+      "state": "TX",
+      "ltm_passengers": 50030,
+      "reason": "below traffic floor"
+     },
+     {
+      "iata": "SPS",
+      "name": "Wichita Falls Municipal Airport / Sheppard Air Force Base",
+      "state": "TX",
+      "ltm_passengers": 34533,
+      "reason": "below traffic floor"
+     },
+     {
+      "iata": "GGG",
+      "name": "East Texas Regional Airport",
+      "state": "TX",
+      "ltm_passengers": 34175,
+      "reason": "below traffic floor"
+     },
+     {
+      "iata": "BPT",
+      "name": "Jack Brooks Regional Airport",
+      "state": "TX",
+      "ltm_passengers": 32463,
+      "reason": "below traffic floor"
+     },
+     {
+      "iata": "VCT",
+      "name": "Victoria Regional Airport",
+      "state": "TX",
+      "ltm_passengers": 13231,
+      "reason": "below traffic floor"
+     },
+     {
+      "iata": "AFW",
+      "name": "Perot Field/Fort Worth Alliance Airport",
+      "state": "TX",
+      "ltm_passengers": 9996,
+      "reason": "below traffic floor"
+     },
+     {
+      "iata": "CXO",
+      "name": "Conroe-North Houston Regional Airport",
+      "state": "TX",
+      "ltm_passengers": 3124,
+      "reason": "below traffic floor"
+     },
+     {
+      "iata": "FTW",
+      "name": "Fort Worth Meacham International Airport",
+      "state": "TX",
+      "ltm_passengers": 2601,
+      "reason": "below traffic floor"
+     }
+    ],
+    "not_scored_note": "43 airports in scope have some passenger traffic but were not scored (most are very small or seasonal). Only the 15 largest are listed; quote the total, not the list length."
+   },
+   "assumptions": [
+    "Higher score = stronger case for added terminal capacity (demand pressure, congestion, growth, size of prize).",
+    "Percentiles are always national, among 179 airports with at least 300,000 departing passengers/year; a regional ranking filters that national scoring afterwards.",
+    "Weights: demand_pressure 30%, congestion 25%, growth 25%, scale 20% (defaults).",
+    "Region = Texas."
+   ],
+   "caveats": [
+    "For some airports, on-time data covers well under all departures (large carriers only).",
+    "Taxi-out and delay are proxies for congestion, not measures of runway capacity.",
+    "This screens where capacity would be absorbed; it does not estimate construction cost, returns, or whether the terminal is the bottleneck.",
+    "Top 5 is stable when each weight is shifted by +/-20%."
+   ],
+   "data_as_of": {
+    "t100_through": "2026-07",
+    "t100_ltm_window": "2025-08 to 2026-07",
+    "otp_months": [
+     "2025-07",
+     "2025-09",
+     "2025-11",
+     "2026-01",
+     "2026-03",
+     "2026-05"
+    ],
+    "taf_edition": "FAA Terminal Area Forecast, 2025 edition (scenario 1, FY2025-2055)",
+    "faa_enplanements": "FAA CY2025 commercial service enplanements (cross-check only)"
+   },
+   "sources": [
+    "BTS T-100 Segment (All Carriers), transtats.bts.gov",
+    "BTS On-Time Performance (reporting carriers), transtats.bts.gov",
+    "FAA Terminal Area Forecast, taf.faa.gov"
+   ]
+  }
+ },
+ {
+  "name": "rank_airports",
+  "input": {
+   "region": "Pacific Northwest"
+  },
+  "output": {
+   "ok": true,
+   "data": {
+    "scope": "Pacific Northwest (OR, WA)",
+    "peer_set_size": 179,
+    "scored_in_scope": 8,
+    "weights_used_pct": {
+     "demand_pressure": 30,
+     "congestion": 25,
+     "growth": 25,
+     "scale": 20
+    },
+    "component_definitions": {
+     "demand_pressure": "Demand pressure",
+     "congestion": "Congestion",
+     "growth": "Growth outlook",
+     "scale": "Size of prize"
+    },
+    "ranked": [
+     {
+      "rank": 1,
+      "national_rank": 9,
+      "iata": "SEA",
+      "name": "Seattle–Tacoma International Airport",
+      "state": "WA",
+      "score": 71.5,
+      "confidence": "high",
+      "components": {
+       "demand_pressure": {
+        "score": 72.9,
+        "weight_pct": 30,
+        "points": 21.9
+       },
+       "congestion": {
+        "score": 73.1,
+        "weight_pct": 25,
+        "points": 18.3
+       },
+       "growth": {
+        "score": 49.6,
+        "weight_pct": 25,
+        "points": 12.4
+       },
+       "scale": {
+        "score": 94.8,
+        "weight_pct": 20,
+        "points": 19
+       }
+      },
+      "metrics": {
+       "load_factor": "81.8% (p85)",
+       "peak_month_load_factor": "87.5% (p81)",
+       "demand_supply_gap": "-1.1% (p49)",
+       "p90_taxi_out": "33.0 min (p84)",
+       "pct_dep_delayed_15": "20.9% (p64)",
+       "nas_delay_share": "22.9% (p69)",
+       "pax_growth_yoy": "-1.6% (p28)",
+       "taf_cagr_10y": "2.4% (p71)",
+       "forecast_added_enplanements": "6.7M (p95)",
+       "ltm_pax": "25.3M (p94)"
+      },
+      "strongest_signals": [
+       "FAA forecast added enplanements by 2035: 6.7M (95th percentile)",
+       "Load factor (12 mo): 81.8% (85th percentile)",
+       "Passengers (12 mo): 25.3M (94th percentile)"
+      ],
+      "flags": []
+     },
+     {
+      "rank": 2,
+      "national_rank": 11,
+      "iata": "PDX",
+      "name": "Portland International Airport",
+      "state": "OR",
+      "score": 70.9,
+      "confidence": "high",
+      "components": {
+       "demand_pressure": {
+        "score": 75.6,
+        "weight_pct": 30,
+        "points": 22.7
+       },
+       "congestion": {
+        "score": 39.8,
+        "weight_pct": 25,
+        "points": 9.9
+       },
+       "growth": {
+        "score": 85.7,
+        "weight_pct": 25,
+        "points": 21.4
+       },
+       "scale": {
+        "score": 84.5,
+        "weight_pct": 20,
+        "points": 16.9
+       }
+      },
+      "metrics": {
+       "load_factor": "81.6% (p84)",
+       "peak_month_load_factor": "86.9% (p76)",
+       "demand_supply_gap": "-0.4% (p64)",
+       "p90_taxi_out": "26.0 min (p50)",
+       "pct_dep_delayed_15": "16.1% (p14)",
+       "nas_delay_share": "23.5% (p72)",
+       "pax_growth_yoy": "3.8% (p75)",
+       "taf_cagr_10y": "2.9% (p96)",
+       "forecast_added_enplanements": "3.0M (p86)",
+       "ltm_pax": "9.3M (p83)"
+      },
+      "strongest_signals": [
+       "FAA forecast enplanement growth, 10-yr CAGR: 2.9% (96th percentile)",
+       "FAA forecast added enplanements by 2035: 3.0M (86th percentile)",
+       "Load factor (12 mo): 81.6% (84th percentile)"
+      ],
+      "flags": []
+     },
+     {
+      "rank": 3,
+      "national_rank": 85,
+      "iata": "PSC",
+      "name": "Tri Cities Airport",
+      "state": "WA",
+      "score": 50.7,
+      "confidence": "high",
+      "components": {
+       "demand_pressure": {
+        "score": 75.8,
+        "weight_pct": 30,
+        "points": 22.8
+       },
+       "congestion": {
+        "score": 24.1,
+        "weight_pct": 25,
+        "points": 6
+       },
+       "growth": {
+        "score": 68.9,
+        "weight_pct": 25,
+        "points": 17.2
+       },
+       "scale": {
+        "score": 23.5,
+        "weight_pct": 20,
+        "points": 4.7
+       }
+      },
+      "metrics": {
+       "load_factor": "81.8% (p86)",
+       "peak_month_load_factor": "85.8% (p70)",
+       "demand_supply_gap": "-0.1% (p68)",
+       "p90_taxi_out": "27.0 min (p58)",
+       "pct_dep_delayed_15": "11.7% (p0)",
+       "nas_delay_share": "10.2% (p5)",
+       "pax_growth_yoy": "3.1% (p72)",
+       "taf_cagr_10y": "2.3% (p65)",
+       "forecast_added_enplanements": "131k (p26)",
+       "ltm_pax": "532k (p20)"
+      },
+      "strongest_signals": [
+       "Load factor (12 mo): 81.8% (86th percentile)",
+       "Passenger growth, last 12 mo vs prior: 3.1% (72nd percentile)",
+       "FAA forecast enplanement growth, 10-yr CAGR: 2.3% (65th percentile)"
+      ],
+      "flags": []
+     },
+     {
+      "rank": 4,
+      "national_rank": 110,
+      "iata": "RDM",
+      "name": "Roberts Field",
+      "state": "OR",
+      "score": 45.2,
+      "confidence": "high",
+      "components": {
+       "demand_pressure": {
+        "score": 15,
+        "weight_pct": 30,
+        "points": 4.5
+       },
+       "congestion": {
+        "score": 51.2,
+        "weight_pct": 25,
+        "points": 12.8
+       },
+       "growth": {
+        "score": 82.3,
+        "weight_pct": 25,
+        "points": 20.6
+       },
+       "scale": {
+        "score": 36.8,
+        "weight_pct": 20,
+        "points": 7.4
+       }
+      },
+      "metrics": {
+       "load_factor": "74.4% (p13)",
+       "peak_month_load_factor": "81.8% (p28)",
+       "demand_supply_gap": "-6.8% (p4)",
+       "p90_taxi_out": "30.0 min (p77)",
+       "pct_dep_delayed_15": "16.5% (p18)",
+       "nas_delay_share": "22.6% (p67)",
+       "pax_growth_yoy": "2.2% (p66)",
+       "taf_cagr_10y": "3.1% (p99)",
+       "forecast_added_enplanements": "231k (p43)",
+       "ltm_pax": "641k (p28)"
+      },
+      "strongest_signals": [
+       "FAA forecast enplanement growth, 10-yr CAGR: 3.1% (99th percentile)",
+       "P90 taxi-out time: 30.0 min (77th percentile)",
+       "Passenger growth, last 12 mo vs prior: 2.2% (66th percentile)"
+      ],
+      "flags": []
+     },
+     {
+      "rank": 5,
+      "national_rank": 115,
+      "iata": "GEG",
+      "name": "Spokane International Airport",
+      "state": "WA",
+      "score": 44.4,
+      "confidence": "high",
+      "components": {
+       "demand_pressure": {
+        "score": 45.7,
+        "weight_pct": 30,
+        "points": 13.7
+       },
+       "congestion": {
+        "score": 32.9,
+        "weight_pct": 25,
+        "points": 8.2
+       },
+       "growth": {
+        "score": 43.4,
+        "weight_pct": 25,
+        "points": 10.9
+       },
+       "scale": {
+        "score": 58,
+        "weight_pct": 20,
+        "points": 11.6
+       }
+      },
+      "metrics": {
+       "load_factor": "78.7% (p49)",
+       "peak_month_load_factor": "83.6% (p45)",
+       "demand_supply_gap": "-1.6% (p42)",
+       "p90_taxi_out": "27.0 min (p58)",
+       "pct_dep_delayed_15": "14.8% (p7)",
+       "nas_delay_share": "19.3% (p35)",
+       "pax_growth_yoy": "1.3% (p56)",
+       "taf_cagr_10y": "1.7% (p31)",
+       "forecast_added_enplanements": "397k (p56)",
+       "ltm_pax": "2.1M (p61)"
+      },
+      "strongest_signals": [
+       "Passengers (12 mo): 2.1M (61st percentile)",
+       "P90 taxi-out time: 27.0 min (58th percentile)",
+       "Passenger growth, last 12 mo vs prior: 1.3% (56th percentile)"
+      ],
+      "flags": []
+     },
+     {
+      "rank": 6,
+      "national_rank": 119,
+      "iata": "MFR",
+      "name": "Rogue Valley International-Medford Airport",
+      "state": "OR",
+      "score": 44,
+      "confidence": "high",
+      "components": {
+       "demand_pressure": {
+        "score": 21.4,
+        "weight_pct": 30,
+        "points": 6.4
+       },
+       "congestion": {
+        "score": 41,
+        "weight_pct": 25,
+        "points": 10.3
+       },
+       "growth": {
+        "score": 84.8,
+        "weight_pct": 25,
+        "points": 21.2
+       },
+       "scale": {
+        "score": 30.7,
+        "weight_pct": 20,
+        "points": 6.1
+       }
+      },
+      "metrics": {
+       "load_factor": "75.8% (p27)",
+       "peak_month_load_factor": "82.1% (p31)",
+       "demand_supply_gap": "-6.5% (p4)",
+       "p90_taxi_out": "29.0 min (p72)",
+       "pct_dep_delayed_15": "14.4% (p3)",
+       "nas_delay_share": "21.5% (p56)",
+       "pax_growth_yoy": "4.0% (p77)",
+       "taf_cagr_10y": "2.8% (p93)",
+       "forecast_added_enplanements": "168k (p37)",
+       "ltm_pax": "541k (p21)"
+      },
+      "strongest_signals": [
+       "FAA forecast enplanement growth, 10-yr CAGR: 2.8% (93rd percentile)",
+       "Passenger growth, last 12 mo vs prior: 4.0% (77th percentile)",
+       "P90 taxi-out time: 29.0 min (72nd percentile)"
+      ],
+      "flags": []
+     },
+     {
+      "rank": 7,
+      "national_rank": 132,
+      "iata": "EUG",
+      "name": "Eugene Airport",
+      "state": "OR",
+      "score": 41.7,
+      "confidence": "high",
+      "components": {
+       "demand_pressure": {
+        "score": 10.8,
+        "weight_pct": 30,
+        "points": 3.2
+       },
+       "congestion": {
+        "score": 37.3,
+        "weight_pct": 25,
+        "points": 9.3
+       },
+       "growth": {
+        "score": 83.1,
+        "weight_pct": 25,
+        "points": 20.8
+       },
+       "scale": {
+        "score": 41.9,
+        "weight_pct": 20,
+        "points": 8.4
+       }
+      },
+      "metrics": {
+       "load_factor": "72.8% (p7)",
+       "peak_month_load_factor": "81.6% (p26)",
+       "demand_supply_gap": "-7.7% (p1)",
+       "p90_taxi_out": "26.0 min (p50)",
+       "pct_dep_delayed_15": "15.0% (p8)",
+       "nas_delay_share": "23.2% (p70)",
+       "pax_growth_yoy": "4.3% (p79)",
+       "taf_cagr_10y": "2.6% (p87)",
+       "forecast_added_enplanements": "243k (p44)",
+       "ltm_pax": "860k (p38)"
+      },
+      "strongest_signals": [
+       "FAA forecast enplanement growth, 10-yr CAGR: 2.6% (87th percentile)",
+       "Passenger growth, last 12 mo vs prior: 4.3% (79th percentile)",
+       "Share of delay minutes from air-system/volume (NAS): 23.2% (70th percentile)"
+      ],
+      "flags": []
+     },
+     {
+      "rank": 8,
+      "national_rank": 146,
+      "iata": "PAE",
+      "name": "Seattle Paine Field International Airport",
+      "state": "WA",
+      "score": 38,
+      "confidence": "medium",
+      "components": {
+       "demand_pressure": {
+        "score": 48.7,
+        "weight_pct": 30,
+        "points": 14.6
+       },
+       "congestion": {
+        "score": 30.7,
+        "weight_pct": 25,
+        "points": 7.7
+       },
+       "growth": {
+        "score": 60.2,
+        "weight_pct": 25,
+        "points": 15.1
+       },
+       "scale": {
+        "score": 3.2,
+        "weight_pct": 20,
+        "points": 0.6
+       }
+      },
+      "metrics": {
+       "load_factor": "79.8% (p64)",
+       "peak_month_load_factor": "83.6% (p46)",
+       "demand_supply_gap": "-2.2% (p31)",
+       "p90_taxi_out": "21.0 min (p15)",
+       "pct_dep_delayed_15": "15.9% (p12)",
+       "nas_delay_share": "34.7% (p100)",
+       "pax_growth_yoy": "9.5% (p96)",
+       "taf_cagr_10y": "1.6% (p24)",
+       "forecast_added_enplanements": "51k (p5)",
+       "ltm_pax": "311k (p1)"
+      },
+      "strongest_signals": [
+       "Passenger growth, last 12 mo vs prior: 9.5% (96th percentile)",
+       "Share of delay minutes from air-system/volume (NAS): 34.7% (100th percentile)",
+       "Load factor (12 mo): 79.8% (64th percentile)"
+      ],
+      "flags": [
+       "[low_otp_coverage] On-time data covers only 34% of departures (large carriers only); congestion may be understated or skewed."
+      ]
+     }
+    ],
+    "sensitivity": {
+     "top_k": 5,
+     "shift": "+/-20%",
+     "stable": false,
+     "rows": [
+      {
+       "iata": "SEA",
+       "base_rank": 1,
+       "rank_range": [
+        1,
+        2
+       ],
+       "share_in_top_k": 1
+      },
+      {
+       "iata": "PDX",
+       "base_rank": 2,
+       "rank_range": [
+        1,
+        2
+       ],
+       "share_in_top_k": 1
+      },
+      {
+       "iata": "PSC",
+       "base_rank": 3,
+       "rank_range": [
+        3,
+        3
+       ],
+       "share_in_top_k": 1
+      },
+      {
+       "iata": "RDM",
+       "base_rank": 4,
+       "rank_range": [
+        4,
+        5
+       ],
+       "share_in_top_k": 1
+      },
+      {
+       "iata": "GEG",
+       "base_rank": 5,
+       "rank_range": [
+        4,
+        6
+       ],
+       "share_in_top_k": 0.6
+      }
+     ]
+    },
+    "not_scored_in_scope_total": 53,
+    "not_scored_in_scope_listed": [
+     {
+      "iata": "BLI",
+      "name": "Bellingham International Airport",
+      "state": "WA",
+      "ltm_passengers": 210950,
+      "reason": "below traffic floor"
+     },
+     {
+      "iata": "PUW",
+      "name": "Pullman-Moscow Regional Airport",
+      "state": "WA",
+      "ltm_passengers": 72138,
+      "reason": "below traffic floor"
+     },
+     {
+      "iata": "YKM",
+      "name": "Yakima Air Terminal McAllister Field",
+      "state": "WA",
+      "ltm_passengers": 44205,
+      "reason": "below traffic floor"
+     },
+     {
+      "iata": "EAT",
+      "name": "Pangborn Memorial Airport",
+      "state": "WA",
+      "ltm_passengers": 42380,
+      "reason": "below traffic floor"
+     },
+     {
+      "iata": "ALW",
+      "name": "Walla Walla Regional Airport",
+      "state": "WA",
+      "ltm_passengers": 37210,
+      "reason": "below traffic floor"
+     },
+     {
+      "iata": "BFI",
+      "name": "King County International Airport - Boeing Field",
+      "state": "WA",
+      "ltm_passengers": 30691,
+      "reason": "below traffic floor"
+     },
+     {
+      "iata": "LKE",
+      "name": null,
+      "state": "WA",
+      "ltm_passengers": 26246,
+      "reason": "below traffic floor"
+     },
+     {
+      "iata": "OTH",
+      "name": "Southwest Oregon Regional Airport",
+      "state": "OR",
+      "ltm_passengers": 26076,
+      "reason": "below traffic floor"
+     },
+     {
+      "iata": "FRD",
+      "name": "Friday Harbor Airport",
+      "state": "WA",
+      "ltm_passengers": 11582,
+      "reason": "below traffic floor"
+     },
+     {
+      "iata": "ESD",
+      "name": "Orcas Island Airport",
+      "state": "WA",
+      "ltm_passengers": 8941,
+      "reason": "below traffic floor"
+     },
+     {
+      "iata": "KEH",
+      "name": null,
+      "state": "WA",
+      "ltm_passengers": 8075,
+      "reason": "below traffic floor"
+     },
+     {
+      "iata": "PDT",
+      "name": "Eastern Oregon Regional Airport at Pendleton",
+      "state": "OR",
+      "ltm_passengers": 6134,
+      "reason": "below traffic floor"
+     },
+     {
+      "iata": "FBS",
+      "name": null,
+      "state": "WA",
+      "ltm_passengers": 5530,
+      "reason": "below traffic floor"
+     },
+     {
+      "iata": "RCE",
+      "name": null,
+      "state": "WA",
+      "ltm_passengers": 4189,
+      "reason": "below traffic floor"
+     },
+     {
+      "iata": "DHB",
+      "name": null,
+      "state": "WA",
+      "ltm_passengers": 1606,
+      "reason": "below traffic floor"
+     }
+    ],
+    "not_scored_note": "53 airports in scope have some passenger traffic but were not scored (most are very small or seasonal). Only the 15 largest are listed; quote the total, not the list length."
+   },
+   "assumptions": [
+    "Higher score = stronger case for added terminal capacity (demand pressure, congestion, growth, size of prize).",
+    "Percentiles are always national, among 179 airports with at least 300,000 departing passengers/year; a regional ranking filters that national scoring afterwards.",
+    "Weights: demand_pressure 30%, congestion 25%, growth 25%, scale 20% (defaults).",
+    "Region = Oregon, Washington."
+   ],
+   "caveats": [
+    "For some airports, on-time data covers well under all departures (large carriers only).",
+    "Taxi-out and delay are proxies for congestion, not measures of runway capacity.",
+    "This screens where capacity would be absorbed; it does not estimate construction cost, returns, or whether the terminal is the bottleneck.",
+    "Top 5 is NOT stable under +/-20% weight changes; treat adjacent ranks as ties."
+   ],
+   "data_as_of": {
+    "t100_through": "2026-07",
+    "t100_ltm_window": "2025-08 to 2026-07",
+    "otp_months": [
+     "2025-07",
+     "2025-09",
+     "2025-11",
+     "2026-01",
+     "2026-03",
+     "2026-05"
+    ],
+    "taf_edition": "FAA Terminal Area Forecast, 2025 edition (scenario 1, FY2025-2055)",
+    "faa_enplanements": "FAA CY2025 commercial service enplanements (cross-check only)"
+   },
+   "sources": [
+    "BTS T-100 Segment (All Carriers), transtats.bts.gov",
+    "BTS On-Time Performance (reporting carriers), transtats.bts.gov",
+    "FAA Terminal Area Forecast, taf.faa.gov"
+   ]
+  }
+ },
+ {
+  "name": "compare_airports",
+  "input": {
+   "airports": [
+    "SFO",
+    "OAK",
+    "SJC"
+   ]
+  },
+  "output": {
+   "ok": true,
+   "data": {
+    "airports": [
+     {
+      "iata": "SFO",
+      "name": "San Francisco International Airport",
+      "city": "San Francisco, CA",
+      "state": "CA",
+      "scale": {
+       "passengers_12mo": 26488605,
+       "passenger_departures_12mo": 187765,
+       "avg_seats_per_departure": 171.8,
+       "all_cargo_departures_12mo": 2196
+      },
+      "demand": {
+       "load_factor_pct": 82.1,
+       "peak_month_load_factor_pct": 87.1,
+       "pax_growth_yoy_pct": 0.6,
+       "seat_growth_yoy_pct": 0.8
+      },
+      "congestion": {
+       "on_time_flights_in_sample": 73208,
+       "on_time_coverage_pct": 78,
+       "avg_taxi_out_min": 21.7,
+       "p90_taxi_out_min": 33,
+       "avg_departure_delay_min": 15.9,
+       "pct_departures_delayed_15": 21.2,
+       "pct_cancelled": 1.2,
+       "nas_share_of_delay_pct": 24.4
+      },
+      "score": {
+       "total": 79.9,
+       "national_rank": 2,
+       "confidence": "high",
+       "components": {
+        "demand_pressure": 78.8,
+        "congestion": 76.7,
+        "growth": 71.3,
+        "scale": 96.4
+       }
+      },
+      "flags": [
+       "[editorial_constraint] Editorial note (not data-derived): Closely spaced parallel runways and fog limit arrivals; a bigger terminal may not raise throughput."
+      ]
+     },
+     {
+      "iata": "OAK",
+      "name": "Oakland San Francisco Bay Airport",
+      "city": "Oakland, CA",
+      "state": "CA",
+      "scale": {
+       "passengers_12mo": 4145251,
+       "passenger_departures_12mo": 38418,
+       "avg_seats_per_departure": 145,
+       "all_cargo_departures_12mo": 8919
+      },
+      "demand": {
+       "load_factor_pct": 74.4,
+       "peak_month_load_factor_pct": 78.4,
+       "pax_growth_yoy_pct": -14.1,
+       "seat_growth_yoy_pct": -16.9
+      },
+      "congestion": {
+       "on_time_flights_in_sample": 16038,
+       "on_time_coverage_pct": 81.9,
+       "avg_taxi_out_min": 12.4,
+       "p90_taxi_out_min": 17,
+       "avg_departure_delay_min": 12.8,
+       "pct_departures_delayed_15": 21.7,
+       "pct_cancelled": 0.9,
+       "nas_share_of_delay_pct": 15.5
+      },
+      "score": {
+       "total": 45.3,
+       "national_rank": 108,
+       "confidence": "high",
+       "components": {
+        "demand_pressure": 34.8,
+        "congestion": 34.4,
+        "growth": 44.6,
+        "scale": 75.5
+       }
+      },
+      "flags": []
+     },
+     {
+      "iata": "SJC",
+      "name": "Mineta San Jose International Airport",
+      "city": "San Jose, CA",
+      "state": "CA",
+      "scale": {
+       "passengers_12mo": 4937455,
+       "passenger_departures_12mo": 47009,
+       "avg_seats_per_departure": 142.9,
+       "all_cargo_departures_12mo": 528
+      },
+      "demand": {
+       "load_factor_pct": 73.5,
+       "peak_month_load_factor_pct": 78.1,
+       "pax_growth_yoy_pct": -11.7,
+       "seat_growth_yoy_pct": -12.1
+      },
+      "congestion": {
+       "on_time_flights_in_sample": 21779,
+       "on_time_coverage_pct": 91.8,
+       "avg_taxi_out_min": 14.1,
+       "p90_taxi_out_min": 21,
+       "avg_departure_delay_min": 10.4,
+       "pct_departures_delayed_15": 17,
+       "pct_cancelled": 0.8,
+       "nas_share_of_delay_pct": 21.4
+      },
+      "score": {
+       "total": 41.5,
+       "national_rank": 135,
+       "confidence": "high",
+       "components": {
+        "demand_pressure": 27.8,
+        "congestion": 25.3,
+        "growth": 44.9,
+        "scale": 78.2
+       }
+      },
+      "flags": []
+     }
+    ],
+    "contrasts": [
+     {
+      "measure": "passengers_12mo",
+      "unit": "passengers",
+      "higher": "SFO",
+      "lower": "OAK",
+      "values": {
+       "SFO": 26488605,
+       "OAK": 4145251,
+       "SJC": 4937455
+      },
+      "ratio_high_to_low": 6.4
+     },
+     {
+      "measure": "load_factor",
+      "unit": "%",
+      "higher": "SFO",
+      "lower": "SJC",
+      "values": {
+       "SFO": 82.1,
+       "OAK": 74.4,
+       "SJC": 73.5
+      },
+      "ratio_high_to_low": 1.1
+     },
+     {
+      "measure": "avg_taxi_out",
+      "unit": "min",
+      "higher": "SFO",
+      "lower": "OAK",
+      "values": {
+       "SFO": 21.7,
+       "OAK": 12.4,
+       "SJC": 14.1
+      },
+      "ratio_high_to_low": 1.8
+     },
+     {
+      "measure": "p90_taxi_out",
+      "unit": "min",
+      "higher": "SFO",
+      "lower": "OAK",
+      "values": {
+       "SFO": 33,
+       "OAK": 17,
+       "SJC": 21
+      },
+      "ratio_high_to_low": 1.9
+     },
+     {
+      "measure": "avg_departure_delay",
+      "unit": "min",
+      "higher": "SFO",
+      "lower": "SJC",
+      "values": {
+       "SFO": 15.9,
+       "OAK": 12.8,
+       "SJC": 10.4
+      },
+      "ratio_high_to_low": 1.5
+     },
+     {
+      "measure": "pct_departures_delayed_15",
+      "unit": "%",
+      "higher": "OAK",
+      "lower": "SJC",
+      "values": {
+       "SFO": 21.2,
+       "OAK": 21.7,
+       "SJC": 17
+      },
+      "ratio_high_to_low": 1.3
+     },
+     {
+      "measure": "congestion_component_score",
+      "unit": "0-100 percentile score",
+      "higher": "SFO",
+      "lower": "SJC",
+      "values": {
+       "SFO": 76.7,
+       "OAK": 34.4,
+       "SJC": 25.3
+      },
+      "ratio_high_to_low": 3
+     }
+    ]
+   },
+   "assumptions": [
+    "Volumes are departing passengers on passenger service (T-100 classes F+L) over the last 12 months; load factor = passengers / seats.",
+    "For all contrasts, a higher congestion value means MORE congested (longer taxi-out, more delay).",
+    "Congestion is measured on on-time-performance months available: 2025-07, 2025-09, 2025-11, 2026-01, 2026-03, 2026-05."
+   ],
+   "caveats": [
+    "On-time data covers large reporting carriers only (the on-time coverage share is listed for each airport), so smaller-carrier delays are missing.",
+    "Taxi-out and delay measure ground and departure-flow congestion, not runway or terminal capacity.",
+    "The airports differ a lot in scale (up to 4.9x in departures); per-flight measures are comparable, but total delay burden is larger at the bigger airport."
+   ],
+   "data_as_of": {
+    "t100_through": "2026-07",
+    "t100_ltm_window": "2025-08 to 2026-07",
+    "otp_months": [
+     "2025-07",
+     "2025-09",
+     "2025-11",
+     "2026-01",
+     "2026-03",
+     "2026-05"
+    ],
+    "taf_edition": "FAA Terminal Area Forecast, 2025 edition (scenario 1, FY2025-2055)",
+    "faa_enplanements": "FAA CY2025 commercial service enplanements (cross-check only)"
+   },
+   "sources": [
+    "BTS T-100 Segment (All Carriers), transtats.bts.gov",
+    "BTS On-Time Performance (reporting carriers), transtats.bts.gov"
+   ]
+  }
+ },
+ {
+  "name": "route_mix",
+  "input": {
+   "airport": "HNL"
+  },
+  "output": {
+   "ok": true,
+   "data": {
+    "airport": "HNL",
+    "service": "passenger",
+    "window": "last 12 months",
+    "long_haul_threshold_miles": 3000,
+    "departures_counted": 81221,
+    "long_haul": {
+     "departures": 11237,
+     "pct_of_departures": 13.8,
+     "passengers": 2681661,
+     "pct_of_passengers": 26
+    },
+    "threshold_sensitivity": [
+     {
+      "miles": 1500,
+      "pct_of_departures": 42.8,
+      "pct_of_passengers": 69.6
+     },
+     {
+      "miles": 2000,
+      "pct_of_departures": 42.8,
+      "pct_of_passengers": 69.6
+     },
+     {
+      "miles": 2500,
+      "pct_of_departures": 36.7,
+      "pct_of_passengers": 59.9
+     },
+     {
+      "miles": 3000,
+      "pct_of_departures": 13.8,
+      "pct_of_passengers": 26
+     },
+     {
+      "miles": 3500,
+      "pct_of_departures": 12.8,
+      "pct_of_passengers": 23.9
+     },
+     {
+      "miles": 4000,
+      "pct_of_departures": 6.5,
+      "pct_of_passengers": 11.3
+     }
+    ],
+    "distance_bands": [
+     {
+      "band": "under 500 mi",
+      "departures": 46436,
+      "pct_of_departures": 57.2,
+      "pct_of_passengers": 30.4
+     },
+     {
+      "band": "500-1,499 mi",
+      "departures": 52,
+      "pct_of_departures": 0.1,
+      "pct_of_passengers": 0
+     },
+     {
+      "band": "1,500-2,999 mi",
+      "departures": 23496,
+      "pct_of_departures": 28.9,
+      "pct_of_passengers": 43.6
+     },
+     {
+      "band": "3,000-3,999 mi",
+      "departures": 5975,
+      "pct_of_departures": 7.4,
+      "pct_of_passengers": 14.7
+     },
+     {
+      "band": "4,000+ mi",
+      "departures": 5262,
+      "pct_of_departures": 6.5,
+      "pct_of_passengers": 11.3
+     }
+    ],
+    "international_pct_of_departures": 9.9,
+    "long_haul_share_by_scope_pct": {
+     "passenger_flights_pct": 13.8,
+     "all_cargo_flights_pct": 13.9,
+     "all_flights_pct": 13.8
+    },
+    "service_mix_all_flights": {
+     "passenger_departures": 81221,
+     "all_cargo_departures": 13673,
+     "all_cargo_freight_tons": 184298
+    },
+    "top_long_haul_destinations": [
+     {
+      "dest": "HND",
+      "city": "Tokyo, Japan",
+      "miles": 3853,
+      "departures": 2185,
+      "passengers": 472324
+     },
+     {
+      "dest": "NRT",
+      "city": "Tokyo, Japan",
+      "miles": 3819,
+      "departures": 1209,
+      "passengers": 387472
+     },
+     {
+      "dest": "ICN",
+      "city": "Seoul, South Korea",
+      "miles": 4577,
+      "departures": 843,
+      "passengers": 209576
+     },
+     {
+      "dest": "KIX",
+      "city": "Osaka, Japan",
+      "miles": 4117,
+      "departures": 693,
+      "passengers": 149016
+     },
+     {
+      "dest": "DFW",
+      "city": "Dallas/Fort Worth, TX",
+      "miles": 3784,
+      "departures": 665,
+      "passengers": 154066
+     },
+     {
+      "dest": "JFK",
+      "city": "New York, NY",
+      "miles": 4983,
+      "departures": 648,
+      "passengers": 131407
+     },
+     {
+      "dest": "DEN",
+      "city": "Denver, CO",
+      "miles": 3365,
+      "departures": 637,
+      "passengers": 192065
+     },
+     {
+      "dest": "SYD",
+      "city": "Sydney, Australia",
+      "miles": 5066,
+      "departures": 584,
+      "passengers": 117914
+     }
+    ]
+   },
+   "assumptions": [
+    "\"Long-haul\" = nonstop segment distance of 3000+ statute miles. There is no official definition; the sensitivity breakdown (1,500 to 4,000 miles) shows how the answer moves.",
+    "Scope = passenger/combination flights (T-100 classes F+L), departures from the airport; window = last 12 months.",
+    "Share is by departures performed on nonstop segments; the passenger share weights each segment by passengers carried."
+   ],
+   "caveats": [
+    "Including all-cargo flights, 13.8% of all departures are long-haul (passenger flights alone: 13.8%).",
+    "Segment distance is the nonstop leg flown, not the passenger's full trip; a connecting passenger counts on each leg.",
+    "Only direct departures from this airport are counted (origin = this airport)."
+   ],
+   "data_as_of": {
+    "t100_through": "2026-07",
+    "t100_ltm_window": "2025-08 to 2026-07",
+    "otp_months": [
+     "2025-07",
+     "2025-09",
+     "2025-11",
+     "2026-01",
+     "2026-03",
+     "2026-05"
+    ],
+    "taf_edition": "FAA Terminal Area Forecast, 2025 edition (scenario 1, FY2025-2055)",
+    "faa_enplanements": "FAA CY2025 commercial service enplanements (cross-check only)"
+   },
+   "sources": [
+    "BTS T-100 Segment (All Carriers), transtats.bts.gov"
+   ]
+  }
+ },
+ {
+  "name": "demand_gap",
+  "input": {
+   "airport": "LGA",
+   "nearby_miles": 40
+  },
+  "output": {
+   "ok": true,
+   "data": {
+    "airport": "LGA",
+    "name": "LaGuardia Airport",
+    "window": "2025-08 to 2026-07",
+    "headline": {
+     "load_factor_pct": 80.4,
+     "peak_month_load_factor_pct": 88.4,
+     "months_above_target": 4,
+     "target_load_factor_pct": 85
+    },
+    "seat_shortfall_proxy": {
+     "seats_needed_to_bring_months_to_target": 95437,
+     "pct_of_annual_seats": 0.5,
+     "basis": "sum over months of max(0, passengers / 0.85 - seats)"
+    },
+    "growth": {
+     "passengers_yoy_pct": -2.4,
+     "seats_yoy_pct": -0.4
+    },
+    "monthly": [
+     {
+      "month": "2025-08",
+      "load_factor_pct": 85.4,
+      "seats": 1750749,
+      "passengers": 1495162,
+      "above_target": true,
+      "shortfall_seats": 8265
+     },
+     {
+      "month": "2025-09",
+      "load_factor_pct": 77.4,
+      "seats": 1728658,
+      "passengers": 1338515,
+      "above_target": false,
+      "shortfall_seats": 0
+     },
+     {
+      "month": "2025-10",
+      "load_factor_pct": 81.4,
+      "seats": 1780201,
+      "passengers": 1449094,
+      "above_target": false,
+      "shortfall_seats": 0
+     },
+     {
+      "month": "2025-11",
+      "load_factor_pct": 78.8,
+      "seats": 1684525,
+      "passengers": 1326854,
+      "above_target": false,
+      "shortfall_seats": 0
+     },
+     {
+      "month": "2025-12",
+      "load_factor_pct": 85.3,
+      "seats": 1642880,
+      "passengers": 1400873,
+      "above_target": true,
+      "shortfall_seats": 5206
+     },
+     {
+      "month": "2026-01",
+      "load_factor_pct": 71,
+      "seats": 1565183,
+      "passengers": 1110815,
+      "above_target": false,
+      "shortfall_seats": 0
+     },
+     {
+      "month": "2026-02",
+      "load_factor_pct": 74,
+      "seats": 1446734,
+      "passengers": 1070545,
+      "above_target": false,
+      "shortfall_seats": 0
+     },
+     {
+      "month": "2026-03",
+      "load_factor_pct": 80.9,
+      "seats": 1607427,
+      "passengers": 1300175,
+      "above_target": false,
+      "shortfall_seats": 0
+     },
+     {
+      "month": "2026-04",
+      "load_factor_pct": 75.4,
+      "seats": 1757195,
+      "passengers": 1325523,
+      "above_target": false,
+      "shortfall_seats": 0
+     },
+     {
+      "month": "2026-05",
+      "load_factor_pct": 80.1,
+      "seats": 1730712,
+      "passengers": 1386363,
+      "above_target": false,
+      "shortfall_seats": 0
+     },
+     {
+      "month": "2026-06",
+      "load_factor_pct": 86,
+      "seats": 1617516,
+      "passengers": 1390302,
+      "above_target": true,
+      "shortfall_seats": 18133
+     },
+     {
+      "month": "2026-07",
+      "load_factor_pct": 88.4,
+      "seats": 1586748,
+      "passengers": 1402994,
+      "above_target": true,
+      "shortfall_seats": 63833
+     }
+    ],
+    "nearby_alternatives": [
+     {
+      "iata": "JFK",
+      "name": "John F. Kennedy International Airport",
+      "miles_away": 11,
+      "passengers_12mo": 29714424,
+      "load_factor_pct": 81.9,
+      "pax_growth_yoy_pct": -5.3,
+      "p90_taxi_out_min": 44
+     },
+     {
+      "iata": "EWR",
+      "name": "Newark Liberty International Airport",
+      "miles_away": 17,
+      "passengers_12mo": 23617089,
+      "load_factor_pct": 83.9,
+      "pax_growth_yoy_pct": 0.1,
+      "p90_taxi_out_min": 38
+     },
+     {
+      "iata": "HPN",
+      "name": "Westchester County Airport",
+      "miles_away": 22,
+      "passengers_12mo": 1190842,
+      "load_factor_pct": 75,
+      "pax_growth_yoy_pct": 0.8,
+      "p90_taxi_out_min": 28
+     },
+     {
+      "iata": "ISP",
+      "name": "Long Island MacArthur Airport",
+      "miles_away": 40,
+      "passengers_12mo": 798693,
+      "load_factor_pct": 78.1,
+      "pax_growth_yoy_pct": 8.3,
+      "p90_taxi_out_min": 18
+     }
+    ],
+    "evidence": [
+     "Seats were 80.4% full on average over the last 12 months (higher than 70% of scored US airports).",
+     "4 of 12 months exceeded 85% load factor (2025-08: 85.4%, 2025-12: 85.3%, 2026-06: 86%, 2026-07: 88.4%).",
+     "Passengers changed -2.4% year over year versus -0.4% for seats offered: supply growing at least as fast as demand.",
+     "Ground congestion: P90 taxi-out 42 min (higher than 98% of scored airports); 24.2% of reporting-carrier departures delayed 15+ min.",
+     "Nearby airports have lower load factors (HPN 75%), consistent with some demand already spilling to them."
+    ],
+    "editorial_constraint": "Slot-controlled and runway/footprint constrained; added terminal capacity cannot add many more flights.",
+    "cannot_be_measured_here": [
+     "True unconstrained demand (travellers who never booked or chose another mode)",
+     "Fare levels and yield (airfare data such as DB1B is not loaded)",
+     "Denied boarding, waitlists or gate/slot constraints",
+     "Cargo or international origin-destination demand beyond what appears in T-100 segments"
+    ]
+   },
+   "assumptions": [
+    "\"Unmet demand\" is not directly observable. This tool reports PROXIES: seats full above 85% load factor, demand growing faster than seats, ground congestion, and spill to nearby airports.",
+    "The seat shortfall proxy asks how many extra seats would have been needed to keep every month at or below 85% load factor. 85% is a rule-of-thumb assumption."
+   ],
+   "caveats": [
+    "Load factor above the target does not prove customers were turned away; airlines also fill planes by pricing.",
+    "The airport has a hand-written note that its binding constraint may not be the terminal (see editorial_constraint)."
+   ],
+   "data_as_of": {
+    "t100_through": "2026-07",
+    "t100_ltm_window": "2025-08 to 2026-07",
+    "otp_months": [
+     "2025-07",
+     "2025-09",
+     "2025-11",
+     "2026-01",
+     "2026-03",
+     "2026-05"
+    ],
+    "taf_edition": "FAA Terminal Area Forecast, 2025 edition (scenario 1, FY2025-2055)",
+    "faa_enplanements": "FAA CY2025 commercial service enplanements (cross-check only)"
+   },
+   "sources": [
+    "BTS T-100 Segment (All Carriers), transtats.bts.gov",
+    "BTS On-Time Performance (reporting carriers), transtats.bts.gov",
+    "OurAirports, ourairports.com/data"
+   ]
+  }
+ },
+ {
+  "name": "estimate_upside",
+  "input": {
+   "airport": "PWM"
+  },
+  "output": {
+   "ok": true,
+   "data": {
+    "airport": "PWM",
+    "name": "Portland International Jetport",
+    "forecast": {
+     "enplanements_2025": 1285737,
+     "enplanements_2035": 1563815,
+     "added_enplanements_by_2035": 278078,
+     "share_of_growth_counted": 1,
+     "forecast_year": 2035
+    },
+    "revenue_and_cost_source": "airport_filed",
+    "source_note": "Headline scenario uses PWM's own filed FY2025 revenue and cost per passenger; the optimistic, base and conservative scenarios are generic benchmarks for comparison.",
+    "scenarios": [
+     {
+      "id": "optimistic",
+      "label": "Optimistic",
+      "revenue_per_enplanement": 48.69,
+      "opex_per_enplanement": 23.85,
+      "operating_profit_per_enplanement": 24.84,
+      "operating_margin_pct": 51,
+      "capex_per_added_enplanement": 415,
+      "added_enplanements_counted": 278078,
+      "added_annual_revenue_usd_m": 13.5,
+      "added_annual_operating_profit_usd_m": 6.9,
+      "capex_usd_m": 115.4,
+      "simple_payback_years": 16.7,
+      "breakeven_capex_per_enplanement": 621,
+      "horizon_years": 25,
+      "basis": "Revenue and cost like Boston (FAA CATS FY2025). Build cost like Newark Terminal A measured against its gross new capacity ($2.7B for 13M+ passengers a year, about $208 per annual passenger, $415 per enplanement)."
+     },
+     {
+      "id": "base",
+      "label": "Base",
+      "revenue_per_enplanement": 34.28,
+      "opex_per_enplanement": 21.54,
+      "operating_profit_per_enplanement": 12.74,
+      "operating_margin_pct": 37.2,
+      "capex_per_added_enplanement": 510,
+      "added_enplanements_counted": 278078,
+      "added_annual_revenue_usd_m": 9.5,
+      "added_annual_operating_profit_usd_m": 3.5,
+      "capex_usd_m": 141.8,
+      "simple_payback_years": 40,
+      "breakeven_capex_per_enplanement": 319,
+      "horizon_years": 25,
+      "basis": "US national averages for all filing airports (FAA CATS FY2025). Build cost like Orlando Terminal C ($2.8B for 10-12M added passengers a year, about $254 per annual passenger, $510 per enplanement)."
+     },
+     {
+      "id": "conservative",
+      "label": "Conservative",
+      "revenue_per_enplanement": 27.45,
+      "opex_per_enplanement": 18.63,
+      "operating_profit_per_enplanement": 8.82,
+      "operating_margin_pct": 32.1,
+      "capex_per_added_enplanement": 1350,
+      "added_enplanements_counted": 278078,
+      "added_annual_revenue_usd_m": 7.6,
+      "added_annual_operating_profit_usd_m": 2.5,
+      "capex_usd_m": 375.4,
+      "simple_payback_years": 153.1,
+      "breakeven_capex_per_enplanement": 221,
+      "horizon_years": 25,
+      "basis": "Revenue and cost like Portland, Maine (FAA CATS FY2025). Build cost like Newark Terminal A measured against only the capacity it added over the terminal it replaced ($2.7B for about 4M added passengers a year, $675 per annual passenger, $1,350 per enplanement)."
+     }
+    ],
+    "airport_own_figures": {
+     "fy2025_cats": {
+      "revenue_per_enplanement": 27.45,
+      "opex_per_enplanement": 18.63,
+      "enplanements": 1278219
+     },
+     "scenario": {
+      "id": "airport_own_fy2025",
+      "label": "PWM at its own FY2025 revenue and cost",
+      "revenue_per_enplanement": 27.45,
+      "opex_per_enplanement": 18.63,
+      "operating_profit_per_enplanement": 8.82,
+      "operating_margin_pct": 32.1,
+      "capex_per_added_enplanement": 510,
+      "added_enplanements_counted": 278078,
+      "added_annual_revenue_usd_m": 7.6,
+      "added_annual_operating_profit_usd_m": 2.5,
+      "capex_usd_m": 141.8,
+      "simple_payback_years": 57.8,
+      "breakeven_capex_per_enplanement": 221,
+      "horizon_years": 25,
+      "basis": "PWM's own FAA CATS FY2025 revenue and cost per enplanement (cost before depreciation), with the base build cost, which is not airport-specific."
+     }
+    },
+    "reading_guide": "Payback is capital cost divided by added annual operating profit (before depreciation and debt service) at the 2035 run rate. Breakeven build cost is the most the project could cost per added annual enplanement and still be repaid by operating profit within the horizon; compare it with each scenario's build cost."
+   },
+   "assumptions": [
+    "Illustrative scenarios, not a valuation or a forecast. Added passengers are the FAA forecast growth from FY2025 to 2035, scaled by the share the project is assumed to enable (100%).",
+    "Revenue and operating cost per added passenger equal the scenario's average per-enplanement figures (FAA CATS FY2025). Operating cost excludes depreciation.",
+    "Capital cost per added annual enplanement comes from two recent large-hub terminal projects (Orlando, Newark). Two annual passengers are counted as one enplanement.",
+    "Payback ignores ramp-up, discounting, inflation, grants, passenger facility charges and how the project would be financed."
+   ],
+   "caveats": [
+    "These scenarios are identical for every airport except for the number of added passengers, so the payback years do not rank airports; the dollar upside scales with forecast growth. Use the investment score to rank.",
+    "Revenue per passenger varies widely between airports (FY2025 FAA CATS: $13.82 at Atlanta to $64.40 at JFK), so any generic figure can be far off for one airport.",
+    "Filed figures are one fiscal year of airport-wide averages; revenue and cost on added passengers can differ, and large hubs include non-passenger income such as parking and cargo. Where an airport already loses money before depreciation, expansion at its current economics does not pay back.",
+    "Build-cost anchors are two large-hub megaprojects from 2022-23. Costs at small airports, or for renovations rather than new terminals, can be very different.",
+    "Counting all forecast growth as dependent on the project is an upper bound; if the existing terminal can absorb part of it, lower the share.",
+    "Airline rates at many airports are set to recover capital costs, so a project's revenue can partly reflect cost recovery rather than profit.",
+    "This estimate is separate from the investment score and is not used in it."
+   ],
+   "data_as_of": {
+    "t100_through": "2026-07",
+    "t100_ltm_window": "2025-08 to 2026-07",
+    "otp_months": [
+     "2025-07",
+     "2025-09",
+     "2025-11",
+     "2026-01",
+     "2026-03",
+     "2026-05"
+    ],
+    "taf_edition": "FAA Terminal Area Forecast, 2025 edition (scenario 1, FY2025-2055)",
+    "faa_enplanements": "FAA CY2025 commercial service enplanements (cross-check only)"
+   },
+   "sources": [
+    "US national FY2025: operating revenue $34.28 and operating expense (excl. depreciation) $21.54 per enplanement, from FAA CATS Form 127 as summarised by DWU, dwuconsulting.com/videos/dwu-data-briefing-fifteen-years-of-airport-finance",
+    "Airport FY2025 figures (ATL, BOS, LAX, JFK, PWM, SNA): FAA CATS Form 127 as shown on dwuconsulting.com/airports/<code> (per-enplanement values calculated by DWU from the filed line items)",
+    "Orlando Terminal C: $2.8B, 15 gates, adds 10-12M passengers a year, constructconnect.com (Oct 2022)",
+    "Newark Terminal A: $2.7B, capacity above 13M a year versus 9M for the old terminal, constructiondive.com (2023)"
+   ]
+  }
+ },
+ {
+  "name": "estimate_upside",
+  "input": {
+   "airport": "BTV",
+   "horizon_years": 30
+  },
+  "output": {
+   "ok": true,
+   "data": {
+    "airport": "BTV",
+    "name": "Patrick Leahy Burlington International Airport",
+    "forecast": {
+     "enplanements_2025": 713971,
+     "enplanements_2035": 877725,
+     "added_enplanements_by_2035": 163754,
+     "share_of_growth_counted": 1,
+     "forecast_year": 2035
+    },
+    "revenue_and_cost_source": "airport_filed",
+    "source_note": "Headline scenario uses BTV's own filed FY2025 revenue and cost per passenger; the optimistic, base and conservative scenarios are generic benchmarks for comparison.",
+    "scenarios": [
+     {
+      "id": "optimistic",
+      "label": "Optimistic",
+      "revenue_per_enplanement": 48.69,
+      "opex_per_enplanement": 23.85,
+      "operating_profit_per_enplanement": 24.84,
+      "operating_margin_pct": 51,
+      "capex_per_added_enplanement": 415,
+      "added_enplanements_counted": 163754,
+      "added_annual_revenue_usd_m": 8,
+      "added_annual_operating_profit_usd_m": 4.1,
+      "capex_usd_m": 68,
+      "simple_payback_years": 16.7,
+      "breakeven_capex_per_enplanement": 745,
+      "horizon_years": 30,
+      "basis": "Revenue and cost like Boston (FAA CATS FY2025). Build cost like Newark Terminal A measured against its gross new capacity ($2.7B for 13M+ passengers a year, about $208 per annual passenger, $415 per enplanement)."
+     },
+     {
+      "id": "base",
+      "label": "Base",
+      "revenue_per_enplanement": 34.28,
+      "opex_per_enplanement": 21.54,
+      "operating_profit_per_enplanement": 12.74,
+      "operating_margin_pct": 37.2,
+      "capex_per_added_enplanement": 510,
+      "added_enplanements_counted": 163754,
+      "added_annual_revenue_usd_m": 5.6,
+      "added_annual_operating_profit_usd_m": 2.1,
+      "capex_usd_m": 83.5,
+      "simple_payback_years": 40,
+      "breakeven_capex_per_enplanement": 382,
+      "horizon_years": 30,
+      "basis": "US national averages for all filing airports (FAA CATS FY2025). Build cost like Orlando Terminal C ($2.8B for 10-12M added passengers a year, about $254 per annual passenger, $510 per enplanement)."
+     },
+     {
+      "id": "conservative",
+      "label": "Conservative",
+      "revenue_per_enplanement": 27.45,
+      "opex_per_enplanement": 18.63,
+      "operating_profit_per_enplanement": 8.82,
+      "operating_margin_pct": 32.1,
+      "capex_per_added_enplanement": 1350,
+      "added_enplanements_counted": 163754,
+      "added_annual_revenue_usd_m": 4.5,
+      "added_annual_operating_profit_usd_m": 1.4,
+      "capex_usd_m": 221.1,
+      "simple_payback_years": 153.1,
+      "breakeven_capex_per_enplanement": 265,
+      "horizon_years": 30,
+      "basis": "Revenue and cost like Portland, Maine (FAA CATS FY2025). Build cost like Newark Terminal A measured against only the capacity it added over the terminal it replaced ($2.7B for about 4M added passengers a year, $675 per annual passenger, $1,350 per enplanement)."
+     }
+    ],
+    "airport_own_figures": {
+     "fy2025_cats": {
+      "revenue_per_enplanement": 32.9,
+      "opex_per_enplanement": 33.37,
+      "enplanements": 719870
+     },
+     "scenario": {
+      "id": "airport_own_fy2025",
+      "label": "BTV at its own FY2025 revenue and cost",
+      "revenue_per_enplanement": 32.9,
+      "opex_per_enplanement": 33.37,
+      "operating_profit_per_enplanement": -0.48,
+      "operating_margin_pct": -1.4,
+      "capex_per_added_enplanement": 510,
+      "added_enplanements_counted": 163754,
+      "added_annual_revenue_usd_m": 5.4,
+      "added_annual_operating_profit_usd_m": -0.1,
+      "capex_usd_m": 83.5,
+      "simple_payback_years": null,
+      "breakeven_capex_per_enplanement": null,
+      "horizon_years": 30,
+      "basis": "BTV's own FAA CATS FY2025 revenue and cost per enplanement (cost before depreciation), with the base build cost, which is not airport-specific."
+     }
+    },
+    "reading_guide": "Payback is capital cost divided by added annual operating profit (before depreciation and debt service) at the 2035 run rate. Breakeven build cost is the most the project could cost per added annual enplanement and still be repaid by operating profit within the horizon; compare it with each scenario's build cost."
+   },
+   "assumptions": [
+    "Illustrative scenarios, not a valuation or a forecast. Added passengers are the FAA forecast growth from FY2025 to 2035, scaled by the share the project is assumed to enable (100%).",
+    "Revenue and operating cost per added passenger equal the scenario's average per-enplanement figures (FAA CATS FY2025). Operating cost excludes depreciation.",
+    "Capital cost per added annual enplanement comes from two recent large-hub terminal projects (Orlando, Newark). Two annual passengers are counted as one enplanement.",
+    "Payback ignores ramp-up, discounting, inflation, grants, passenger facility charges and how the project would be financed."
+   ],
+   "caveats": [
+    "These scenarios are identical for every airport except for the number of added passengers, so the payback years do not rank airports; the dollar upside scales with forecast growth. Use the investment score to rank.",
+    "Revenue per passenger varies widely between airports (FY2025 FAA CATS: $13.82 at Atlanta to $64.40 at JFK), so any generic figure can be far off for one airport.",
+    "Filed figures are one fiscal year of airport-wide averages; revenue and cost on added passengers can differ, and large hubs include non-passenger income such as parking and cargo. Where an airport already loses money before depreciation, expansion at its current economics does not pay back.",
+    "Build-cost anchors are two large-hub megaprojects from 2022-23. Costs at small airports, or for renovations rather than new terminals, can be very different.",
+    "Counting all forecast growth as dependent on the project is an upper bound; if the existing terminal can absorb part of it, lower the share.",
+    "Airline rates at many airports are set to recover capital costs, so a project's revenue can partly reflect cost recovery rather than profit.",
+    "This estimate is separate from the investment score and is not used in it."
+   ],
+   "data_as_of": {
+    "t100_through": "2026-07",
+    "t100_ltm_window": "2025-08 to 2026-07",
+    "otp_months": [
+     "2025-07",
+     "2025-09",
+     "2025-11",
+     "2026-01",
+     "2026-03",
+     "2026-05"
+    ],
+    "taf_edition": "FAA Terminal Area Forecast, 2025 edition (scenario 1, FY2025-2055)",
+    "faa_enplanements": "FAA CY2025 commercial service enplanements (cross-check only)"
+   },
+   "sources": [
+    "US national FY2025: operating revenue $34.28 and operating expense (excl. depreciation) $21.54 per enplanement, from FAA CATS Form 127 as summarised by DWU, dwuconsulting.com/videos/dwu-data-briefing-fifteen-years-of-airport-finance",
+    "Airport FY2025 figures (ATL, BOS, LAX, JFK, PWM, SNA): FAA CATS Form 127 as shown on dwuconsulting.com/airports/<code> (per-enplanement values calculated by DWU from the filed line items)",
+    "Orlando Terminal C: $2.8B, 15 gates, adds 10-12M passengers a year, constructconnect.com (Oct 2022)",
+    "Newark Terminal A: $2.7B, capacity above 13M a year versus 9M for the old terminal, constructiondive.com (2023)"
+   ]
+  }
+ },
+ {
+  "name": "resolve_airports",
+  "input": {
+   "query": "Washington"
+  },
+  "output": {
+   "ok": true,
+   "data": {
+    "kind": "metro",
+    "matches": [
+     {
+      "iata": "DCA",
+      "name": "Ronald Reagan Washington National Airport",
+      "city": "Washington",
+      "state": "DC",
+      "ltm_pax": 12017675,
+      "why": "metro alias"
+     },
+     {
+      "iata": "IAD",
+      "name": "Washington Dulles International Airport",
+      "city": "Dulles",
+      "state": "VA",
+      "ltm_pax": 13624560,
+      "why": "metro alias"
+     },
+     {
+      "iata": "BWI",
+      "name": "Baltimore/Washington International Thurgood Marshall Airport",
+      "city": "Baltimore",
+      "state": "MD",
+      "ltm_pax": 12018029,
+      "why": "metro alias"
+     }
+    ],
+    "ambiguous": true,
+    "also_could_mean_state": "WA"
+   },
+   "assumptions": [
+    "Washington, DC area (state of Washington is a different match: use 'Washington state').",
+    "\"Washington\" is also a US state (Washington); say so if the user meant the state."
+   ],
+   "caveats": [],
+   "data_as_of": {
+    "t100_through": "2026-07",
+    "t100_ltm_window": "2025-08 to 2026-07",
+    "otp_months": [
+     "2025-07",
+     "2025-09",
+     "2025-11",
+     "2026-01",
+     "2026-03",
+     "2026-05"
+    ],
+    "taf_edition": "FAA Terminal Area Forecast, 2025 edition (scenario 1, FY2025-2055)",
+    "faa_enplanements": "FAA CY2025 commercial service enplanements (cross-check only)"
+   },
+   "sources": [
+    "OurAirports, ourairports.com/data"
+   ]
+  }
+ },
+ {
+  "name": "resolve_airports",
+  "input": {
+   "query": "zzzz nowhere"
+  },
+  "output": {
+   "ok": true,
+   "data": {
+    "kind": "none",
+    "matches": [],
+    "ambiguous": false
+   },
+   "assumptions": [],
+   "caveats": [
+    "No US airport with scheduled passenger service matched \"zzzz nowhere\". Ask the user to clarify; do not guess a code."
+   ],
+   "data_as_of": {
+    "t100_through": "2026-07",
+    "t100_ltm_window": "2025-08 to 2026-07",
+    "otp_months": [
+     "2025-07",
+     "2025-09",
+     "2025-11",
+     "2026-01",
+     "2026-03",
+     "2026-05"
+    ],
+    "taf_edition": "FAA Terminal Area Forecast, 2025 edition (scenario 1, FY2025-2055)",
+    "faa_enplanements": "FAA CY2025 commercial service enplanements (cross-check only)"
+   },
+   "sources": []
+  }
+ },
+ {
+  "name": "compare_airports",
+  "input": {
+   "airports": [
+    "LAX",
+    "ZZZ"
+   ]
+  },
+  "output": {
+   "ok": false,
+   "error": "No passenger-service data for: ZZZ.",
+   "hint": "Check the codes with resolve_airports."
+  }
+ }
+]
