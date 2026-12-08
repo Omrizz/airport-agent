@@ -107,7 +107,9 @@ SQL now uses bound parameters (`?`) for every user-supplied value instead of val
   honest arithmetic: "1.7 minutes longer (derived: 17.8 minus 16.1)". So the Python check now accepts a figure only
   when it is labelled derived (or "difference") on the same line **and** it is a sum, difference, ratio or percent
   change of figures the answer itself quotes from tools. Wrong arithmetic, or arithmetic without the label, is
-  still flagged. Dataset names such as "T-100" are no longer read as figures. The loop stays capped at one rewrite.
+  still flagged. In a markdown table row, a figure that is the arithmetic of two other figures in the same row
+  ("| Growth | 20.0 | 12.2 | BGR ahead by 7.8 |") is also accepted, since models rarely label table cells. Dataset
+  names such as "T-100" are no longer read as figures. The second live run passed 6/7; the one failure was exactly that table case. The loop stays capped at one rewrite.
 - **Pre-resolution can over-resolve.** If the router extracts a place the question did not really need, the agent
   sees an extra resolve result. It is harmless (the model ignores it) but costs a few tokens.
 - **Router mistakes.** A false `out_of_scope` would wrongly decline. Mitigated by the prompt and covered by the
