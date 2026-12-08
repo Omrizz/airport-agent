@@ -1,0 +1,196 @@
+[
+ [
+  "resolve_airports",
+  {
+   "query": "New England"
+  }
+ ],
+ [
+  "resolve_airports",
+  {
+   "query": "LA"
+  }
+ ],
+ [
+  "resolve_airports",
+  {
+   "query": "John Wayne"
+  }
+ ],
+ [
+  "resolve_airports",
+  {
+   "query": "Texas"
+  }
+ ],
+ [
+  "resolve_airports",
+  {
+   "query": "Anchorage"
+  }
+ ],
+ [
+  "rank_airports",
+  {}
+ ],
+ [
+  "rank_airports",
+  {
+   "region": "New England",
+   "top_n": 10
+  }
+ ],
+ [
+  "rank_airports",
+  {
+   "region": "CA",
+   "weights": {
+    "growth": 0.6,
+    "congestion": 0.1
+   }
+  }
+ ],
+ [
+  "compare_airports",
+  {
+   "airports": [
+    "LAX",
+    "SNA"
+   ]
+  }
+ ],
+ [
+  "compare_airports",
+  {
+   "airports": [
+    "jfk",
+    "EWR",
+    "LGA"
+   ]
+  }
+ ],
+ [
+  "route_mix",
+  {
+   "airport": "ANC"
+  }
+ ],
+ [
+  "route_mix",
+  {
+   "airport": "ANC",
+   "service": "all",
+   "long_haul_miles": 2500
+  }
+ ],
+ [
+  "route_mix",
+  {
+   "airport": "SFO",
+   "year": 2025
+  }
+ ],
+ [
+  "demand_gap",
+  {
+   "airport": "SFO"
+  }
+ ],
+ [
+  "demand_gap",
+  {
+   "airport": "BOS",
+   "target_load_factor": 0.8
+  }
+ ],
+ [
+  "estimate_upside",
+  {
+   "airport": "BOS"
+  }
+ ],
+ [
+  "estimate_upside",
+  {
+   "airport": "EWR",
+   "share_of_forecast_growth": 0.5,
+   "custom": {
+    "revenue_per_enplanement": 40
+   }
+  }
+ ],
+ [
+  "get_methodology",
+  {}
+ ],
+ [
+  "rank_airports",
+  {
+   "region": "Texas",
+   "top_n": 5
+  }
+ ],
+ [
+  "rank_airports",
+  {
+   "region": "Pacific Northwest"
+  }
+ ],
+ [
+  "compare_airports",
+  {
+   "airports": [
+    "SFO",
+    "OAK",
+    "SJC"
+   ]
+  }
+ ],
+ [
+  "route_mix",
+  {
+   "airport": "HNL"
+  }
+ ],
+ [
+  "demand_gap",
+  {
+   "airport": "LGA",
+   "nearby_miles": 40
+  }
+ ],
+ [
+  "estimate_upside",
+  {
+   "airport": "PWM"
+  }
+ ],
+ [
+  "estimate_upside",
+  {
+   "airport": "BTV",
+   "horizon_years": 30
+  }
+ ],
+ [
+  "resolve_airports",
+  {
+   "query": "Washington"
+  }
+ ],
+ [
+  "resolve_airports",
+  {
+   "query": "zzzz nowhere"
+  }
+ ],
+ [
+  "compare_airports",
+  {
+   "airports": [
+    "LAX",
+    "ZZZ"
+   ]
+  }
+ ]
+]
