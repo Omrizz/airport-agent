@@ -85,7 +85,7 @@ def main() -> None:
     md.insert(1, f"\n**Result: {passed}/{total} turns pass. Estimated cost ${spend:.2f}.**\n")
     out_path.parent.mkdir(parents=True, exist_ok=True)
     out_path.write_text("\n".join(md))
-    out_path.with_suffix(".json").write_text(json.dumps(log, indent=1))
+    out_path.with_suffix(".json").write_text(json.dumps(log, indent=1), encoding="utf-8")
     print(f"\n{passed}/{total} pass, ~${spend:.2f}. Wrote {out_path}")
 
 

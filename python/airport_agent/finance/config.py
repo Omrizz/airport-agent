@@ -47,7 +47,7 @@ def filed_figures() -> dict[str, dict]:
     path = SNAPSHOT_DIR / "airport_finance_fy2025.csv"
     if not path.exists():
         return {}
-    with path.open(newline="") as f:
+    with path.open(newline="", encoding="utf-8") as f:
         return {r["iata"]: {"fiscal_year": int(r["fiscal_year"]), "enplanements": int(r["enplanements"]),
                             "revenue_usd_k": int(r["operating_revenue_usd_k"]), "opex_usd_k": int(r["opex_ex_depr_usd_k"])}
                 for r in csv.DictReader(f)}
