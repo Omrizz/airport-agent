@@ -1,0 +1,223 @@
+[
+ {
+  "case": "1. New England terminal-expansion candidates (+ follow-ups)",
+  "turn": "ask",
+  "pass": true,
+  "intent": "rank",
+  "places": [
+   "New England"
+  ],
+  "tools": [
+   {
+    "name": "resolve_airports",
+    "ok": true
+   },
+   {
+    "name": "rank_airports",
+    "ok": true
+   }
+  ],
+  "grounding": {
+   "checked": 40,
+   "traced": 40,
+   "untraced": []
+  },
+  "revisions": 1,
+  "usage": {
+   "input": 6700,
+   "output": 1218,
+   "cache_read": 11670,
+   "cache_write": 0
+  }
+ },
+ {
+  "case": "1. New England terminal-expansion candidates (+ follow-ups)",
+  "turn": "follow-up (explain)",
+  "pass": false,
+  "intent": "follow_up",
+  "places": [
+   "Portland",
+   "Bangor"
+  ],
+  "tools": [
+   {
+    "name": "resolve_airports",
+    "ok": true
+   },
+   {
+    "name": "resolve_airports",
+    "ok": true
+   }
+  ],
+  "grounding": {
+   "checked": 53,
+   "traced": 49,
+   "untraced": [
+    "4.5",
+    "7.8",
+    "5.5",
+    "13.8"
+   ]
+  },
+  "revisions": 1,
+  "usage": {
+   "input": 1034,
+   "output": 1366,
+   "cache_read": 13899,
+   "cache_write": 0
+  }
+ },
+ {
+  "case": "1. New England terminal-expansion candidates (+ follow-ups)",
+  "turn": "follow-up (re-weight)",
+  "pass": true,
+  "intent": "follow_up",
+  "places": [],
+  "tools": [
+   {
+    "name": "rank_airports",
+    "ok": true
+   }
+  ],
+  "grounding": {
+   "checked": 50,
+   "traced": 50,
+   "untraced": []
+  },
+  "revisions": 0,
+  "usage": {
+   "input": 7655,
+   "output": 1297,
+   "cache_read": 29182,
+   "cache_write": 0
+  }
+ },
+ {
+  "case": "2. LA vs Santa Ana congestion",
+  "turn": "ask",
+  "pass": false,
+  "intent": "compare",
+  "places": [
+   "LA",
+   "Santa Ana"
+  ],
+  "tools": [
+   {
+    "name": "resolve_airports",
+    "ok": true
+   },
+   {
+    "name": "resolve_airports",
+    "ok": true
+   },
+   {
+    "name": "compare_airports",
+    "ok": true
+   }
+  ],
+  "grounding": {
+   "checked": 27,
+   "traced": 26,
+   "untraced": [
+    "1.7"
+   ]
+  },
+  "revisions": 1,
+  "usage": {
+   "input": 2208,
+   "output": 1010,
+   "cache_read": 13406,
+   "cache_write": 0
+  }
+ },
+ {
+  "case": "3. Long-haul share out of Anchorage",
+  "turn": "ask",
+  "pass": true,
+  "intent": "route_mix",
+  "places": [
+   "Anchorage"
+  ],
+  "tools": [
+   {
+    "name": "resolve_airports",
+    "ok": true
+   },
+   {
+    "name": "route_mix",
+    "ok": true
+   },
+   {
+    "name": "route_mix",
+    "ok": true
+   }
+  ],
+  "grounding": {
+   "checked": 32,
+   "traced": 32,
+   "untraced": []
+  },
+  "revisions": 0,
+  "usage": {
+   "input": 4191,
+   "output": 840,
+   "cache_read": 10780,
+   "cache_write": 0
+  }
+ },
+ {
+  "case": "4. Unmet demand at SFO",
+  "turn": "ask",
+  "pass": true,
+  "intent": "demand_gap",
+  "places": [
+   "SFO"
+  ],
+  "tools": [
+   {
+    "name": "resolve_airports",
+    "ok": true
+   },
+   {
+    "name": "demand_gap",
+    "ok": true
+   }
+  ],
+  "grounding": {
+   "checked": 24,
+   "traced": 24,
+   "untraced": []
+  },
+  "revisions": 1,
+  "usage": {
+   "input": 1416,
+   "output": 898,
+   "cache_read": 12705,
+   "cache_write": 0
+  }
+ },
+ {
+  "case": "5. Boundary: out of scope",
+  "turn": "ask",
+  "pass": false,
+  "intent": "out_of_scope",
+  "places": [
+   "Delta Air Lines"
+  ],
+  "tools": [],
+  "grounding": {
+   "checked": 1,
+   "traced": 0,
+   "untraced": [
+    "100"
+   ]
+  },
+  "revisions": 0,
+  "usage": {
+   "input": 0,
+   "output": 0,
+   "cache_read": 0,
+   "cache_write": 0
+  }
+ }
+]
