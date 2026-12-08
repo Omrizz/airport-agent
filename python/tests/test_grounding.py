@@ -84,3 +84,13 @@ def test_derived_can_build_on_derived():
             "That is less than BGR's 13.8-point advantage (derived).")
     r = check_grounding(text, [t])
     assert r.untraced == [] and set(r.derived) == {"7.8", "13.8"}  # 6.0 is a small number, not checked
+
+
+def test_table_row_differences_count_as_derived():
+    t = json.dumps({"ok": True, "data": {"bgr": 20.0, "pwm": 12.2, "s1": 3.9, "s2": 9.4, "lf": 81.7, "w": [25, 20]}})
+    table = ("| Component | BGR | PWM | Edge |\n|---|---|---|---|\n"
+             "| Growth (25%) | 20.0 | 12.2 | BGR ahead by 7.8 |\n"
+             "| Size of prize (20%) | 3.9 | 9.4 | PWM ahead by 5.5 |\n"
+             "| Load factor | 81.7 | 12.2 | gap 13.3 |\n")
+    r = check_grounding(table, [t])
+    assert set(r.derived) == {"7.8", "5.5"} and r.untraced == ["13.3"]  # 13.3 is not 81.7 - 12.2

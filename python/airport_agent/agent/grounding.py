@@ -110,6 +110,14 @@ def _labelled_derived(answer: str, pos: int, window: int = 80) -> bool:
     return bool(_DERIVED.search(line))
 
 
+def _table_row(answer: str, pos: int) -> str | None:
+    """The markdown table row containing pos, or None."""
+    start = answer.rfind("\n", 0, pos) + 1
+    end = answer.find("\n", pos)
+    line = answer[start:(len(answer) if end < 0 else end)].strip()
+    return line if line.startswith("|") and line.endswith("|") else None
+
+
 def _is_arithmetic(value: float, decimals: int, operands: list[float]) -> bool:
     """value is a + b, |a - b|, a / b or a percent change between two operands, within the rounding shown."""
     for i, a in enumerate(operands):
@@ -159,6 +167,18 @@ def check_grounding(answer: str, tool_outputs: Iterable[str]) -> GroundingReport
             if _is_arithmetic(value, decimals, operands):
                 derived.append(raw)
                 operands.append(value)
+    # Table rows: "| Growth | 20.0 | 12.2 | BGR ahead by 7.8 |". A figure that is the arithmetic of two other
+    # figures in the SAME row (each traced, or small) is derived even without the label.
+    for raw, value, decimals, pos in misses:
+        if raw in derived or raw.endswith(("k", "K", "m", "M", "b", "B")):
+            continue
+        row = _table_row(answer, pos)
+        if row is None:
+            continue
+        cells = [float(x) for x in re.findall(r"(?<![\w.])\d+(?:\.\d+)?(?![\d.])", row, re.ASCII)]
+        row_ops = [c for c in cells if c != value and c in operands]
+        if _is_arithmetic(value, decimals, row_ops):
+            derived.append(raw)
     untraced = [raw for raw, *_ in misses if raw not in derived]
     return GroundingReport(checked=len(nums), traced=len(nums) - len(untraced), untraced=list(dict.fromkeys(untraced)),
                            derived=list(dict.fromkeys(derived)))
