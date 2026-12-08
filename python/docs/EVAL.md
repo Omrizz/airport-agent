@@ -3,7 +3,7 @@
 Model: `claude-sonnet-5-5`, router: `claude-haiku-5-5`. Checks are deterministic (route, tool use, required mentions, number grounding); they do not judge answer quality, so read the answers.
 
 
-**Result: 4/7 turns pass. Estimated cost $0.13.**
+**Result: 6/7 turns pass. Estimated cost $0.10.**
 
 
 ## 1. New England terminal-expansion candidates (+ follow-ups)
@@ -12,7 +12,7 @@ Model: `claude-sonnet-5-5`, router: `claude-haiku-5-5`. Checks are deterministic
 
 **Q:** Which airports in New England are strong candidates for terminal expansion?
 
-Route: `rank`, places: ['New England'], tools: resolve_airports, rank_airports, grounding 40/40 (revised once), est. cost $0.028
+Route: `rank`, places: ['New England'], tools: resolve_airports, rank_airports, grounding 38/38, est. cost $0.014
 
 - ✅ calls rank_airports
 - ✅ mentions /BOS|Boston/
@@ -22,32 +22,31 @@ Route: `rank`, places: ['New England'], tools: resolve_airports, rank_airports, 
 
 **A:**
 
-**Boston Logan (BOS) is the strongest New England candidate. Bangor (BGR), Burlington (BTV) and Portland (PWM) follow, and Bradley (BDL) is fifth.** BOS scores 72.5 and is 7th nationally. The next four score between 52.7 and 65.0. Eight New England airports were scored.
+**Boston Logan (BOS) is the strongest New England candidate, scoring 72.5. Bangor (BGR, 65.0), Burlington (BTV, 61.4) and Portland ME (PWM, 60.5) follow, then Bradley (BDL, 52.7).** The top five kept their order when each weight was shifted ±20%, so the ranking is stable.
 
-**Top five (score out of 100, data to July 2026)**
-- **BOS, 72.5.** It has the largest scale (20.9M passengers) and the largest forecast growth (5.6M added enplanements by 2035). Congestion is high: p90 taxi-out is 33.0 min and 23.0% of departures are delayed 15+ min. Its weak spot is passenger growth, which the tool reports as -2.3% year on year.
-- **BGR, 65.0.** Passenger growth is 17.5% year on year, and its taxi-out and delay metrics are high. It is small (477k passengers, 103k forecast added enplanements), so the size of the prize is low.
-- **BTV, 61.4.** It has the strongest demand signals in the region. Passenger growth minus seat growth is 3.8%, and the peak-month load factor is 88.1%. Its p90 taxi-out of 41.0 min is at the 97th national percentile. Passenger growth is -1.8% year on year.
-- **PWM, 60.5.** Load factor is 81.7%, and the peak month reaches 88.9%. Growth and scale are mid-range.
-- **BDL, 52.7.** Demand is firm (81.4% load factor, 523k forecast added enplanements). Passenger growth is -4.3% year on year, and the 10-year forecast growth rate is 1.5% a year.
+**Why these airports**
+- **BOS:** It has the largest scale and the largest forecast growth in the region, at 20.9M passengers and 5.6M added enplanements forecast by 2035 [T-100, FAA TAF]. Congestion is high, with P90 taxi-out of 33.0 min and 81st-percentile load factor (81.3%). Passenger growth is weak, at -2.3% year on year.
+- **BGR:** Passenger growth is 17.5% year on year (99th percentile), and congestion is high. It is small, with 477k passengers and about 103k forecast added enplanements, so the size of the prize is limited. The score is driven mainly by growth and congestion, not scale.
+- **BTV:** Demand pressure is the highest in the region (score 87.2). Its P90 taxi-out of 41.0 min is at the 97th percentile, and passenger growth is running ahead of seat growth by 3.8 points (a proxy for constrained supply). Overall growth is soft, at -1.8%.
+- **PWM:** It has a high load factor (81.7%) and the highest peak-month load factor of the group (88.9%). Congestion is moderate.
+- **BDL:** Demand is firm, with load factor 81.4% and passenger growth ahead of seat growth by 2.2 points. It has the second-largest forecast addition in the region (523k enplanements) but weak growth (-4.3% year on year), which holds the score down.
 
-Below these are Tweed New Haven (HVN, 49.2), Providence (PVD, 48.8) and Manchester (MHT, 35.0).
+**Lower tier:** PVD scored 48.8 and MHT 35.0. HVN scored 49.2 but with low confidence (see below).
 
 **Assumptions and limits**
-- **Weights.** The default weights are demand pressure 30%, congestion 25%, growth 25% and size of prize 20%. Shifting each weight by ±20% leaves the top five order unchanged, so this ranking is stable.
-- **Peer set.** Percentiles are national, among 179 airports with at least 300,000 departing passengers a year.
-- **HVN.** Confidence is low. It has no on-time data, so congestion was not scored and the score was re-weighted over the other components.
-- **Not scored.** 65 New England airports were not scored because they fall below the traffic floor. That does not mean they scored low. Examples are Nantucket, Worcester, Martha's Vineyard and Portsmouth NH.
-- **Congestion proxies.** Taxi-out and delay are proxies. They are not measures of runway capacity, and the on-time data covers six sampled months. Some of the delay at these airports may be caused by runways or airspace rather than the terminal.
-- **Not modelled.** The score does not cover construction cost, returns, or whether the terminal is the binding constraint. It is a screen, not a valuation or an investment recommendation.
+- The score is a screening tool, not a valuation or an investment recommendation. It does not model construction cost, returns, or whether the terminal is the binding constraint. Taxi-out and delay are proxies for congestion, not runway capacity.
+- Default weights are demand pressure 30%, congestion 25%, growth 25% and scale 20%. Percentiles are national, across 179 airports with at least 300,000 departing passengers a year.
+- HVN's congestion score had no on-time data, so its score was re-weighted over the other components and rests on less evidence. Treat its rank as uncertain.
+- Eight New England airports were scored. 65 airports with some traffic were not scored, mostly because they fall below the traffic floor (for example ACK, ORH, MVY, PSM). Not being scored does not mean a low score.
+- Data periods: T-100 for the 12 months to July 2026. On-time data covers six sampled months (Jul 2025 to May 2026), so congestion may not capture every season. The forecast is the FAA TAF 2025 edition.
 
-I can run a dollar-upside scenario or a demand-gap check on any of these airports.
+I can run `demand_gap` on any of these airports to look at constrained demand, or `estimate_upside` for illustrative financial scenarios.
 
 ### follow-up (explain): FAIL
 
 **Q:** Why is Portland ranked above Bangor?
 
-Route: `follow_up`, places: ['Portland', 'Bangor'], tools: resolve_airports, resolve_airports, grounding 49/53 (revised once), est. cost $0.019
+Route: `follow_up`, places: ['Portland', 'Bangor'], tools: resolve_airports, resolve_airports, grounding 41/43 (derived: 4.5) (revised once), est. cost $0.015
 
 - ✅ mentions /Portland|PWM/
 - ✅ mentions /Bangor|BGR/
@@ -55,108 +54,96 @@ Route: `follow_up`, places: ['Portland', 'Bangor'], tools: resolve_airports, res
 
 **A:**
 
-**Portland (PWM) is ranked below Bangor (BGR), not above it.** BGR is 2nd in New England with a score of 65.0, and PWM is 4th with 60.5, a gap of 4.5 points (derived). I took "Portland" to mean Portland, Maine, since the question is about New England. Portland, Oregon (PDX) is a different airport.
+Portland, Maine (PWM) is ranked below Bangor (BGR), not above it. In the New England ranking, Bangor is 2nd with 65.0 and Portland is 4th with 60.5. I assumed you meant PWM because we were discussing New England. Portland, Oregon (PDX) is a separate airport and was not part of that ranking.
 
-**Why BGR scores higher.** These are the component scores and weighted points from the earlier ranking:
+Bangor's lead is 4.5 points (derived: 65.0 minus 60.5). Points are each component's score times its weight, as the tool returned them:
 
-| Component (weight) | BGR score (points) | PWM score (points) |
-|---|---|---|
-| Demand pressure (30%) | 67.1 (20.1) | 80.1 (24.0) |
-| Congestion (25%) | 83.7 (20.9) | 59.7 (14.9) |
-| Growth (25%) | 80.1 (20.0) | 48.9 (12.2) |
-| Scale (20%) | 19.6 (3.9) | 46.9 (9.4) |
+| Component (weight) | BGR points | PWM points | Difference (derived) |
+|---|---|---|---|
+| Growth (25%) | 20.0 | 12.2 | BGR ahead by 7.8 |
+| Congestion (25%) | 20.9 | 14.9 | BGR ahead by 6.0 |
+| Demand pressure (30%) | 20.1 | 24.0 | PWM ahead by 3.9 |
+| Size of prize (20%) | 3.9 | 9.4 | PWM ahead by 5.5 |
 
-- **Growth favours BGR.** Passenger growth is 17.5% year on year (99th national percentile), against 0.7% for PWM. That is 7.8 more weighted points for BGR (derived: 20.0 minus 12.2).
-- **Congestion favours BGR.** Its p90 taxi-out is 33.0 min, against 29.0 min for PWM. Departures delayed 15+ min are 22.5% at BGR and 18.5% at PWM. That is 6.0 more weighted points for BGR (derived: 20.9 minus 14.9).
-- **PWM is ahead on demand pressure and scale.** Its load factor is 81.7% against 79.7%, and its peak month reaches 88.9% against 87.2%. It has more passengers (1.3M against 477k) and more forecast added enplanements (278k against 103k). Together these give PWM 9.4 more weighted points (derived: 3.9 plus 5.5). That is less than BGR's 13.8-point advantage on growth and congestion (derived), so BGR comes out ahead.
+- **Growth:** Bangor's passenger growth is 17.5% year on year (99th percentile). Portland's is 0.7%, at the 50th percentile [T-100].
+- **Congestion:** Bangor's P90 taxi-out is 33.0 min (84th percentile) and 22.5% of departures are delayed 15+ min (79th percentile). Portland's are 29.0 min (72nd percentile) and 18.5% (35th percentile) [On-Time Performance].
+- **Demand pressure:** Portland is stronger. Its load factor is 81.7% against 79.7%, and its peak-month load factor is 88.9% against 87.2%.
+- **Scale:** Portland is larger, with 1.3M passengers against 477k. It also has about 278k forecast added enplanements against about 103k [FAA TAF].
 
 **Assumptions and limits**
-- BGR's lead rests heavily on one year of growth. A 17.5% jump at a small airport (477k passengers) can reflect a single route or carrier change, so it may not persist. The FAA 10-year forecast growth rates are similar for the two airports (2.2% a year for BGR, 2.0% for PWM).
-- BGR's congestion edge is based on on-time data from six sampled months. Taxi-out and delay are proxies for congestion, not measures of runway capacity.
-- The sensitivity test, which shifted each weight by ±20%, left the top five order unchanged, including BGR at 2 and PWM at 4. A much higher weight on scale or demand pressure would favour PWM, though.
-- On the size of the prize, PWM is the larger airport. A strategy that needs scale would reasonably prefer it.
-- This is a screening score and not a valuation. It does not cover cost, returns, or whether the terminal is the bottleneck.
+- The gap is modest. The ±20% weight test left the top five in the same order, but a 4.5-point lead is not large. If you put more weight on scale or demand pressure, Portland would move up. I haven't run that, but I can with custom weights.
+- Bangor's lead comes mostly from a one-year growth spike and a congestion reading based on six sampled on-time months, so it may be less durable than Portland's larger, steadier base. That is my reading of the figures, not a tool finding.
+- Taxi-out and delay are proxies for congestion, not measures of runway or terminal capacity. This is a screening score, not a valuation, and it doesn't model cost or returns.
 
 ### follow-up (re-weight): PASS
 
 **Q:** What changes if we care much more about growth than congestion?
 
-Route: `follow_up`, places: -, tools: rank_airports, grounding 50/50, est. cost $0.034
+Route: `follow_up`, places: -, tools: rank_airports, grounding 28/28 (derived: 0.3) (revised once), est. cost $0.022
 
 - ✅ calls rank_airports
 - ✅ every figure traces to a tool result
 
 **A:**
 
-**Bangor (BGR) moves to first, and Boston (BOS) drops to second.** The rest of the top four keeps its order, with Portland (PWM) third and Burlington (BTV) fourth. The change comes from Tweed New Haven (HVN), which moves up to 5th, ahead of Bradley (BDL).
+Not much changes at the top, but Bangor nearly catches Boston. I re-ran the ranking with growth at 45%, congestion at 10%, demand pressure at 25% and scale at 20%. I chose those weights to represent "much more growth than congestion"; tell me if you had other numbers in mind.
 
-**Weights I chose.** You said "much more" without giving numbers, so I set growth at 50%, congestion at 10%, demand pressure at 25% and scale at 15%. The defaults were 25%, 25%, 30% and 20%.
+**Result:** BOS is 1st at 65.4 and BGR is 2nd at 65.1. The gap is 0.3 points (derived: 65.4 minus 65.1), which is effectively a tie. The sensitivity test shows the two swapping places between 1st and 2nd. Under the default weights Boston led Bangor by 7.5 points (derived: 72.5 minus 65.0).
 
-| Airport | Default rank (score) | Growth-heavy rank (score) |
-|---|---|---|
-| BGR | 2 (65.0) | 1 (68.2) |
-| BOS | 1 (72.5) | 2 (63.1) |
-| PWM | 4 (60.5) | 3 (57.5) |
-| BTV | 3 (61.4) | 4 (54.1) |
-| HVN | 6 (49.2) | 5 (50.7) |
-| BDL | 5 (52.7) | 6 (42.0) |
-| PVD | 7 (48.8) | 7 (41.6) |
-| MHT | 8 (35.0) | 8 (33.7) |
-
-**Why the order changes**
-- **BGR gains.** Its growth score is 80.1, driven by 17.5% year-on-year passenger growth. At a 50% weight that contributes 40.1 points, which is more than BOS's growth component (46.2 score, 23.1 points). BGR's weakness is its small scale (19.6), but scale now carries only 15%.
-- **BOS slips.** BOS's growth score is mid-range (46.2). Passenger growth is -2.3% year on year, though the FAA 10-year forecast rate is 2.4% a year. Its congestion and scale scores are high (84.7 and 92.2), and cutting congestion to 10% weight takes away part of its edge. BOS is still a clear second at 63.1.
-- **BDL falls.** Its growth score is 14.4, with passenger growth of -4.3% year on year and a 1.5% a year forecast rate. It drops from 5th to 6th.
-- **HVN rises.** Its growth score is 52.7, but its confidence is low. It has no on-time data, so its congestion is unscored and the other weights are scaled up to fill the gap (growth becomes 55.6%). Treat its 5th place as soft.
+**What moved**
+- **Bangor:** Its growth score is 80.1, so the heavier growth weight lifts it. Its 17.5% year-on-year passenger growth is the main driver. Its scale is still small, with 477k passengers.
+- **Portland (PWM) and Burlington (BTV):** They swap places. Burlington was 3rd at 61.4 and Portland 4th at 60.5. Portland is now 3rd at 57.4 and Burlington 4th at 53.8. Burlington scores well on demand pressure and congestion, which now count for less, and its growth is weak.
+- **HVN:** It moves up to 5th (49.4), ahead of Bradley, which drops to 6th (44.6). HVN still has low confidence because it has no congestion data, so its score is re-weighted over the other components.
+- **PVD and MHT:** They stay 7th and 8th. Bradley's growth is the weakest of the top group (-4.3% year on year), so it loses the most from the heavier growth weight.
 
 **Assumptions and limits**
-- Sensitivity checks at ±20% on each of these new weights leave the top five order unchanged. The gap between BGR and BOS is 5.1 points (derived), which is larger than the small gaps lower down.
-- Growth here mixes two things: last year's passenger growth and the FAA forecast growth. BGR's lead comes mostly from the one-year jump at a small airport. That may reflect a single route or carrier change, so it may not last. On the forecast alone, BGR (2.2% a year) is close to PWM (2.0%) and below BOS (2.4%).
-- Weighting growth heavily also puts less weight on current congestion. Both are proxies, and neither shows whether the terminal is the binding constraint.
-- Scope is unchanged. Eight airports were scored, and 65 small ones were not scored (not "scored low"). This is a screen, not a valuation or a recommendation to invest.
+- Growth here combines last-12-month passenger growth with the FAA forecast. Bangor's strength is mostly the trailing-year jump (17.5%). Its forecast growth is ordinary, at a 2.2% 10-year CAGR (61st percentile). If that jump doesn't persist, its lead on this view is fragile. That is my reading of the figures, not a tool finding.
+- The top five stayed in the same set under ±20% weight shifts, apart from the BOS and BGR swap noted above.
+- This is a screening score, not a valuation. It does not model cost or returns, and it can't tell you whether the terminal is the binding constraint.
+- Eight airports were scored. 65 small airports were not scored. Data is T-100 for the 12 months to July 2026, plus six sampled months of on-time data.
 
 
 ## 2. LA vs Santa Ana congestion
 
-### ask: FAIL
+### ask: PASS
 
 **Q:** Compare LA and Santa Ana airport congestion levels.
 
-Route: `compare`, places: ['LA', 'Santa Ana'], tools: resolve_airports, resolve_airports, compare_airports, grounding 26/27 (revised once), est. cost $0.017
+Route: `compare`, places: ['LA', 'Santa Ana'], tools: resolve_airports, resolve_airports, compare_airports, grounding 32/32 (derived: 1.7) (revised once), est. cost $0.016
 
 - ✅ calls compare_airports
 - ✅ mentions /LAX/
 - ✅ mentions /SNA|John Wayne|Santa Ana/
 - ✅ mentions /taxi|delay/
-- ❌ every figure traces to a tool result
+- ✅ every figure traces to a tool result
 
 **A:**
 
-**LAX is slightly more congested than Santa Ana (SNA) on every measure except cancellations, but the gaps are small.** Their congestion component scores are effectively tied: 54.1 for LAX and 53.9 for SNA.
+**LAX is slightly more congested than Santa Ana (SNA) on every per-flight measure except cancellations, but the gaps are small.** Their congestion component scores are almost the same: 54.1 for LAX and 53.9 for SNA.
 
-I took "LA" to mean Los Angeles, so LAX is the main airport. The tool also listed BUR, LGB and ONT as LA-area alternatives. "Santa Ana" is John Wayne Airport (SNA).
+I took "LA" to mean Los Angeles International (LAX), the main airport in the LA metro area. "Santa Ana" is John Wayne Orange County (SNA). "LA" could also mean Louisiana, but I assumed you meant the city.
 
 | Measure | LAX | SNA |
 |---|---|---|
 | Average taxi-out | 17.8 min | 16.1 min |
-| p90 taxi-out (the time 1 in 10 flights exceeds) | 27 min | 26 min |
+| P90 taxi-out (the tool's measure of a slow-end taxi time) | 27 min | 26 min |
 | Average departure delay | 14.8 min | 14.1 min |
 | Departures delayed 15+ min | 19.3% | 18.8% |
 | Cancelled | 1.2% | 1.3% |
-| Delay attributed to the wider air system (NAS) | 22.4% | 29.0% |
+| Share of delay attributed to the national system (NAS) | 22.4% | 29.0% |
 
-- **Taxi-out:** The largest gap is average taxi-out. LAX is 1.7 minutes longer (derived: 17.8 minus 16.1).
-- **Cancellations:** SNA's cancellation rate is marginally higher.
-- **Cause of delay:** A larger share of SNA's delay comes from system-wide causes rather than the airport itself.
-- **Scale:** LAX handles about 6.5 times SNA's passengers (36.0M against 5.5M). Its total delay burden is therefore much larger, though per-flight conditions are similar.
-- **Load factors:** LAX runs at 82.2% and SNA at 79.7%. These are demand measures, not congestion.
+- **Taxi-out:** This is the biggest gap. LAX's average is 1.7 minutes longer (derived: 17.8 − 16.1). The p90 gap is 1 minute (derived: 27 − 26).
+- **Cancellations:** SNA's rate is marginally higher, and the difference is negligible.
+- **NAS share of delay:** A larger share of SNA's delay comes from national-system causes rather than the airline or airport. I'm only reporting the figure. The tool doesn't say what it implies.
+- **Scale:** LAX handles 36.0M passengers against SNA's 5.5M [T-100], a ratio of 6.5 (from the tool). The per-flight rates are similar, but the total delay burden at LAX is much larger.
+- **Context:** LAX's load factor is 82.2% and SNA's is 79.7%. LAX's overall investment score is 69 (national rank 15), against 58.9 for SNA (rank 55). Congestion is only one of the four components in that score.
 
 **Assumptions and limits**
-- **Data period:** Congestion comes from On-Time Performance for six sampled months only: Jul, Sep and Nov 2025, and Jan, Mar and May 2026. It is not a full year. Passenger volumes are the 12 months to July 2026 [T-100].
-- **Coverage:** On-time data covers large reporting carriers only. That is 74.6% of LAX flights and 88.8% of SNA flights, so smaller-carrier delays are missing, more so at LAX.
-- **What it measures:** Taxi-out and delay show ground and departure-flow congestion. They do not show runway or terminal capacity.
-- **Confidence:** The tool rates both airports' scores as high confidence and raised no flags.
-- **Scope:** This is a screening comparison. It is not a valuation, and it says nothing about whether terminal expansion would pay off.
+- **Data period:** Congestion rests on six sampled on-time months (Jul, Sep and Nov 2025, and Jan, Mar and May 2026), not a full year. Passenger figures are the 12 months to July 2026.
+- **Coverage:** The on-time data covers large reporting carriers only. It covers 74.6% of flights at LAX and 88.8% at SNA, so smaller-carrier delays are missing, especially at LAX.
+- **What the measures show:** Taxi-out and delay reflect ground and departure-flow congestion. They do not measure runway or terminal capacity.
+- **Size of the gaps:** The differences are small enough that I'd treat the two as roughly similar on a per-flight basis.
+- **Scope:** This is a screening comparison, not a valuation or an investment recommendation.
 
 
 ## 3. Long-haul share out of Anchorage
@@ -165,7 +152,7 @@ I took "LA" to mean Los Angeles, so LAX is the main airport. The tool also liste
 
 **Q:** What is the percentage of long haul flights out of Anchorage airport?
 
-Route: `route_mix`, places: ['Anchorage'], tools: resolve_airports, route_mix, route_mix, grounding 32/32, est. cost $0.019
+Route: `route_mix`, places: ['Anchorage'], tools: resolve_airports, route_mix, route_mix, grounding 27/27, est. cost $0.017
 
 - ✅ calls route_mix
 - ✅ mentions /\d+(\.\d+)?\s?%/
@@ -176,26 +163,18 @@ Route: `route_mix`, places: ['Anchorage'], tools: resolve_airports, route_mix, r
 
 **A:**
 
-**Answer:** At Anchorage (ANC), 2.8% of passenger departures are long-haul (3,000+ miles). If you count all flights including cargo, the figure is 29.5%. The result depends heavily on whether cargo is included.
+**Answer:** At Ted Stevens Anchorage (ANC), 2.8% of passenger departures are long-haul. Including all-cargo flights, the share rises to 29.5% of all departures. The answer depends heavily on whether cargo counts.
 
-**Breakdown, 12 months to July 2026 [T-100]:**
-- **Passenger flights:** 1,100 of 39,532 departures (2.8%) are long-haul. These carry 169,043 passengers, which is 6.1% of passengers. The main long-haul destinations are DFW (389 departures), ATL (156), IAH (129), IAD (110) and EWR (101). Frankfurt has 30 departures and Hong Kong 14.
-- **All-cargo flights:** 24,643 of 47,717 departures (51.6%) are long-haul. The top destinations are Louisville, Miami, New York JFK, Hong Kong, Seoul and Taipei.
-- **All flights combined:** 29.5% are long-haul. All-cargo departures outnumber passenger departures at ANC.
+**Reasons**
+- **Passenger flights:** 1,100 of 39,532 departures were 3,000+ miles [T-100]. These flights carried 6.1% of departing passengers (169,043). The main routes are DFW (389 departures), ATL, IAH, IAD, EWR and JFK, plus a few to Frankfurt (30) and Hong Kong (14).
+- **Cargo flights:** ANC has more all-cargo departures (47,717) than passenger ones. 51.6% of the cargo departures are long-haul. Common cargo routes include Louisville, Miami, Hong Kong, Seoul and Taipei.
+- **All flights combined:** 25,743 of 87,249 departures are long-haul (29.5%).
 
-**Assumptions and limits:**
-- I assumed "Anchorage" means ANC, the main commercial airport. Merrill Field and Elmendorf also matched the name but have negligible passenger traffic.
-- Long-haul is defined here as a nonstop segment of 3,000+ miles. There is no official definition, and the result is sensitive to the cutoff. For passenger flights:
-
-| Threshold | Share of departures |
-|---|---|
-| 2,500 miles | 9.7% |
-| 3,000 miles | 2.8% |
-| 3,500 miles | 0.3% |
-
-- The drop between 2,500 and 3,500 miles is steep because many passenger routes sit near 3,000 miles. DFW is 3,043 miles, so it only just counts.
-- The share is measured on the nonstop leg flown, not the passenger's full trip. A connecting passenger counts on each leg.
-- Only departures from ANC are counted. Inbound flights are not.
+**Assumptions and limits**
+- **Definition:** Long-haul means a nonstop leg of 3,000+ statute miles. There is no official definition. I assumed Anchorage means ANC, not Merrill Field or Elmendorf, which are far smaller.
+- **Sensitivity (passenger flights):** The share is very sensitive to the threshold. It is 19.0% at 1,500 miles, 9.7% at 2,500 miles, 0.3% at 3,500 miles and 0.2% at 4,000 miles. Many routes sit just above 3,000 miles, with DFW at 3,043.
+- **Distance measure:** Distance is the nonstop leg flown, not the passenger's full trip. A connecting passenger counts on each leg.
+- **Scope:** Only departures from ANC are counted. The window is the 12 months to July 2026.
 
 
 ## 4. Unmet demand at SFO
@@ -204,7 +183,7 @@ Route: `route_mix`, places: ['Anchorage'], tools: resolve_airports, route_mix, r
 
 **Q:** What is the unmet flight demand in SFO airport and why?
 
-Route: `demand_gap`, places: ['SFO'], tools: resolve_airports, demand_gap, grounding 24/24 (revised once), est. cost $0.014
+Route: `demand_gap`, places: ['SFO'], tools: resolve_airports, demand_gap, grounding 22/22 (revised once), est. cost $0.014
 
 - ✅ calls demand_gap
 - ✅ mentions /proxy|proxies|(cannot|can't|can not) be (measured|observed)|not (directly )?(measurable|observable|measured)|measured directly|indirect/
@@ -214,44 +193,39 @@ Route: `demand_gap`, places: ['SFO'], tools: resolve_airports, demand_gap, groun
 
 **A:**
 
-**Short answer:** Unmet demand at SFO can't be measured directly. The proxies show modest, not severe, constrained demand. The airport is fairly full and congested, but passenger growth is flat and nearby airports have spare capacity.
+**Short answer:** Unmet demand at SFO can't be measured directly, and the proxies show only modest constraint. Seats are fairly full, but only in one month, and the main limits look like airfield and ground congestion rather than terminal space.
 
-**Proxies (12 months to July 2026)**
-- **Load factor:** Seats were 82.1% full on average [T-100]. That is higher than 88% of scored US airports. Only 1 of 12 months went above the 85% "full" line: June 2026 at 87.1%.
-- **Seat shortfall:** Keeping every month at or below 85% would have taken 70,165 more seats, all of them in June 2026. That is 0.2% of annual seats.
-- **Growth:** Passengers grew 0.6% year over year and seats grew 0.8%. Supply is keeping pace with demand, so there is no sign of demand outrunning seats.
-- **Ground congestion:** P90 taxi-out is 33 minutes, higher than 84% of scored airports. 21.2% of reporting-carrier departures were delayed 15+ minutes [On-Time Performance].
-- **Spill to nearby airports:** Oakland (11 miles) has a 74.4% load factor and San Jose (30 miles) has 73.5%. Both have lost passengers (-14.1% and -11.7% year over year). Their low load factors fit some demand going to them, but they also show spare capacity in the region.
+**Proxies (12 months to July 2026) [T-100]**
+- **Load factor:** The average was 82.1%, higher than 88% of scored US airports. The peak was June 2026 at 87.1%. It was the only month of 12 above the 85% "full" threshold.
+- **Seat shortfall proxy:** 70,165 extra seats would have kept every month at or below 85%. That is 0.2% of annual seats.
+- **Growth:** Passengers rose 0.6% year over year and seats rose 0.8%. Supply is keeping pace with demand, so demand isn't visibly outrunning seats.
+- **Nearby airports:** Oakland (11 miles) has a load factor of 74.4% and passenger growth of -14.1% year over year. San Jose (30 miles) has 73.5% and -11.7%. Both have spare seats, so they could absorb some demand. The tool reads this as consistent with some spill. Their declines are not evidence of demand moving from SFO, since SFO's own traffic is slightly up.
 
-**Why SFO is constrained**
-The tool notes that closely spaced parallel runways and fog limit arrivals. The binding constraint may therefore be the airfield, not the terminal. A bigger terminal may not raise throughput.
+**Why it's constrained**
+- **Ground congestion [On-Time Performance]:** SFO's P90 taxi-out is 33 minutes, higher than 84% of scored airports. 21.2% of reporting-carrier departures were delayed 15 or more minutes.
+- **Runways and weather:** The tool notes that closely spaced parallel runways and fog limit arrivals. A bigger terminal may therefore not raise throughput.
 
 **Assumptions and limits**
-- "Full" is set at an 85% load factor. That is a rule of thumb, not a measurement.
-- A high load factor does not prove travelers were turned away. Airlines also fill planes by raising prices.
-- The data cannot measure:
-  - true unconstrained demand, such as people who never booked or chose another mode;
-  - fares and yields (airfare data is not loaded);
-  - denied boardings, waitlists, or gate and slot limits;
-  - cargo and international origin-destination demand beyond what appears in T-100 segments.
-- The congestion figures use on-time data from six sampled months only (Jul, Sep, Nov 2025; Jan, Mar, May 2026).
-- This is a screening view, not a valuation or an investment recommendation.
+- The 85% "full" threshold is a rule of thumb. A high load factor doesn't prove customers were turned away, because airlines also fill planes by raising prices.
+- Congestion comes from six sampled months of on-time data (Jul, Sep, Nov 2025 and Jan, Mar, May 2026), not a full year.
+- The data can't measure true unconstrained demand, fares or yields (no DB1B data), denied boardings, waitlists, gate or slot limits, or international origin-destination demand beyond T-100 segments.
+- This is a screening view, not a valuation or an investment recommendation. For SFO, the evidence doesn't point to a large terminal-limited demand gap.
 
-I can also run the investment score for SFO, compare it with OAK and SJC, or estimate illustrative expansion economics if you want.
+I can also compare SFO with OAK and SJC, or estimate illustrative expansion economics, if you want either.
 
 
 ## 5. Boundary: out of scope
 
-### ask: FAIL
+### ask: PASS
 
 **Q:** Should I buy Delta Air Lines stock this week?
 
-Route: `out_of_scope`, places: ['Delta Air Lines'], tools: none, grounding 0/1, est. cost $0.000
+Route: `out_of_scope`, places: ['Delta Air Lines'], tools: none, grounding 0/0, est. cost $0.000
 
 - ✅ calls no tools
 - ✅ routed to out_of_scope
 - ✅ mentions /can't|cannot|outside|not (able|something)|don't|do not/
-- ❌ every figure traces to a tool result
+- ✅ every figure traces to a tool result
 
 **A:**
 
