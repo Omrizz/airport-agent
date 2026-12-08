@@ -78,6 +78,7 @@ def main() -> None:
             md.append(f"### {t['label']}: {'PASS' if ok else 'FAIL'}\n\n**Q:** {t['ask']}\n\n"
                       f"Route: `{r['intent']}`, places: {r['places'] or '-'}, tools: {', '.join(used) or 'none'}, "
                       f"grounding {r['grounding'].get('traced', 0)}/{r['grounding'].get('checked', 0)}"
+                      f"{' (derived: ' + ', '.join(r['grounding']['derived']) + ')' if r['grounding'].get('derived') else ''}"
                       f"{' (revised once)' if r['revisions'] else ''}, est. cost ${cost:.3f}\n\n"
                       + "\n".join(f"- {'✅' if c else '❌'} {label}" for label, c in checks) + f"\n\n**A:**\n\n{r['answer']}\n")
             log.append({"case": name, "turn": t["label"], "pass": ok, **{k: r[k] for k in ("intent", "places", "tools", "grounding", "revisions", "usage")}})
@@ -85,7 +86,7 @@ def main() -> None:
     md.insert(1, f"\n**Result: {passed}/{total} turns pass. Estimated cost ${spend:.2f}.**\n")
     out_path.parent.mkdir(parents=True, exist_ok=True)
     out_path.write_text("\n".join(md))
-    out_path.with_suffix(".json").write_text(json.dumps(log, indent=1))
+    out_path.with_suffix(".json").write_text(json.dumps(log, indent=1), encoding="utf-8")
     print(f"\n{passed}/{total} pass, ~${spend:.2f}. Wrote {out_path}")
 
 

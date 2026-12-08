@@ -103,9 +103,11 @@ SQL now uses bound parameters (`?`) for every user-supplied value instead of val
 ## Tradeoffs and known limits
 - **Extra call per turn.** The router adds one Haiku call (small cost, roughly a few hundred ms). Worth it for the
   scope gate and the explicit intent; it could be replaced with rules if latency mattered more.
-- **Revisions cost a second answer.** The grounding check cannot tell an invented figure from honest arithmetic
-  (a difference or ratio) that the prompt allows if labelled "derived". So some revisions are false alarms.
-  The loop is capped at one; after that the answer goes out with its grounding report, as in the TS app.
+- **Revisions cost a second answer.** The first live run (python/docs/EVAL.md) showed the TS-style check flagging
+  honest arithmetic: "1.7 minutes longer (derived: 17.8 minus 16.1)". So the Python check now accepts a figure only
+  when it is labelled derived (or "difference") on the same line **and** it is a sum, difference, ratio or percent
+  change of figures the answer itself quotes from tools. Wrong arithmetic, or arithmetic without the label, is
+  still flagged. Dataset names such as "T-100" are no longer read as figures. The loop stays capped at one rewrite.
 - **Pre-resolution can over-resolve.** If the router extracts a place the question did not really need, the agent
   sees an extra resolve result. It is harmless (the model ignores it) but costs a few tokens.
 - **Router mistakes.** A false `out_of_scope` would wrongly decline. Mitigated by the prompt and covered by the

@@ -64,7 +64,8 @@ def demand_gap(airport: str, target_load_factor: float | None = None, nearby_mil
         p = pct_of("load_factor")
         evidence.append(f"Seats were {pct1(me.load_factor)}% full on average over the last 12 months" + (f" (higher than {jround(p)}% of scored US airports)" if p is not None else "") + ".")
     hot = [m for m in months if m["above_target"]]
-    evidence.append(f"{len(hot)} of {len(months)} months exceeded {pct1(target)}% load factor ({', '.join(f'{m['month']}: {m['load_factor_pct']}%' for m in hot)})." if hot
+    hot_list = ", ".join(f"{m['month']}: {m['load_factor_pct']}%" for m in hot)
+    evidence.append(f"{len(hot)} of {len(months)} months exceeded {pct1(target)}% load factor ({hot_list})." if hot
                     else f"No month exceeded {pct1(target)}% load factor.")
     if pg is not None and sg is not None:
         evidence.append(f"Passengers changed {pct1(pg)}% year over year versus {pct1(sg)}% for seats offered"
@@ -75,7 +76,8 @@ def demand_gap(airport: str, target_load_factor: float | None = None, nearby_mil
                         + f"; {pct1(me.pct_dep_delayed_15)}% of reporting-carrier departures delayed 15+ min.")
     spare = [n for n in near if n["load_factor_pct"] is not None and me.load_factor is not None and n["load_factor_pct"] < me.load_factor * 100 - 3]
     if spare:
-        evidence.append(f"Nearby airports have lower load factors ({', '.join(f'{n['iata']} {n['load_factor_pct']}%' for n in spare)}), consistent with some demand already spilling to them.")
+        spare_list = ", ".join(f"{n['iata']} {n['load_factor_pct']}%" for n in spare)
+        evidence.append(f"Nearby airports have lower load factors ({spare_list}), consistent with some demand already spilling to them.")
 
     constraint = EDITORIAL_CONSTRAINTS.get(airport)
     data = {

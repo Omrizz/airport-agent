@@ -10,7 +10,7 @@ import pytest
 
 from airport_agent.tools.registry import run_tool
 
-GOLDEN = json.loads((Path(__file__).parent / "golden" / "ts_tool_outputs.json").read_text())
+GOLDEN = json.loads((Path(__file__).parent / "golden" / "ts_tool_outputs.json").read_text(encoding="utf-8"))
 
 
 @pytest.mark.parametrize("case", GOLDEN, ids=[f"{c['name']}-{json.dumps(c['input'], sort_keys=True)}" for c in GOLDEN])
