@@ -18,15 +18,16 @@
    }
   ],
   "grounding": {
-   "checked": 40,
-   "traced": 40,
-   "untraced": []
+   "checked": 38,
+   "traced": 38,
+   "untraced": [],
+   "derived": []
   },
-  "revisions": 1,
+  "revisions": 0,
   "usage": {
-   "input": 6700,
-   "output": 1218,
-   "cache_read": 11670,
+   "input": 4,
+   "output": 1103,
+   "cache_read": 17229,
    "cache_write": 0
   }
  },
@@ -50,20 +51,21 @@
    }
   ],
   "grounding": {
-   "checked": 53,
-   "traced": 49,
+   "checked": 43,
+   "traced": 41,
    "untraced": [
-    "4.5",
     "7.8",
-    "5.5",
-    "13.8"
+    "5.5"
+   ],
+   "derived": [
+    "4.5"
    ]
   },
   "revisions": 1,
   "usage": {
-   "input": 1034,
-   "output": 1366,
-   "cache_read": 13899,
+   "input": 1246,
+   "output": 948,
+   "cache_read": 13784,
    "cache_write": 0
   }
  },
@@ -80,22 +82,25 @@
    }
   ],
   "grounding": {
-   "checked": 50,
-   "traced": 50,
-   "untraced": []
+   "checked": 28,
+   "traced": 28,
+   "untraced": [],
+   "derived": [
+    "0.3"
+   ]
   },
-  "revisions": 0,
+  "revisions": 1,
   "usage": {
-   "input": 7655,
-   "output": 1297,
-   "cache_read": 29182,
+   "input": 1889,
+   "output": 1130,
+   "cache_read": 34736,
    "cache_write": 0
   }
  },
  {
   "case": "2. LA vs Santa Ana congestion",
   "turn": "ask",
-  "pass": false,
+  "pass": true,
   "intent": "compare",
   "places": [
    "LA",
@@ -116,17 +121,18 @@
    }
   ],
   "grounding": {
-   "checked": 27,
-   "traced": 26,
-   "untraced": [
+   "checked": 32,
+   "traced": 32,
+   "untraced": [],
+   "derived": [
     "1.7"
    ]
   },
   "revisions": 1,
   "usage": {
-   "input": 2208,
-   "output": 1010,
-   "cache_read": 13406,
+   "input": 1029,
+   "output": 1115,
+   "cache_read": 14669,
    "cache_write": 0
   }
  },
@@ -153,15 +159,16 @@
    }
   ],
   "grounding": {
-   "checked": 32,
-   "traced": 32,
-   "untraced": []
+   "checked": 27,
+   "traced": 27,
+   "untraced": [],
+   "derived": []
   },
   "revisions": 0,
   "usage": {
-   "input": 4191,
-   "output": 840,
-   "cache_read": 10780,
+   "input": 3596,
+   "output": 783,
+   "cache_read": 11418,
    "cache_write": 0
   }
  },
@@ -184,33 +191,33 @@
    }
   ],
   "grounding": {
-   "checked": 24,
-   "traced": 24,
-   "untraced": []
+   "checked": 22,
+   "traced": 22,
+   "untraced": [],
+   "derived": []
   },
   "revisions": 1,
   "usage": {
-   "input": 1416,
-   "output": 898,
-   "cache_read": 12705,
+   "input": 919,
+   "output": 976,
+   "cache_read": 13161,
    "cache_write": 0
   }
  },
  {
   "case": "5. Boundary: out of scope",
   "turn": "ask",
-  "pass": false,
+  "pass": true,
   "intent": "out_of_scope",
   "places": [
    "Delta Air Lines"
   ],
   "tools": [],
   "grounding": {
-   "checked": 1,
+   "checked": 0,
    "traced": 0,
-   "untraced": [
-    "100"
-   ]
+   "untraced": [],
+   "derived": []
   },
   "revisions": 0,
   "usage": {
