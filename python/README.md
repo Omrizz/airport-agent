@@ -26,6 +26,9 @@ pip install -e ".[studio]"
 langgraph dev
 ```
 This opens LangGraph Studio in the browser, where you can watch each node run, inspect state and replay steps.
+The server reads `ANTHROPIC_API_KEY` from the repo-root `.env`. Studio lives at
+https://smith.langchain.com/studio/?baseUrl=http://127.0.0.1:2024 (free LangSmith sign-in). Use Chrome or Edge;
+Safari and Brave block the page from reaching localhost, so there run `langgraph dev --tunnel` and open the URL it prints.
 
 ### Tracing (optional)
 Add `LANGSMITH_TRACING=true`, `LANGSMITH_API_KEY` and `LANGSMITH_PROJECT` to `.env`. Every node, model call and
